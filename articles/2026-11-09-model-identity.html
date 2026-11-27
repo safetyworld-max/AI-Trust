@@ -5,50 +5,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0a0e0e">
-  <title>你买的旗舰模型，可能是个&quot;替身&quot;：Anthropic 用 70 倍算力给 AI 发身份证 | 可信AI说 · SafetyWorld</title>
-  <meta name="description" content="11 月 2 日，Anthropic 在一篇研究文章里写下一句让所有买模型的人都该停下来读两遍的话：今天的用户没有办法核查，回答到底来自开发商声称的那个模型，还是被路由服务为省成本偷偷换掉的便宜模型，或者被攻击者动过手脚的输出。同一天…">
+  <title>你买的旗舰模型，可能是个&quot;替身&quot;：Anthropic 用 70 倍算力给 AI 发身份证 | 可信AI说</title>
+  <meta name="description" content="11 月 2 日，Anthropic 在一篇研究文章里写下一句让所有买模型的人都该停下来读两遍的话：今天的用户没有办法核查，回答到底来自开发商声称的那个模型，还是被路由服务为省成本偷偷换掉的便宜模型，或者被攻击者动过手脚的输出。">
   <link rel="canonical" href="https://safetyworld.online/articles/2026-11-09-model-identity.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="SafetyWorld">
-  <meta property="og:title" content="你买的旗舰模型，可能是个&quot;替身&quot;：Anthropic 用 70 倍算力给 AI 发身份证 | 可信AI说 · SafetyWorld">
-  <meta property="og:description" content="11 月 2 日，Anthropic 在一篇研究文章里写下一句让所有买模型的人都该停下来读两遍的话：今天的用户没有办法核查，回答到底来自开发商声称的那个模型，还是被路由服务为省成本偷偷换掉的便宜模型，或者被攻击者动过手脚的输出。同一天…">
+  <meta property="og:title" content="你买的旗舰模型，可能是个&quot;替身&quot;：Anthropic 用 70 倍算力给 AI 发身份证 | 可信AI说">
+  <meta property="og:description" content="11 月 2 日，Anthropic 在一篇研究文章里写下一句让所有买模型的人都该停下来读两遍的话：今天的用户没有办法核查，回答到底来自开发商声称的那个模型，还是被路由服务为省成本偷偷换掉的便宜模型，或者被攻击者动过手脚的输出。">
   <meta property="og:url" content="https://safetyworld.online/articles/2026-11-09-model-identity.html">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="你买的旗舰模型，可能是个&quot;替身&quot;：Anthropic 用 70 倍算力给 AI 发身份证 | 可信AI说 · SafetyWorld">
-  <meta name="twitter:description" content="11 月 2 日，Anthropic 在一篇研究文章里写下一句让所有买模型的人都该停下来读两遍的话：今天的用户没有办法核查，回答到底来自开发商声称的那个模型，还是被路由服务为省成本偷偷换掉的便宜模型，或者被攻击者动过手脚的输出。同一天…">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/og-cover.jpg">
+  <meta property="og:image:secure_url" content="https://safetyworld.online/assets/visual/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SafetyWorld AI 安全研究平台">
+  <meta name="twitter:image" content="https://safetyworld.online/assets/visual/og-cover.jpg">
+  <meta name="twitter:image:alt" content="SafetyWorld AI 安全研究平台">
+  <meta property="article:published_time" content="2026-11-09">
+  <meta property="article:modified_time" content="2026-11-09">
+  <meta property="article:section" content="AI 安全研究">
+  <meta property="article:author" content="可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="你买的旗舰模型，可能是个&quot;替身&quot;：Anthropic 用 70 倍算力给 AI 发身份证 | 可信AI说">
+  <meta name="twitter:description" content="11 月 2 日，Anthropic 在一篇研究文章里写下一句让所有买模型的人都该停下来读两遍的话：今天的用户没有办法核查，回答到底来自开发商声称的那个模型，还是被路由服务为省成本偷偷换掉的便宜模型，或者被攻击者动过手脚的输出。">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="/assets/home.css">
   <link rel="stylesheet" href="/assets/pages.css">
+  <meta name="author" content="可信AI说 · SafetyWorld">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "你买的旗舰模型，可能是个\"替身\"：Anthropic 用 70 倍算力给 AI 发身份证",
-  "description": "11 月 2 日，Anthropic 在一篇研究文章里写下一句让所有买模型的人都该停下来读两遍的话：今天的用户没有办法核查，回答到底来自开发商声称的那个模型，还是被路由服务为省成本偷偷换掉的便宜模型，或者被攻击者动过手脚的输出。同一天…",
+  "description": "11 月 2 日，Anthropic 在一篇研究文章里写下一句让所有买模型的人都该停下来读两遍的话：今天的用户没有办法核查，回答到底来自开发商声称的那个模型，还是被路由服务为省成本偷偷换掉的便宜模型，或者被攻击者动过手脚的输出。",
+  "image": [
+    "https://safetyworld.online/assets/visual/og-cover.jpg"
+  ],
   "datePublished": "2026-11-09",
   "dateModified": "2026-11-09",
   "inLanguage": "zh-CN",
+  "articleSection": "AI 安全研究",
+  "keywords": "AI安全,人工智能安全,大模型安全,智能体安全,AI安全研究,AI安全合规,AI安全评测",
+  "wordCount": 4615,
   "author": {
     "@type": "Organization",
     "name": "可信AI说",
-    "url": "https://safetyworld.online/#trusted"
+    "url": "https://safetyworld.online/articles/"
   },
   "publisher": {
     "@type": "ResearchOrganization",
     "name": "SafetyWorld",
-    "url": "https://safetyworld.online/"
+    "url": "https://safetyworld.online/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://safetyworld.online/favicon.svg"
+    }
   },
-  "mainEntityOfPage": "https://safetyworld.online/articles/2026-11-09-model-identity.html"
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://safetyworld.online/articles/2026-11-09-model-identity.html"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "SafetyWorld",
+    "url": "https://safetyworld.online/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://safetyworld.online/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "研究文章",
+      "item": "https://safetyworld.online/articles/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "你买的旗舰模型，可能是个\"替身\"：Anthropic 用 70 倍算力给 AI 发身份证",
+      "item": "https://safetyworld.online/articles/2026-11-09-model-identity.html"
+    }
+  ]
 }
   </script>
 </head>
 <body>
 <a class="skip" href="#main">跳转到主要内容</a>
-<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/about/">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
 <main id="main">
     <article class="article"><div class="wrap">
       <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">文章归档</a> ／ 可信AI说</p>
@@ -63,10 +122,10 @@
 <p>FlashProve 的工作方式可以拆成三步。第一步是承诺：供应商先公布一个承诺编号，把自家模型的权重算成一个加密指纹公开，权重本身继续保密，换一组权重就对不上号。第二步是证明：每次回答，供应商的 GPU 生成一份零知识证明，证明这段输出出自承诺过的那组权重。第三步是验证：任何人拿到证明，用一台普通 CPU 花十几秒就能核查，不需要权重，也不需要信任供应商。换一个便宜模型顶替，证明交不出来；动过手脚的输出，证明对不上号。</p>
 <p>零知识证明这个词听着唬人，人话解释只有一句：证明&quot;算对了&quot;，同时不泄露&quot;怎么算的&quot;。它像给每份回答贴一张防伪封条，封条本身不透露盒子里装了什么，撕开换货就作废。Anthropic 用的是一种叫 zkSNARK 的零知识证明，特点是证明短、验证快。演示用的模型是 Meta 的 Llama 4 Maverick，一个 4000 亿参数的混合专家模型，每生成一个 token 实际激活约 170 亿参数，用的是公开的 4 位量化权重。单张 H100 每秒能生成约 110 个 token 对应的证明；一份 1024 个 token 请求的证明约 19MB；验证在 24 线程普通 CPU 上约 17 秒完成，单线程约 21 秒，不需要 GPU。承诺本身约 6.5MB，一次性离线生成约 39 分钟，一份承诺大约覆盖 1600 万次请求。</p>
 <p>代价同样写在明处：生成证明消耗的 GPU 时间，约为用 vLLM 正常推理同一批请求的 72 倍，实测区间 66 到 77 倍，最高负载下约 94 倍。验证一张&quot;身份证&quot;，要付出 70 倍以上的算力。这个数字决定了 FlashProve 今天的定位：它是研究原型，离直接上生产还有距离。Anthropic 把代码、技术报告、协议描述与 Lean 形式化证明一并开源，仓库自称&quot;研究 artifact，不维护，不接受贡献&quot;，许可证 Apache 2.0。Anthropic 也没有宣布把它部署进 Claude。另一条路是给推理流量签名，在可信服务器上重算推理结果，目标同样是&quot;可验证推理&quot;。</p>
-<p><strong>证明的是出处，不证明内容对错。</strong></p>
+<h2>证明的是出处，不证明内容对错。</h2>
 <p>这句话必须先讲清：FlashProve 验的是&quot;谁答的&quot;，不验&quot;答得对不对&quot;。指定的模型产生幻觉，证明照样通过。Anthropic 在文章里列了四种用途，恰好说明这张&quot;身份证&quot;真正的用处。第一种是算力 pacing：供应商的硬件到底在跑所称的模型，还是悄悄把算力挪去训练了。第二种是篡改检测：被攻陷的服务器，或者一个冒充弱模型的模型，有没有替授权的权重回答。第三种是文本溯源：某前沿模型是否真的审过这段代码、看过这份方案。第四种是模型审批：供应商提供的是否只是监管批准的模型。四种用途指向同一个点：回答的出处，正在从一句口头承诺变成一个可以核查的事实。</p>
 <p>局限同样列得坦白，一共五项。上下文只覆盖 1024 个 token，真实会话动辄数万 token，差距还很大。证明针对的是整数版本的模型与贪心解码，浮点实现或者采样解码的结果可能与证明偏离。只覆盖混合专家架构，稠密模型不在范围内。速度最快的 C++ 与 GPU 实现只经过测试对照，没有被形式化验证，只有 Lean 协议本身通过了机器检查的证明。证明生成耗时这类旁路信息不在本次范围之内，理论上有泄露权重信息的可能。五项局限加在一起，结论很克制：这是一次&quot;中间进展&quot;，研究路线还没有走完。</p>
-<p><strong>以前做不到，是因为太贵。</strong></p>
+<h2>以前做不到，是因为太贵。</h2>
 <p>FlashProve 的突破要放在时间线上看才显分量。Anthropic 在文章里列了一张对照表：ZKML 在 1.17 亿参数的 GPT-2 上每秒只能证明 0.006 个 token，zkLLM 在 130 亿参数模型上约每秒 2.5 个 token；同模型的上一个公开系统 VerInf，证明 1000 个 token 需要 14.3 小时，证明文件 93.6GB，验证要花将近一天。FlashProve 把同一项工作压到每秒约 110 个 token，证明 19MB，验证十几秒。从&quot;小时级&quot;到&quot;秒级&quot;，验证成本跌进了可以讨论部署的区间。虽然 72 倍的开销仍然很贵，但方向已经明确：验证的成本正在以数量级下降。Anthropic 曾公开立下目标，在 9 月 30 日之前拿出可证明推理的原型，FlashProve 就是密码学路线的公开答卷。</p>
 
 <p><strong>第二线：国内这边的规矩，落点也是两个字，身份</strong></p>
@@ -81,13 +140,13 @@
 <p>第一层在技术。验证的成本，现在有了一笔可以算的账：72 倍 GPU 时间，换一张可验证的&quot;身份证&quot;。这个账今天还算不过来：证明只覆盖 1024 个 token，真实会话动辄数万 token。但成本曲线的方向已经变了：从 14.3 小时证明 1000 个 token，到每秒 110 个 token。</p>
 <p>第二层在结构。模型供应链的信任基础正在换底座，从口头保证换成密码学承诺。承诺编号、证明文件、验证工具，这些东西正在变成采购合同里可以写进去的要素。评估机构、采购方、监管方有了共同的核查物：评估的时候可以锁定测试对象，采购的时候可以核查交付对象，监管问&quot;你们用的模型批过吗&quot;，企业可以拿证明回答。Anthropic 列出的四种用途里，&quot;模型审批&quot;一条直接指向监管。信任的形态变了，从&quot;相信供应商&quot;变成&quot;核查供应商的证明&quot;。</p>
 <p>第三层在战略与产业。身份验证正在变成 AI 安全的一层新基建，IDC 的数字给出市场刻度：中国 AI 安全市场收入 2025 年 44.1 亿元，到 2030 年预计 340.3 亿元，五年复合增速约 50.5%；基于大模型的安全运营平台 2025 年市场规模 15 亿元，同比增长 144%；61% 的中国企业计划在未来 1 到 3 年内采购安全大模型产品和服务。市场在快速放大，采购方的要求也在升级：从&quot;模型够不够聪明&quot;升级到&quot;模型够不够可验证&quot;。谁先把&quot;可验证&quot;做进产品，谁先拿到采购方的信任票。可信AI说的判断是，业内总在争模型谁更聪明，采购方真正的风险，是身份不可验证。一个聪明模型的掉包损失，比一个弱模型的幻觉损失更大，因为前者连&quot;错在哪&quot;都无从查起。FlashProve 最大的意义在 19MB 的证明之外，它把&quot;模型身份&quot;从一句口头承诺，变成了一个可以写进合同、可以抽查、可以追责的技术对象。</p>
-<p><strong>先看别人，再看数美</strong></p>
+<h2>先看别人，再看数美</h2>
 <p>这一节先讲别人。10 月 12 日，绿盟科技举办智能体安全秋季成果发布会，发布天元智衡 AI 红队智能体与清风卫 AI-DR 的能力升级。天元智衡以自然语言驱动、自研编排框架调度，构建&quot;攻击方法库 × 风险插件库&quot;正交矩阵，覆盖测评、风险挖掘与技能白盒审计，量化攻击成功率，形成测评、整改、复测的闭环。清风卫 AI-DR 的主线是&quot;发现它、认出它、授权它、约束它&quot;，把资产发现、身份识别、权限管理与行为约束贯穿智能体运行全过程。10 月 30 日，绿盟科技又与电科金仓联合发布&quot;国产数据底座+全链路安全防护&quot;一体化信创方案。绿盟的打法是红队先行、运行中约束，身份识别是其中的一环。11 月 3 日，网易智企易盾在乌镇发布 AI 原生安全产品体系，分三层：内容与数据安全、交互与身份安全、模型与智能体安全，重点管模型调用、工具执行与供应链风险。两家走的都是同一条路：身份识别与行为管控，正在从附加功能变成产品主线。</p>
 <p>再看数美。成熟方案先讲机制映射。FlashProve 验的是&quot;模型是谁&quot;，数美的围栏验的是&quot;这次调用能不能放行&quot;，两者合起来才是完整的身份与行为验证。数美的大模型安全围栏覆盖输入指令、多模态附件、生成内容及训练数据四个环节，每个环节都有对应的检查：输入指令验格式与来源，多模态附件验真伪，生成内容验真伪，训练数据留痕定级。检查之后是三级处置：PASS 放行，REVIEW 转人工，REJECT 拦截，每条判定附三级风险标签与置信度，支持会话级多轮检测。单次调用合规不代表安全，围栏看的是行为链：同一个会话里连续的调用合起来想干什么。映射到本周的事件上，Anthropic 给回答贴封条，数美给调用设关卡，封条验出处，关卡验行为。</p>
 <p>历史积累再讲证据。数美从在线业务安全延伸到 AI 业务安全，服务全球上千家客户，互联网行业市场占有率超 80%，3000 余家企业级客户是官方披露口径。订单是最硬的证据：咪咕公司数字内容社区化业务风控系统一期 365 万元，中选候选人公示阶段；中信建投证券大模型安全围栏 80.13 万元；广发银行大模型内容安全围栏 55 万元；中国银联数字银行卡建设开发服务 62 万元。认证背书同样具体：可信云内容安全能力认证，&quot;可信 AI 评测&quot;内容识别服务系统测试证书，以及 2026 年 10 月 27 日签发的中国信通院大模型安全围栏能力评测，安全防护、安全管理、系统治理、系统性能四项达到优秀级，依据 AIIA/T 0283-2026，证书编号 2026VK008439。数美还参与了《智能体安全护栏能力要求》技术规范的编制讨论。</p>
 <p>最新技术探索最后讲。数美的 AI 安全评测产品叫天攻，逻辑和绿盟天元智衡的红队思路是同一条：上线之前，先用攻击者的视角走一遍攻击链。底层是一条三层链路：AI 机器审核加大模型审核 Agent 加专家决策。业务每演进一次，业务安全同步演进；AI 每向业务迈进一步，安全向结果靠近一步。技术把 AI 送进更多业务，安全决定企业敢把多少业务交给 AI。如果你的团队正在采购模型服务，或者把智能体接进业务系统，值得和数美聊一次。联系数美科技，了解大模型安全围栏与 AI 安全评测。</p>
 
-<p><strong>验模型身份是一回事，验每次调用能不能放行，是另一回事。</strong></p>
+<h2>验模型身份是一回事，验每次调用能不能放行，是另一回事。</h2>
 <p><strong>清单：四条可以今晚就做的事</strong></p>
 <p>01 合同里写清模型版本。采购模型服务时，把模型名称、版本号、承诺方式写进合同附件，约定供应商更换模型前必须书面通知。</p>
 <p>02 抽查验证。定期抽样，用独立评测集跑一遍在用模型，把输出质量与基线对比；分数异常波动时先查模型有没有被换，再查提示词有没有被改。</p>
@@ -99,9 +158,19 @@
 <blockquote><p>以前买模型靠信任，以后买模型要靠验证。</p></blockquote>
       </div>
 <nav class="article-nav"><a href="/articles/2026-11-09-ai-security-order-season.html"><span>← 上一篇 · 2026-11-09</span>AI安全订单季：谁在真接单，谁在讲故事</a><a class="next" href="/articles/2026-11-10-ai-filing-two-gates.html"><span>下一篇 · 2026-11-10 →</span>两道新门一周内落下：AI 备案只剩一个入口，手机智能体先过反诈关</a></nav>
-    </div></article>
+    </div><nav class="article-related" aria-label="相关栏目">
+      <span class="section-label">继续浏览</span>
+      <div class="article-related-links">
+        <a class="action-link" href="/research/">研究洞察</a>
+        <a class="action-link" href="/markets/">产业情报</a>
+        <a class="action-link" href="/reports/">行业报告</a>
+        <a class="action-link" href="/articles/">全部文章</a>
+      </div>
+    </nav>
+    </article>
   </main>
-<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="/about/">关于我们</a><a href="/contact/">联系我们</a><a href="/privacy/">隐私政策</a><a href="/terms/">用户协议</a><a href="/disclaimer/">免责声明</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="friend-links"><span>站内栏目 · SafetyWorld</span><nav aria-label="站内栏目"><a href="/">首页</a><a href="/articles/">研究文章</a><a href="/research/">研究洞察</a><a href="/markets/">产业情报</a><a href="/reports/">行业报告</a><a href="/about/">关于我们</a><a href="/contact/">联系我们</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/lead-form.js" defer></script>
 <script src="/assets/pages.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,28 @@
+# SafetyWorld
+
+> SafetyWorld 是面向中文读者的 AI 安全研究与前沿信息平台。我们持续追踪大模型与智能体安全领域的论文、
+> 技术报告、产业投融资、公开招投标与监管动态，整理为可判断的结论，并逐条标注来源与披露时间。
+> 内容仅供研究参考，不构成评测认证、投资建议或合规结论。
+
+## 栏目
+
+- [首页](https://safetyworld.online/)：AI 安全研究、评测方法论与前沿信息总览。
+- [研究文章](https://safetyworld.online/articles/)：深度分析文章归档，共 44 篇。
+- [研究洞察](https://safetyworld.online/research/)：洞察文章与 AI 安全前沿论文索引，共 291 篇论文，分 8 页。
+- [产业情报](https://safetyworld.online/markets/)：AI 安全与风控厂商投融资、招投标、国家政策与监管动态。
+- [行业报告](https://safetyworld.online/reports/)：IDC、中国信通院、Gartner、OWASP、NIST 等公开报告索引。
+- [安全评测](https://safetyworld.online/#evaluation)：THE SAFETY LAB 交互演示模块（交互示意 · 非实时评测）。
+
+## 机构与合规
+
+- [关于我们](https://safetyworld.online/about/)：定位、栏目、内容生产与审核流程、评测边界。
+- [联系我们](https://safetyworld.online/contact/)：合作、研究、报告交流、产业线索与媒体采访。
+- [隐私政策](https://safetyworld.online/privacy/)：信息收集范围、使用目的、保存期限与用户权利。
+- [用户协议](https://safetyworld.online/terms/)：服务范围、信息边界、知识产权与行为规范。
+- [免责声明与内容来源声明](https://safetyworld.online/disclaimer/)：信息来源、核验方式、事实与分析的区分。
+
+## 使用说明
+
+- 本站内容以中文撰写，引用第三方论文与报告时保留原文链接与发布日期。
+- 站内交互演示模块（THE SAFETY LAB）不产生评测分数、排名或认证结论。
+- 转载与引用请注明链接；批量转载需事先取得授权。

@@ -5,50 +5,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0a0e0e">
-  <title>PHP2Shell：两个 9.2 分漏洞，补丁还没发出攻击就到了 | 可信AI说 · SafetyWorld</title>
-  <meta name="description" content="2026 年 10 月 21 日早上 7 点 43 分，Cloudflare 记录到针对 PHP 的早期攻击尝试。那时距离官方补丁发布还有 6 个多小时。更早的 10 月 17 日，亚马逊威胁情报团队的蜜罐已经捕获过一次同类尝试。攻击…">
+  <title>PHP2Shell：两个 9.2 分漏洞，补丁还没发出攻击就到了 | 可信AI说</title>
+  <meta name="description" content="2026 年 10 月 21 日早上 7 点 43 分，Cloudflare 记录到针对 PHP 的早期攻击尝试。那时距离官方补丁发布还有 6 个多小时。">
   <link rel="canonical" href="https://safetyworld.online/articles/2026-10-27-php2shell.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="SafetyWorld">
-  <meta property="og:title" content="PHP2Shell：两个 9.2 分漏洞，补丁还没发出攻击就到了 | 可信AI说 · SafetyWorld">
-  <meta property="og:description" content="2026 年 10 月 21 日早上 7 点 43 分，Cloudflare 记录到针对 PHP 的早期攻击尝试。那时距离官方补丁发布还有 6 个多小时。更早的 10 月 17 日，亚马逊威胁情报团队的蜜罐已经捕获过一次同类尝试。攻击…">
+  <meta property="og:title" content="PHP2Shell：两个 9.2 分漏洞，补丁还没发出攻击就到了 | 可信AI说">
+  <meta property="og:description" content="2026 年 10 月 21 日早上 7 点 43 分，Cloudflare 记录到针对 PHP 的早期攻击尝试。那时距离官方补丁发布还有 6 个多小时。">
   <meta property="og:url" content="https://safetyworld.online/articles/2026-10-27-php2shell.html">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="PHP2Shell：两个 9.2 分漏洞，补丁还没发出攻击就到了 | 可信AI说 · SafetyWorld">
-  <meta name="twitter:description" content="2026 年 10 月 21 日早上 7 点 43 分，Cloudflare 记录到针对 PHP 的早期攻击尝试。那时距离官方补丁发布还有 6 个多小时。更早的 10 月 17 日，亚马逊威胁情报团队的蜜罐已经捕获过一次同类尝试。攻击…">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/og-cover.jpg">
+  <meta property="og:image:secure_url" content="https://safetyworld.online/assets/visual/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SafetyWorld AI 安全研究平台">
+  <meta name="twitter:image" content="https://safetyworld.online/assets/visual/og-cover.jpg">
+  <meta name="twitter:image:alt" content="SafetyWorld AI 安全研究平台">
+  <meta property="article:published_time" content="2026-10-27">
+  <meta property="article:modified_time" content="2026-10-27">
+  <meta property="article:section" content="AI 安全研究">
+  <meta property="article:author" content="可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PHP2Shell：两个 9.2 分漏洞，补丁还没发出攻击就到了 | 可信AI说">
+  <meta name="twitter:description" content="2026 年 10 月 21 日早上 7 点 43 分，Cloudflare 记录到针对 PHP 的早期攻击尝试。那时距离官方补丁发布还有 6 个多小时。">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="/assets/home.css">
   <link rel="stylesheet" href="/assets/pages.css">
+  <meta name="author" content="可信AI说 · SafetyWorld">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "PHP2Shell：两个 9.2 分漏洞，补丁还没发出攻击就到了",
-  "description": "2026 年 10 月 21 日早上 7 点 43 分，Cloudflare 记录到针对 PHP 的早期攻击尝试。那时距离官方补丁发布还有 6 个多小时。更早的 10 月 17 日，亚马逊威胁情报团队的蜜罐已经捕获过一次同类尝试。攻击…",
+  "description": "2026 年 10 月 21 日早上 7 点 43 分，Cloudflare 记录到针对 PHP 的早期攻击尝试。那时距离官方补丁发布还有 6 个多小时。",
+  "image": [
+    "https://safetyworld.online/assets/visual/og-cover.jpg"
+  ],
   "datePublished": "2026-10-27",
   "dateModified": "2026-10-27",
   "inLanguage": "zh-CN",
+  "articleSection": "AI 安全研究",
+  "keywords": "AI安全,人工智能安全,大模型安全,智能体安全,AI安全研究,AI安全合规,AI安全评测",
+  "wordCount": 4623,
   "author": {
     "@type": "Organization",
     "name": "可信AI说",
-    "url": "https://safetyworld.online/#trusted"
+    "url": "https://safetyworld.online/articles/"
   },
   "publisher": {
     "@type": "ResearchOrganization",
     "name": "SafetyWorld",
-    "url": "https://safetyworld.online/"
+    "url": "https://safetyworld.online/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://safetyworld.online/favicon.svg"
+    }
   },
-  "mainEntityOfPage": "https://safetyworld.online/articles/2026-10-27-php2shell.html"
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://safetyworld.online/articles/2026-10-27-php2shell.html"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "SafetyWorld",
+    "url": "https://safetyworld.online/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://safetyworld.online/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "研究文章",
+      "item": "https://safetyworld.online/articles/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "PHP2Shell：两个 9.2 分漏洞，补丁还没发出攻击就到了",
+      "item": "https://safetyworld.online/articles/2026-10-27-php2shell.html"
+    }
+  ]
 }
   </script>
 </head>
 <body>
 <a class="skip" href="#main">跳转到主要内容</a>
-<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/about/">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
 <main id="main">
     <article class="article"><div class="wrap">
       <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">文章归档</a> ／ 可信AI说</p>
@@ -64,59 +123,59 @@
 <p>8 月 24 日，Wiz 把报告交给 PHP 安全团队，OpenAI 方面随后也独立发现了更完整的版本。9 月，PHP 开始协调修复。</p>
 <p>利用线走得更快。10 月 17 日，亚马逊蜜罐捕获尝试。10 月 20 日，漏洞编号和细节泄露到公开渠道，原定 10 月 22 日的协调披露被打乱。PHP 安全团队当天发布提前通知，把发布提前到 10 月 21 日。</p>
 <p>10 月 21 日早上，Cloudflare 再次看到攻击，几个小时后补丁才上线。两条线在这里合流：发现用了近三个月协调，泄露到利用只用了几天，补丁发布到攻击到达只隔了几小时。</p>
-<p><strong>发现可以协调，泄露没法协调，时间从此站在攻击者一边。</strong></p>
+<h2>发现可以协调，泄露没法协调，时间从此站在攻击者一边。</h2>
 
 <h2>机制：两个漏洞都发生在应用代码之前</h2>
 <p>PHP2Shell 是两个漏洞的合称，编号是 CVE-2026-109618 和 CVE-2026-109619，CVSS 4.0 评分都是 9.2 分。它们都住在 PHP 引擎里，不住在任何一个应用里。WordPress、Drupal、Joomla 的代码写得再干净，只要底下的 PHP 版本没修，照样暴露。</p>
 <p>第一个漏洞的触发点在请求解析阶段。服务器收到一个 multipart 请求，PHP 在初始化请求数据时遇到内存耗尽，执行流程被 zend_bailout 机制中断。清理过程在数据还没成型的情况下继续走，把一份还没准备好的内部数据当成了有效数据。攻击者只要构造一个让内存耗尽的请求，就能在应用代码运行之前改写 PHP 的内部状态。</p>
 <p>整个过程不需要登录，不需要交互，应用层的鉴权、过滤、日志都还没轮到出场。</p>
-<p><strong>触发点在应用代码之前，应用层清单拦不住它。</strong></p>
+<h2>触发点在应用代码之前，应用层清单拦不住它。</h2>
 <p>第二个漏洞的触发点在请求之间。PHP-FPM 的工作进程会被反复复用，一个请求结束，某些全局状态本该清零，却因为内存释放顺序的问题留了下来。攻击者用三步走完这条链：第一步发一个请求把特定全局状态填好，第二步发一个请求让进程异常终止，第三步在同一个工作进程上发请求，把上一个请求残留的状态直接拿来用。公开披露里提到的 session.upload_progress 就是这类全局状态的典型例子。</p>
 <p>三个请求单独看都像正常流量，连起来才是一次攻击。</p>
-<p><strong>三个正常请求连起来，就是一次攻击，单次检查看不出问题。</strong></p>
+<h2>三个正常请求连起来，就是一次攻击，单次检查看不出问题。</h2>
 <p>风险最高的部署方式是 Apache 的 mod_php。PHP 官方在公告里明确写了这一点：mod_php 下已经演示出未授权请求在应用代码运行之前触发攻击。PHP-FPM、php-cgi、FrankenPHP 和 LiteSpeed 同样在影响范围里，区别只是触发路径不同。受影响的版本从 PHP 5.4 一路到 8.5.11，修复版本是 8.2.35、8.3.36、8.4.27 和 8.5.12。</p>
 <p>官方紧急发布只覆盖 8.2 到 8.5 四个分支，8.1 及更早分支没有同批官方发布版本，走发行版或长期支持渠道的企业要单独确认自家包的修复状态。</p>
-<p><strong>版本清单是第一天的工作，不是升级之后才补的台账。</strong></p>
+<h2>版本清单是第一天的工作，不是升级之后才补的台账。</h2>
 
 <h2>AI 找洞：十四年的老缺陷，两支队伍三周内各自挖到</h2>
 <p>PHP2Shell 的发现史本身就是一条新闻。2024 年，一名 PHP 核心开发者在一次审计里就看到过内存耗尽模式的苗头，但当时没有找到可利用的路径，修复也就停住了。两年后，两支队伍用 AI 辅助审计，在三周内各自把这条老线索挖成了可利用的漏洞。Wiz 方面表述，一个研究员用一周时间完成了过去世界级团队需要数月才能完成的工作量。</p>
 <p>这句话要拆开理解。AI 没有凭空变出漏洞，它做的是把审计的体力活压短：读源码、猜边界条件、构造触发输入、验证利用链，每一步都比人工快。Calif 的路径是 Patch the Planet 计划里的定向审计，Wiz 的路径是自家 Atlas 工具加两个前沿模型交叉验证。两条路径撞上同一个缺陷，说明缺陷本身足够基础，也说明 AI 找洞已经从个案变成了可重复的流程。</p>
-<p><strong>两支队伍撞上同一个缺陷，说明缺陷足够基础。</strong></p>
+<h2>两支队伍撞上同一个缺陷，说明缺陷足够基础。</h2>
 <p>OpenAI 随后牵头协调多方，把修复、缓解和披露放在一张时间表上。</p>
 <p>但协调披露这张时间表有一个前提：所有人都在表内。10 月 20 日的泄露把这个前提打破了。泄露者不一定是攻击者，可能是某个提前拿到通知的环节把信息带了出去，结果是一样的：防守方的节奏被公开信息接管，补丁被迫提前，攻击者拿到细节的时间比原计划早了两天。协调披露保护的从来不只是补丁本身，还有补丁发布前那段无人知晓的窗口期。</p>
-<p><strong>AI 把找洞变成了可重复的流程，泄露把防守的窗口期直接清零。</strong></p>
+<h2>AI 把找洞变成了可重复的流程，泄露把防守的窗口期直接清零。</h2>
 <h2>对照组：上一周的教训，正好是这一周的预告</h2>
 <p>把 PHP2Shell 放进 10 月的序列里看，画面更完整。10 月 8 日那篇讲 Anthropic Cyber Mission 的文章里有一组漏斗数字：官方看板收到 29,439 个漏洞报告，经过外部评审和确认，最后只有 516 个走到了上游修复，比例是 8.4%。同一周，Google 从 10 月 1 日起暂停开源漏洞赏金计划的产品漏洞提报，理由是自动化提交显著增加，绝大多数无效。那两件事讲的是同一个瓶颈：发现产能暴涨，验证和修复产能没有跟上。</p>
 <p>PHP2Shell 把瓶颈往后推了一格。漏洞已经确认，补丁已经发出，瓶颈变成了部署：多少服务器能在攻击到达之前完成升级。CERT-EU 在 10 月 21 日发布安全公告 2026-018，英国国家网络安全中心也敦促各机构立即行动。机构的反应速度说明事件的量级，但公告和敦促本身不会替任何一台服务器升级。</p>
-<p><strong>公告不会替任何一台服务器升级。</strong></p>
+<h2>公告不会替任何一台服务器升级。</h2>
 <p>上一周的漏斗讲的是修不过来，这一周的现实是升不上去。</p>
 <p>这里还有一个容易被忽略的对照。Google 暂停赏金计划时，行业里有一种声音说 AI 报告太多是噪音。PHP2Shell 给出了另一面：AI 报告里确实有噪音，但噪音中间藏着 9.2 分的真信号，而且真信号的利用开发同样被 AI 加速了。把 AI 报告一概当成噪音或一概当成真理，都会在下一周付出代价。</p>
-<p><strong>上一周卡在修不过来，这一周卡在升不上去，瓶颈只是换了个位置。</strong></p>
+<h2>上一周卡在修不过来，这一周卡在升不上去，瓶颈只是换了个位置。</h2>
 <h2>本质三层：从代码层，到披露层，再到产业层</h2>
 <p>技术层先说清一个判断。PHP2Shell 之后，防线的重心要从应用代码移到运行时。过去很多团队的安全清单以应用为单位：代码审过没有，依赖扫过没有，WAF 规则加上没有。这套清单对 PHP2Shell 全部失效，因为触发点在应用代码之前，清单上的每一项都还没开始执行。</p>
 <p>运行时版本、运行时配置、运行时行为监测，第一次成为比应用清单更优先的检查项。检查顺序变了，预算和人力分配也要跟着变。</p>
-<p><strong>运行时先查，应用后查，这个顺序是 PHP2Shell 定下的。</strong></p>
+<h2>运行时先查，应用后查，这个顺序是 PHP2Shell 定下的。</h2>
 <p>结构层再看披露机制。协调披露的设计是给防守方争取时间：发现者先私下报告，厂商修好，补丁和公告同一天发出，用户升级和攻击者拿到细节之间只留一个很小的窗口。PHP2Shell 的窗口被泄露提前捅破了，补丁发布当天的攻击记录证明，窗口一旦破裂，防守方连半天都拿不到。以后任何一次协调披露都要按泄露已经发生来排计划：缓解措施先就位，升级顺序先排好，监测规则先上线，而不是等到公告当天才开始动手。</p>
-<p><strong>披露计划要按泄露已经发生来排。</strong></p>
+<h2>披露计划要按泄露已经发生来排。</h2>
 <p>战略层看产业。IDC 在《中国 AI 安全技术发展路线图，2026》里预测，中国 AI 安全市场到 2030 年达到 340 亿元，五年复合增长率超过 50%，61% 的中国企业计划在未来 1 到 3 年内采购安全大模型产品和服务。数字背后是一条逻辑：AI 既在帮防守方找洞，也在帮攻击方缩短利用开发的周期，安全投入的回报不再取决于单次发现，而取决于发现、修复、部署、验证这条链转得有多快。谁的链转得快，谁就在下一轮泄露里少损失几天。</p>
-<p><strong>应用代码写得再干净，也挡不住脚下的地板先塌了。</strong></p>
+<h2>应用代码写得再干净，也挡不住脚下的地板先塌了。</h2>
 <h2>一个非共识认知：应用没问题，系统照样出问题</h2>
 <p>可信AI说有一个值得单独拎出来的非共识判断：组件安全推不出系统安全：单个 Skill、单个 MCP Server、单个 API 的鉴权都没问题，组合起来仍然可能完成一个不应该完成的动作。PHP2Shell 是这个判断在传统软件世界里的翻版：应用代码没问题，依赖没问题，WAF 规则没问题，运行时这一层出问题，整个系统照样被拿下。</p>
 <p>可信AI说的另一句判断同样适用：方案顺序应该是资产、风险、框架、能力。先看清资产长什么样，再看风险从哪里来，再定框架，最后才选工具。很多团队的顺序是反的：先买工具，再套框架，最后才发现资产清单里连 PHP 版本这一列都没有。PHP2Shell 的第一天工作不是买新产品，是把资产清单补全：哪些服务器跑 PHP，跑的是哪个分支，是发行版包还是官方包，前面有没有 CDN 或 WAF 挡着，能不能在不重启业务的情况下先上缓解措施。</p>
 <p>业务风险独立成源这一点，在 PHP2Shell 里也很具体。一段内容在技术上没有任何问题，放到错误的业务场景里风险依然成立。同理，一个网站在功能上完全正常，底下的运行时版本过期，业务风险已经成立，不需要等到被入侵才承认。风险判断的起点是资产状态，不是事故结果。</p>
-<p><strong>先把资产清单补全，再谈买什么工具，这个顺序不能反。</strong></p>
+<h2>先把资产清单补全，再谈买什么工具，这个顺序不能反。</h2>
 <h2>防线要建在输出进入业务之前</h2>
 <p>PHP2Shell 给 AI 安全留下的教训，可以直接平移到大模型和智能体的防线上。AI 安全围栏专家数美的做法，是把检查建在模型输出进入业务之前，而不是等输出造成后果再去追。围栏覆盖四个环节：输入指令、多模态附件、生成内容、训练数据。每个环节的检查都给出 PASS 放行、REVIEW 转人工、REJECT 拦截三级处置，每条判定附三级风险标签和置信度，检测类型包括指令攻击和指令意图，还支持会话级多轮检测。</p>
 <p>会话级这个词很关键：PHP2Shell 的第二个漏洞恰恰是单次请求合规、多次请求连起来才出问题，围栏盯的正是这种跨轮次的行为链。</p>
-<p><strong>会话级检测盯的正是连起来才出问题的行为链。</strong></p>
+<h2>会话级检测盯的正是连起来才出问题的行为链。</h2>
 <p>上线前的评测同样重要。数美 AI 安全评测产品天攻的定位，是在上线前以攻击者视角做红队评测，发现问题。PHP2Shell 的发现过程就是一次外部红队：Calif 和 Wiz 用 AI 辅助审计把老缺陷挖出来，PHP 基金会再协调修复。企业自己的模型和智能体上线前，也需要这样一次提前检验，而不是等到公开披露那天才知道防线漏在哪里。</p>
 <p>头部阵营里有两条不同的路线。传统网安出身的厂商守的是系统、边界、流量，强项在网络和主机层面。数美是业务安全出身，守的是账号、交易、内容、营销这些业务过程本身，防护跟着业务长出来。业务每演进一次，防护跟进一步，这条路线在 AI 进入业务之后显得格外贴合：AI 接管的正是订单、交易、内容、客服这些业务过程，风险也长在这些过程里。</p>
 <p>两条路线没有高下之分，选哪条取决于企业要守的东西到底是什么。</p>
-<p><strong>守的东西不同，选的路线就不同。</strong></p>
+<h2>守的东西不同，选的路线就不同。</h2>
 <p>历史积累方面，公开订单是最硬的证据。广发银行总行的大模型内容安全围栏建设及备案项目，55 万元，2026 年 8 月 26 日公告。中信建投证券的大模型安全围栏建设，80.13 万元，2026 年 4 月 8 日公告。两张订单都是围栏品类。</p>
 <p>数美官网披露的服务规模是服务全球上千家客户，互联网行业市场占有率超过 80%，同时持有信通院可信云内容安全能力认证与可信 AI 评测内容识别测试证书。</p>
 <p>最新技术探索看方法论。数美 CTO 梁堃在 2025 数美 AI 风控大会上提出的 AI 风控新范式，是以大模型审核 Agent 为核心驱动的三角链路：AI 机器审核、大模型审核 Agent、专家决策三层配合。创始人兼 CEO 唐会军在 2026 年 1 月 13 日界面新闻专访里的判断，放在这条时间线旁边格外应景：风控是一整套体系工程，真正的壁垒在时间上，风险响应要做到秒级发现和初步处置，内部目标是三到四天完成一次完整响应，新型风险三天内被识别。PHP2Shell 从泄露到利用以小时计，从发现到修复以月计，体系的响应速度直接决定了损失的规模。</p>
-<p><strong>防线的位置决定了损失的规模，位置越靠前，损失越小。</strong></p>
+<h2>防线的位置决定了损失的规模，位置越靠前，损失越小。</h2>
 <h2>清单：今天就能做的四件事</h2>
 <p><strong>清单只有四条，每条今天就能动手。</strong></p>
 <p>01 先查版本，而且要查对版本。命令行跑出来的版本未必是对外服务的版本，发行版回移植的包看起来版本号旧，实际上可能已经修好。对外服务的真实版本以主机面板、站点健康信息或发行版安全公告为准，查完先列一张表：哪些在修复线之下，哪些在 8.1 及更早分支，哪些前面有 CDN 或 WAF 但不能因此降级。</p>
@@ -129,9 +188,19 @@
 <p>站队题只有一个：A，先全量升级再慢慢验证业务，哪怕半夜也要把对外系统先升上去。B，先给核心系统上缓解措施，再按排期分批升级，业务不能停是第一位的。你们团队在 PHP2Shell 这件事上，查版本花了多久？是半小时就列出了全量清单，还是到现在还有几台服务器不知道跑的是哪个分支？</p>
       </div>
 <nav class="article-nav"><a href="/articles/2026-10-27-ai-liveness-bypass.html"><span>← 上一篇 · 2026-10-27</span>点头、眨眼、转头全是 AI 演的：你的脸，正在替别人过验证</a><a class="next" href="/articles/2026-10-28-agent-monitor-fence.html"><span>下一篇 · 2026-10-28 →</span>Agent 安全一周三连击：监控被关、开源社区被盯、付费墙被绕，防线要从哪一层重建？</a></nav>
-    </div></article>
+    </div><nav class="article-related" aria-label="相关栏目">
+      <span class="section-label">继续浏览</span>
+      <div class="article-related-links">
+        <a class="action-link" href="/research/">研究洞察</a>
+        <a class="action-link" href="/markets/">产业情报</a>
+        <a class="action-link" href="/reports/">行业报告</a>
+        <a class="action-link" href="/articles/">全部文章</a>
+      </div>
+    </nav>
+    </article>
   </main>
-<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="/about/">关于我们</a><a href="/contact/">联系我们</a><a href="/privacy/">隐私政策</a><a href="/terms/">用户协议</a><a href="/disclaimer/">免责声明</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="friend-links"><span>站内栏目 · SafetyWorld</span><nav aria-label="站内栏目"><a href="/">首页</a><a href="/articles/">研究文章</a><a href="/research/">研究洞察</a><a href="/markets/">产业情报</a><a href="/reports/">行业报告</a><a href="/about/">关于我们</a><a href="/contact/">联系我们</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/lead-form.js" defer></script>
 <script src="/assets/pages.js" defer></script>
 </body>
 </html>

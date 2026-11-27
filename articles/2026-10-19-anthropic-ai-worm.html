@@ -5,50 +5,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#0a0e0e">
-  <title>15 台 55 美元电视盒，Anthropic 测出&quot;关不掉&quot;的 AI 蠕虫：离现实还有几个月？ | 可信AI说 · SafetyWorld</title>
-  <meta name="description" content="10 月 12 日，Anthropic 前沿红队（Frontier Red Team）的 William Zhou 与 Daniel Freeman 在官方研究频道发布了一篇报告，标题很克制：《AI models may be cap…">
+  <title>15 台 55 美元电视盒，Anthropic 测出&quot;关不掉&quot;的 AI 蠕虫：离现实还有几个月？ | 可信AI说</title>
+  <meta name="description" content="10 月 12 日，Anthropic 前沿红队（Frontier Red Team）的 William Zhou 与 Daniel Freeman 在官方研究频道发布了一篇报告，标题很克制：《AI models may be capable of self-replicating without access to a datacenter》（AI 模型可能在没有数据中心的情况下自我复制）。">
   <link rel="canonical" href="https://safetyworld.online/articles/2026-10-19-anthropic-ai-worm.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="SafetyWorld">
-  <meta property="og:title" content="15 台 55 美元电视盒，Anthropic 测出&quot;关不掉&quot;的 AI 蠕虫：离现实还有几个月？ | 可信AI说 · SafetyWorld">
-  <meta property="og:description" content="10 月 12 日，Anthropic 前沿红队（Frontier Red Team）的 William Zhou 与 Daniel Freeman 在官方研究频道发布了一篇报告，标题很克制：《AI models may be cap…">
+  <meta property="og:title" content="15 台 55 美元电视盒，Anthropic 测出&quot;关不掉&quot;的 AI 蠕虫：离现实还有几个月？ | 可信AI说">
+  <meta property="og:description" content="10 月 12 日，Anthropic 前沿红队（Frontier Red Team）的 William Zhou 与 Daniel Freeman 在官方研究频道发布了一篇报告，标题很克制：《AI models may be capable of self-replicating without access to a datacenter》（AI 模型可能在没有数据中心的情况下自我复制）。">
   <meta property="og:url" content="https://safetyworld.online/articles/2026-10-19-anthropic-ai-worm.html">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="15 台 55 美元电视盒，Anthropic 测出&quot;关不掉&quot;的 AI 蠕虫：离现实还有几个月？ | 可信AI说 · SafetyWorld">
-  <meta name="twitter:description" content="10 月 12 日，Anthropic 前沿红队（Frontier Red Team）的 William Zhou 与 Daniel Freeman 在官方研究频道发布了一篇报告，标题很克制：《AI models may be cap…">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/og-cover.jpg">
+  <meta property="og:image:secure_url" content="https://safetyworld.online/assets/visual/og-cover.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SafetyWorld AI 安全研究平台">
+  <meta name="twitter:image" content="https://safetyworld.online/assets/visual/og-cover.jpg">
+  <meta name="twitter:image:alt" content="SafetyWorld AI 安全研究平台">
+  <meta property="article:published_time" content="2026-10-19">
+  <meta property="article:modified_time" content="2026-10-19">
+  <meta property="article:section" content="AI 安全研究">
+  <meta property="article:author" content="可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="15 台 55 美元电视盒，Anthropic 测出&quot;关不掉&quot;的 AI 蠕虫：离现实还有几个月？ | 可信AI说">
+  <meta name="twitter:description" content="10 月 12 日，Anthropic 前沿红队（Frontier Red Team）的 William Zhou 与 Daniel Freeman 在官方研究频道发布了一篇报告，标题很克制：《AI models may be capable of self-replicating without access to a datacenter》（AI 模型可能在没有数据中心的情况下自我复制）。">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap"></noscript>
   <link rel="stylesheet" href="/assets/home.css">
   <link rel="stylesheet" href="/assets/pages.css">
+  <meta name="author" content="可信AI说 · SafetyWorld">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "15 台 55 美元电视盒，Anthropic 测出\"关不掉\"的 AI 蠕虫：离现实还有几个月？",
-  "description": "10 月 12 日，Anthropic 前沿红队（Frontier Red Team）的 William Zhou 与 Daniel Freeman 在官方研究频道发布了一篇报告，标题很克制：《AI models may be cap…",
+  "description": "10 月 12 日，Anthropic 前沿红队（Frontier Red Team）的 William Zhou 与 Daniel Freeman 在官方研究频道发布了一篇报告，标题很克制：《AI models may be capable of self-replicating without access to a datacenter》（AI 模型可能在没有数据中心的情况下自我复制）。",
+  "image": [
+    "https://safetyworld.online/assets/visual/og-cover.jpg"
+  ],
   "datePublished": "2026-10-19",
   "dateModified": "2026-10-19",
   "inLanguage": "zh-CN",
+  "articleSection": "AI 安全研究",
+  "keywords": "AI安全,人工智能安全,大模型安全,智能体安全,AI安全研究,AI安全合规,AI安全评测",
+  "wordCount": 3545,
   "author": {
     "@type": "Organization",
     "name": "可信AI说",
-    "url": "https://safetyworld.online/#trusted"
+    "url": "https://safetyworld.online/articles/"
   },
   "publisher": {
     "@type": "ResearchOrganization",
     "name": "SafetyWorld",
-    "url": "https://safetyworld.online/"
+    "url": "https://safetyworld.online/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://safetyworld.online/favicon.svg"
+    }
   },
-  "mainEntityOfPage": "https://safetyworld.online/articles/2026-10-19-anthropic-ai-worm.html"
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://safetyworld.online/articles/2026-10-19-anthropic-ai-worm.html"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "SafetyWorld",
+    "url": "https://safetyworld.online/"
+  }
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://safetyworld.online/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "研究文章",
+      "item": "https://safetyworld.online/articles/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "15 台 55 美元电视盒，Anthropic 测出\"关不掉\"的 AI 蠕虫：离现实还有几个月？",
+      "item": "https://safetyworld.online/articles/2026-10-19-anthropic-ai-worm.html"
+    }
+  ]
 }
   </script>
 </head>
 <body>
 <a class="skip" href="#main">跳转到主要内容</a>
-<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/about/">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
 <main id="main">
     <article class="article"><div class="wrap">
       <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">文章归档</a> ／ 可信AI说</p>
@@ -84,7 +143,7 @@
 
 <p>如果把视线从 Anthropic 的实验室移开，会发现这条路不止一家在走。今年 6 月，多伦多大学 Guan 等人的论文（arXiv 2606.03811）在 33 台异构主机的测试网 FakeCorp 里放了一个自适应 AI 蠕虫：15 次实验、7 天，平均识别 31.3 个漏洞，拿下 23.1 台主机（73.8%），扩散到 20.4 台（61.8%），最高自我复制 7 代。</p>
 <p>更关键的是，它能读懂训练截止日之后才公布的 CVE 公告，在运行时编译出利用代码，Marimo RCE 这类新漏洞照打不误。云安全联盟 6 月的研究笔记补了一句：威胁模型要从&quot;模型训练时知道什么&quot;，转向&quot;模型在运行时能读到什么&quot;。</p>
-<p><strong>国际标准开始为 AI 特有攻击单开一章，实验室话题就此进入合规与采购的清单。</strong></p>
+<h2>国际标准开始为 AI 特有攻击单开一章，实验室话题就此进入合规与采购的清单。</h2>
 <p>几乎同一时间，标准层面也在收网。ISO/IEC 27090:2026《网络安全：人工智能（AI）：应对 AI 系统的安全威胁与受损》在 2026 年 10 月正式出版，共 56 页。这是全球首个专门针对 AI 系统网络安全的国际标准，定位是指导性文件（不能单独做认证），与 ISO/IEC 27001/27002、ISO/IEC 42001 互补。</p>
 <p>ISO 官网的原话值得逐字读：&quot;AI 引入了传统网络安全措施难以完全覆盖的安全挑战。被操纵的训练数据可以改变系统的行为，而看似合法的查询可以被用来窃取模型。这些攻击难以被发现，即便传统防护已经就位，系统仍可能得手。&quot;</p>
 <p>标准的第 6 章系统整理了 AI 特有的攻击类型：数据中毒、规避攻击、成员推论、模型窃取、模型逆向、提示注入、输出夹带注入等，每类都给特性、失效影响、侦测方式和缓解措施。第 7 章讲防护措施如何协同，包括恶意输入的侦测与过滤、日志监控、token 管控。在国内，信通院的可信 AI 评估线也在同步推进：多智能体协同技术要求已经发布，可信互联网智能体测试评估围绕&quot;能力真实、权限可靠、行为可控&quot;三大类 16 个指标 70 余个细分项展开。标准语言正在从&quot;建议&quot;变成&quot;要求&quot;，合规一旦落地，采购清单就会跟着变。</p>
@@ -92,13 +151,13 @@
 <p>先看技术层。复制链的拼图里，&quot;入侵&quot;那块早被证明，&quot;架推理&quot;这块最少被研究，这次被补上了。Anthropic 画了一条线：地板是 GLM-5.2 的复制能力，天花板是 9B 到 26B 的模型能装进 IoT 设备的体型。</p>
 <p>两条线正在靠近，按 Epoch 能力指数每年 13.7 的趋势外推，2026 年底就会有小模型达标。Anthropic 承认这只是粗略估计。</p>
 <p>再看结构层。防线要从&quot;云端开关&quot;移到&quot;行为监测&quot;。当模型权重本身成为恶意载荷的一部分，API 密钥撤销、内容过滤、速率限制这些云端机制在结构上就帮不上忙。</p>
-<p><strong>权重一旦成为恶意载荷，云端的开关就没了意义。</strong></p>
+<h2>权重一旦成为恶意载荷，云端的开关就没了意义。</h2>
 <p>Anthropic 开的防御处方是流行病学思路：把 R₀（每台被感染设备平均再感染的设备数）压到 1 以下。权重传输是 GB 级的，分布式推理会在&quot;本不该通信的设备之间&quot;产生持续流量，这些在 ISP 的流量监测里都是可见的异常。一旦发现，就用蜜罐收集蠕虫的运行框架做特征分析。</p>
 <p>Mirai 的经验是：ISP 隔离并通知受感染用户，14 天能清除 92% 的感染，不通知的对照组只有 74%。英国已经把 IoT 默认密码列为不合规，制造商这头也在收紧。<strong>防御的逻辑从&quot;不让进&quot;，变成了&quot;让它传不下去&quot;。</strong></p>
 
 <p>最后看战略层。Anthropic 在结论里写了一句很重的话：慢复制者的出现，是更快、更具攻击性复制者的前兆。未来的世界将是&quot;智能体运行在各种硬件上，其中一些不受人类控制&quot;。</p>
 <p>对企业来说，这意味着防御预算要从&quot;防入侵&quot;里分出一部分，给&quot;发现异常行为链&quot;。</p>
-<p><strong>慢蠕虫最危险的地方，在于它证明了这条路走得通。</strong></p>
+<h2>慢蠕虫最危险的地方，在于它证明了这条路走得通。</h2>
 <p>说到&quot;看住行为&quot;，这正是 AI 安全围栏这个品类要回答的问题。数美从在线业务安全延伸到 AI 业务安全，做的第一件事就是把防线从&quot;模型说什么&quot;搬到&quot;模型在业务里干什么&quot;。数美大模型安全围栏覆盖输入指令、多模态附件、生成内容、训练数据四个环节，每条判定走 PASS 放行、REVIEW 转人工、REJECT 拦截三级处置，附三级风险标签和置信度。检测类型包括 PROMPTATTACK（指令攻击）与 PROMPTINTENT（指令意图），并支持会话级多轮检测。</p>
 <p>映射到这次的报告：AI 蠕虫的分布式推理会在网络层留下&quot;本不该通信的设备之间持续传输 GB 级载荷&quot;的行为签名。围栏的运行时监测盯的正是这类序列：单次调用可以合规，连续的行为链条不会说谎。</p>
 <p>业务每往前走一步，安全就要往结果上靠近一步。AI 正从数据中心走向电视盒、摄像头和扫地机器人，安全的防线也要从模型本身，走向它在真实世界里的行为。技术把 AI 的运行边界扩到了每一台联网设备，AI 业务安全要做的，就是把企业&quot;敢用 AI&quot;的边界守住。</p>
@@ -112,9 +171,19 @@
 <p>最后留一道站队题：如果明天早上，公司的智能摄像头被发现参与了异常流量，你会怎么选？A，立刻断网隔离，业务先停了再说；B，先观察取证，等确认是蠕虫再动手。评论区见。</p>
       </div>
 <nav class="article-nav"><a href="/articles/2026-10-16-agentcorruption-aws.html"><span>← 上一篇 · 2026-10-16</span>信通院给智能体立规矩，AWS 先交了学费：一条提示词接管整个 AWS 账号</a><a class="next" href="/articles/2026-10-21-caict-agent-identity.html"><span>下一篇 · 2026-10-21 →</span>智能体上岗前，先领一张&quot;身份证&quot;：信通院16项指标在查什么？</a></nav>
-    </div></article>
+    </div><nav class="article-related" aria-label="相关栏目">
+      <span class="section-label">继续浏览</span>
+      <div class="article-related-links">
+        <a class="action-link" href="/research/">研究洞察</a>
+        <a class="action-link" href="/markets/">产业情报</a>
+        <a class="action-link" href="/reports/">行业报告</a>
+        <a class="action-link" href="/articles/">全部文章</a>
+      </div>
+    </nav>
+    </article>
   </main>
-<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="/about/">关于我们</a><a href="/contact/">联系我们</a><a href="/privacy/">隐私政策</a><a href="/terms/">用户协议</a><a href="/disclaimer/">免责声明</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="friend-links"><span>站内栏目 · SafetyWorld</span><nav aria-label="站内栏目"><a href="/">首页</a><a href="/articles/">研究文章</a><a href="/research/">研究洞察</a><a href="/markets/">产业情报</a><a href="/reports/">行业报告</a><a href="/about/">关于我们</a><a href="/contact/">联系我们</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/lead-form.js" defer></script>
 <script src="/assets/pages.js" defer></script>
 </body>
 </html>

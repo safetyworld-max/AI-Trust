@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /404.html
+
+# 静态资源与排障路径不对索引开放
+Disallow: /baidu_verify_
+Disallow: /google5
 
 Sitemap: https://safetyworld.online/sitemap.xml
