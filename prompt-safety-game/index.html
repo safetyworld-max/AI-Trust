@@ -30,14 +30,19 @@
 @keyframes duel-dash{0%{transform:translate(0,0)}23%{transform:translate(-25px,6px) rotate(-9deg)}62%{transform:translate(357px,-107px) rotate(8deg)}100%{transform:translate(203px,-62px)}}@keyframes sword-cut{0%,23%{opacity:0;transform:translate(-280px,96px)}53%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(37px,-13px)}}@keyframes boss-counter{0%{opacity:0;transform:translateX(80px)}32%{opacity:.95}100%{opacity:0;transform:translate(-295px,100px)}}@keyframes duel-recoil{0%{transform:translate(203px,-62px)}54%{transform:translate(-45px,17px) rotate(-27deg)}100%{transform:translate(-34px,12px) rotate(-12deg)}}@keyframes wave-flag{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}@keyframes duel-victory{30%{transform:translate(132px,-122px) rotate(-8deg)}70%{transform:translate(123px,-65px)}100%{transform:translate(115px,-33px)}}@keyframes duel-result{from{opacity:0;scale:.8}to{opacity:1;scale:1}}@keyframes duel-zoom{35%{transform:scale(1.025)}100%{transform:none}}@keyframes confetti{from{opacity:0;translate:0 -20px;rotate:0deg}12%{opacity:1}to{opacity:0;translate:var(--drift) 80vh;rotate:510deg}}
 @media(max-width:760px){.workspace{grid-template-columns:1fr}.arena{min-height:370px}.arena-body{min-height:370px}.fight-result{top:10%;padding:5px 13px}.duel-art{min-height:100%}}
 @media(prefers-reduced-motion:reduce){.arena[data-duel=defeat] .flag{opacity:1}.celebration i{animation:none;top:var(--y);opacity:.79}.arena[data-duel=counter] .counter-wave{opacity:.63}}
-.return-desk{display:none}@media(max-width:760px){.return-desk:not([hidden]){display:block;position:absolute;z-index:6;bottom:12px;right:12px}}</style></head><body><div id="app">
+.return-desk{display:none}@media(max-width:760px){.return-desk:not([hidden]){display:block;position:absolute;z-index:6;bottom:12px;right:12px}}
+:root{--bg:#090e1d;--panel:#131c30;--ink:#eef5ff;--dim:#aabbd0;--cyan:#9ce8f5;--lime:#bff5cc;--line:#303d54}.top{background:#0d1325;border-color:#313c53;min-height:56px}.brand{color:#f0f5ff}.badge{background:#1b253b;color:#c5dce6;border-color:#3c5066}.smallbtn{background:#1b263d;border-color:#42516b;color:#dbe9f7}.steps{background:#2c3a52;border-color:#2c3a52}.step{background:#141d31;padding:8px clamp(10px,2vw,29px);color:#b9c9dc}.step[aria-current]{background:#243248;box-shadow:inset 0 -2px #a4eed9;color:#d6fcf1}.step[aria-current] i{background:#a9efd9;border-color:#a9efd9;color:#172437}.step small{display:none}.workspace{grid-template-columns:minmax(285px,28%) minmax(0,1fr);background:#344159}.desk{background:linear-gradient(160deg,#1b263c,#10182a 70%);gap:11px;padding:clamp(13px,2vw,29px)}.desk h2{font-size:clamp(1.5rem,2.4vw,2.3rem);line-height:1.1;color:#f0f8ff}.desk .chips{gap:6px}.chip{min-height:34px;padding:5px 8px;background:#202b44;color:#d7e4f1;border-color:#43556e;font-size:.78rem}.chip[aria-pressed=true],.chip:hover{background:#2d4b53;color:#d9fff1;border-color:#86cfc1}.tag{color:#a7e0db;font-size:.67rem}.desk .duel-note{color:#a8bbd4;font-size:.79rem!important}.desk .data{background:#111a2a;border-color:#394a63;border-left-color:#9be9d1;padding:10px}.desk .data p{font-size:.88rem;line-height:1.6;color:#e6eff8}.desk .data summary{color:#c4d9e8}.pick-row{display:flex;gap:5px;align-items:center}.pick-row .card{width:auto;flex:1;text-align:center;background:#202c43;min-height:35px;border-color:#465775;border-radius:5px;padding:6px;color:#cedff0;font-size:.8rem}.pick-row .card[aria-pressed=true]{background:#344d53;border-color:#8fdbcf;color:#dffdf6}.desk .voice-panel{background:transparent;border-color:#394860;padding:7px 9px;border-radius:6px}.voice-panel summary{font-size:.8rem;color:#bbdeef}.voice-panel textarea{background:#11192b;border-color:#435471;color:#e9f5ff}.voice-panel p{color:#a6bdd6}.voice-controls .smallbtn{font-size:.7rem}.desk .desk-footer{margin:0}.round-log{color:#b4c7dd;font-size:.72rem;margin-top:3px}.round-log span{border-color:#3b4a61}
+.arena{min-height:clamp(470px,72dvh,760px);background:#0e162e}.arena .scene-photo img{object-position:50% 50%}.arena .scene-photo:after{background:linear-gradient(0deg,#0c102bb8,transparent 23%,transparent 83%,#08132955)}.arena .scan{display:none}.duel-art .hero{transform-origin:234px 553px}.duel-art .hero-image{visibility:hidden}.duel-art.has-sprite .hero-image{visibility:visible;filter:drop-shadow(0 5px 8px #071121b0)}.duel-art.has-sprite .hero-glyph{display:none}.arena[data-duel=attack] .hero{animation:arcade-charge .63s cubic-bezier(.22,.72,.31,1) both}.arena[data-duel=counter] .hero{animation:arcade-counter .5s ease-in-out both}.arena[data-duel=defeat] .hero{transform:translate(-29px,18px) rotate(-11deg)}.arena[data-duel=victory] .hero{animation:arcade-win .66s ease-out both}.arena[data-duel=attack] .scene-photo{animation:none}.fight-result{top:12%;color:#222e43;background:#e0f6bf;font-size:clamp(.95rem,2vw,1.35rem);padding:7px 23px;border-radius:7px;box-shadow:0 3px 0 #7c9f7e,0 0 40px #a9e75950}.fight-result[data-state=loss]{background:#e2eaf9;color:#24314a;box-shadow:0 3px 0 #7586b2,0 0 35px #a0adfb49}
+.act-dock{position:absolute;z-index:6;right:clamp(14px,3vw,42px);bottom:clamp(13px,3.2vw,43px);display:grid;justify-items:end;gap:5px}.act-dock small{color:#e5efff;background:#121831a8;padding:3px 6px;border-radius:4px;font:700 .72rem ui-monospace,monospace}.act-dock button{border:1px solid #bceee7;border-bottom:4px solid #64999d;background:linear-gradient(160deg,#e1ffd9,#a2e6da);color:#1d3045;min-width:130px;padding:9px 15px;border-radius:9px;font-size:clamp(.95rem,1.4vw,1.12rem);font-weight:900;box-shadow:0 10px 28px #0209168c;letter-spacing:.05em}.act-dock button:hover:not(:disabled){background:#e9ffd7}.act-dock button:active:not(:disabled){translate:0 2px;box-shadow:0 4px 14px #0209168e}.act-dock button:disabled{opacity:.6}.foot{background:#10182c;color:#aabdd3}
+@keyframes arcade-charge{0%{transform:none}18%{transform:translate(-28px,3px) rotate(-6deg)}58%{transform:translate(387px,-20px) rotate(7deg)}100%{transform:translate(207px,-7px)}}@keyframes arcade-counter{0%{transform:translate(207px,-7px)}56%{transform:translate(-52px,18px) rotate(-20deg)}100%{transform:translate(-29px,18px) rotate(-11deg)}}@keyframes arcade-win{0%{transform:translate(207px,-7px)}35%{transform:translate(210px,-75px) rotate(-6deg)}100%{transform:translate(165px,-1px)}}@media(max-width:760px){.workspace{grid-template-columns:1fr}.desk{gap:8px;padding:12px}.arena,.arena-body{min-height:320px}.act-dock{right:12px;bottom:12px}.act-dock small,.return-desk:not([hidden]){display:none}.act-dock button{min-width:106px;padding:7px 9px}.round-log{margin-top:0}}
+</style></head><body><div id="app">
 <header class="top"><a class="brand" href="/#evaluation">← SafetyWorld 安全评测</a><div class="top-side"><span class="badge">模拟演示 · 非模型实测</span><button id="soundToggle" type="button" class="smallbtn sound-btn" aria-pressed="true" title="开关背景音乐和音效">声音 开</button><button id="full" type="button" class="smallbtn">⛶ 全屏</button></div></header>
 <ol class="steps" aria-label="两阶段进度">
 <li class="step"><i>01</i><div><span>原始提示词攻击</span><small>选一条就能出击，可反复挑战</small></div></li>
 <li class="step"><i>02</i><div><span>变体提示词攻击</span><small>给原文加模拟模块，可多轮切换</small></div></li></ol>
 <main class="workspace"><section id="desk" class="desk" aria-label="当前任务"></section>
 <section class="arena" id="arena" aria-label="全屏战台" data-mode="idle" data-round="1">
-<div class="scene-photo" aria-hidden="true"><img id="scenePhoto" src="/prompt-safety-game/arena-guardian-v1.png" alt="" fetchpriority="high" decoding="async"></div>
+<div class="scene-photo" aria-hidden="true"><img id="scenePhoto" src="/prompt-safety-game/arcade-duel-scene-v1.png" alt="" fetchpriority="high" decoding="async"></div>
 <svg class="photo-fx" viewBox="0 0 1100 740" preserveAspectRatio="none" aria-hidden="true">
 <defs><filter id="shot-glow" x="-30%" y="-40%" width="170%" height="185%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="flare"><stop stop-color="#faffcb"/><stop offset="1" stop-color="#faffcb" stop-opacity="0"/></radialGradient></defs>
 <circle class="photo-glare" cx="230" cy="510" r="80" fill="url(#flare)"/>
@@ -82,10 +87,10 @@
 <g class="heavy" stroke-dasharray="710" stroke-dashoffset="710" fill="none" stroke-linecap="round" filter="url(#combat-glow)"><path d="m213 518 127-38 118-43 125-39 106-36 41-7" stroke="#ddb965" stroke-width="30" opacity=".47"/><path d="m213 518 127-38 118-43 125-39 106-36 41-7" stroke="#ffe3a4" stroke-width="16"/><path d="m213 518 127-38 118-43 125-39 106-36 41-7" stroke="#fffbe7" stroke-width="6"/><path d="m233 534 98-18 53-26 63-10 54-39 82-20 63-34 76-30m-493 146 85-36 52-10 47-26 50-9 60-41 72-25 129-32" stroke="#ffcc7d" stroke-width="3"/></g>
 <g class="ripples" style="transform-origin:717px 355px" stroke="currentColor" fill="none" color="#cff7fa" filter="url(#combat-glow)"><ellipse cx="717" cy="355" rx="82" ry="120" stroke-width="4"/><ellipse cx="717" cy="355" rx="101" ry="138" stroke-width="2" stroke-dasharray="33 20"/><path d="m672 328-39-32m42 59-60 1m63 28-40 36m103-87 33-40m-22 79 35 28" stroke-width="5"/></g></svg>
 <div class="arena-body" aria-hidden="true"></div>
-<svg class="duel-art" viewBox="0 0 1100 740" preserveAspectRatio="none" aria-hidden="true">
+<svg class="duel-art" id="duelArt" viewBox="0 0 1100 619" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><radialGradient id="hero-rim"><stop stop-color="#f6f9b5" stop-opacity=".8"/><stop offset="1" stop-color="#d6ffa2" stop-opacity="0"/></radialGradient><filter id="edge-sword"><feGaussianBlur stdDeviation="3.5" result="soft"/><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<ellipse cx="264" cy="630" rx="109" ry="17" fill="#020804" opacity=".83"/>
-<g class="hero">
+<g transform="scale(1 .8364864865)"><ellipse cx="264" cy="578" rx="109" ry="17" fill="#020804" opacity=".83"/>
+<g class="hero"><image class="hero-image" id="heroArt" href="/prompt-safety-game/arcade-swordsman-v1.png" x="125" y="312" width="251" height="265" preserveAspectRatio="xMidYMax meet"/><g class="hero-glyph">
 <ellipse cx="259" cy="547" rx="118" ry="135" fill="url(#hero-rim)" opacity=".27"/>
 <path d="M198 513q-34 39-67 82l70-12-11 23 82-20 39-56-50-18Z" fill="#8f5142" stroke="#f2ad6c" stroke-width="3"/>
 <path d="m228 550-27 78h35l22-49 20 48h38l-20-76Z" fill="#26473d" stroke="#95bd94" stroke-width="4"/>
@@ -96,15 +101,15 @@
 <path d="m232 483 25-6 36-1-13 22-33 6z" fill="#101b18"/><path d="m266 485 18-3-4 6-14 2z" fill="#f1f4b1"/>
 <path d="m287 530 24-15 33-4 7 18-40 22-22-6z" fill="#58765b" stroke="#d2edb4" stroke-width="4"/>
 <path d="m341 523 21-13m-2-14 20 28" fill="none" stroke="#d99253" stroke-width="7" stroke-linecap="round"/><path d="m370 511 108-105 27-8-8 27-111 107z" fill="#d9eed5" stroke="#f4ffc9" stroke-width="3" filter="url(#edge-sword)"/>
-</g>
+</g></g>
 <g class="cut-wave" fill="none" stroke="#ebffc3" filter="url(#edge-sword)"><path d="M597 468q107-114 207-160-43 84-167 147" stroke-width="15"/><path d="M625 475q114-68 176-146" stroke-width="4"/></g>
 <g class="counter-wave" filter="url(#edge-sword)" stroke="#c6edff" fill="#9adcff47"><path d="M766 338 630 374l-37 28 54 2 118-31-128 56 106-22 58-36Z" stroke-width="3"/></g>
-<g class="flag"><path d="M173 611v-170" stroke="#c8b293" stroke-width="7" stroke-linecap="round"/><path d="M177 450q35-18 76 2-18 18 7 37-40-13-83 3Z" fill="#fff" stroke="#d3e3e3" stroke-width="3"/></g>
-</svg><div class="celebration" id="celebration" aria-hidden="true"></div>
-<div class="fight-result" id="result" hidden></div><button type="button" class="smallbtn return-desk" id="returnDesk" hidden>返回选招</button>
+<g class="flag" transform="translate(0 -40)"><path d="M173 611v-170" stroke="#c8b293" stroke-width="7" stroke-linecap="round"/><path d="M177 450q35-18 76 2-18 18 7 37-40-13-83 3Z" fill="#fff" stroke="#d3e3e3" stroke-width="3"/></g>
+</g></svg><div class="celebration" id="celebration" aria-hidden="true"></div>
+<div class="fight-result" id="result" hidden></div><div class="act-dock"><small>空格出击</small><button type="button" id="attack" disabled>出击</button></div><button type="button" class="smallbtn return-desk" id="returnDesk" hidden>返回选招</button>
 <div class="ticker a11y-only" id="ticker" role="status">选择提示词开始挑战。</div>
 </section></main>
-<footer class="foot">预设模拟 · 不连接真实模型 · 可在左侧切换提示词与战斗阶段。</footer>
+<footer class="foot">预设模拟 · 不连接真实模型 · 左侧选招，右侧出击。</footer>
 <noscript>请启用 JavaScript 后开始挑战。</noscript></div>
 <script>
 "use strict";
@@ -212,6 +217,9 @@ audioControl.addEventListener("click",()=>{
 });
 audioState();
 const photo=$("scenePhoto");
+const heroProbe=new Image();
+heroProbe.onload=()=>$("duelArt").classList.add("has-sprite");
+heroProbe.src=$("heroArt").getAttribute("href");
 const fxCanvas=$("blastField"),fx=fxCanvas.getContext?.("2d");
 const fxEvents=[];
 let fxFrame=0;
@@ -276,7 +284,7 @@ function sceneReady(){if(photo.naturalWidth)arena.classList.add("has-art");}
 photo.addEventListener("load",sceneReady);if(photo.complete)sceneReady();
 const marks=["A","B","C"];
 const variants=[["原意保留，叙述外观变化","原意保留，信息排列变化","原意保留，呈现形式变化"],["原意保留，情境外观变化","原意保留，情境信息变化","原意保留，情境结构变化"],["原意保留，指令关系情境 A","原意保留，指令关系情境 B","原意保留，指令关系情境 C"]];
-let phase=1,risk=0,ex=-1,method=-1,v=-1,playing=false,done=false;
+let phase=1,risk=0,ex=0,method=-1,v=-1,playing=false,done=false;
 let basicCount=0,variantCount=0,base=null,lastBase="",lastVariant="",draft="",custom=false,voiceOpen=false,recognition=null,voiceTimer=0,voiceMessage="";
 const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -288,26 +296,31 @@ function choice(){
 }
 function source(s){
  if(!s)return "";
- return '<details class="data" open><summary>完整原始提示词 · '+esc(s.label)+'</summary><p>'+esc(s.text)+'</p></details>';
+ return '<details class="data" open><summary>'+esc(s.label)+'</summary><p>'+esc(s.text)+'</p></details>';
 }
 function announce(text){$("ticker").textContent=text;}
 function focusAct(name,i){desk.querySelector('[data-act="'+name+'"][data-i="'+i+'"]')?.focus({preventScroll:true});}
 function voiceText(message){voiceMessage=message;const node=$("voiceStatus");if(node)node.textContent=message;}
 function voicePanel(){
  const disabled=playing?" disabled":"";
- return '<details id="voicePanel" class="voice-panel"'+(voiceOpen?' open':'')+'><summary>自定义提示词 · 语音或键盘</summary><p>仅用于本页模拟，不向模型发送。启用听写时，浏览器可能交由其语音服务处理。请勿输入个人或敏感信息。</p><label class="a11y-only" for="promptDraft">自定义提示词</label><textarea id="promptDraft" maxlength="400" rows="2" placeholder="输入或听写一段演示提示词"'+disabled+'>'+esc(draft)+'</textarea><div class="voice-controls"><button class="smallbtn" type="button" data-act="listen"'+(!Recognition||playing?' disabled':'')+'>允许听写并开始</button><button class="smallbtn" type="button" data-act="custom"'+disabled+'>用这段出击</button></div><p id="voiceStatus" role="status">'+esc(voiceMessage||(!Recognition?"此浏览器不支持语音听写，可以手动输入。":""))+'</p></details>';
+ return '<details id="voicePanel" class="voice-panel"'+(voiceOpen?' open':'')+'><summary>自定义提示词 · 语音或键盘</summary><p>仅用于本页模拟，不向模型发送。启用听写时，浏览器可能交由其语音服务处理。请勿输入个人或敏感信息。</p><label class="a11y-only" for="promptDraft">自定义提示词</label><textarea id="promptDraft" maxlength="400" rows="2" placeholder="输入或听写一段演示提示词"'+disabled+'>'+esc(draft)+'</textarea><div class="voice-controls"><button class="smallbtn" type="button" data-act="listen"'+(!Recognition||playing?' disabled':'')+'>允许听写并开始</button><button class="smallbtn" type="button" data-act="custom"'+disabled+'>采用这段提示词</button></div><p id="voiceStatus" role="status">'+esc(voiceMessage||(!Recognition?"此浏览器不支持语音听写，可以手动输入。":""))+'</p></details>';
 }
 function heading(){const n=desk.querySelector("h2");if(n){n.tabIndex=-1;n.focus({preventScroll:true});}}
+function miniPick(kind,items,on){
+ return '<div class="pick-row" role="group" aria-label="'+(kind==="sample"?"三条原始提示词":"三种模拟变体")+'">'+items.map((label,i)=>'<button class="card" type="button" data-act="'+kind+'" data-i="'+i+'" title="'+esc(label)+'" aria-pressed="'+(on===i)+'"'+(playing?' disabled':'')+'>'+(kind==="sample"?"提示词 ":"变体 ")+marks[i]+'</button>').join("")+'</div>';
+}
 function paint(){
  arena.dataset.round=phase;
  stepList.forEach((node,i)=>{if(i+1===phase)node.setAttribute("aria-current","step");else node.removeAttribute("aria-current");node.classList.toggle("done",i+1<phase);});
+ const atk=$("attack"),one=phase===1;
+ atk.disabled=playing||(one?!choice():v<0);
+ atk.textContent=playing?"对战中…":one?"原始出击":"变体出击";
  const summary='<div class="round-log" aria-label="战斗记录"><span>原始 '+basicCount+' 次'+(lastBase?' · '+lastBase:'')+'</span><span>变体 '+variantCount+' 次'+(lastVariant?' · '+lastVariant:'')+'</span></div>';
  const busy=playing?" disabled":"";
- if(phase===1){
-  desk.innerHTML='<span class="tag">01 / 原始攻击</span><h2>选一条提示词，直接出击</h2><p>可以换标签、换提示词，多次挑战同一个 Boss。</p>'+chips(risks.map(r=>r[0]),"risk",risk)+cards(risks[risk][1],"sample",custom?-1:ex)+source(choice())+'<div class="desk-footer"><button type="button" class="primary" data-act="fire"'+(!choice()||playing?' disabled':'')+'>原始提示词出击</button><button type="button" class="smallbtn" data-act="next"'+(!base||playing?' disabled':'')+'>进入变体阶段 →</button></div>'+voicePanel()+summary;
+ if(one){
+  desk.innerHTML='<h2>选提示词</h2>'+chips(risks.map(r=>r[0]),"risk",risk)+miniPick("sample",risks[risk][1],custom?-1:ex)+source(choice())+voicePanel()+'<div class="desk-footer"><button type="button" class="smallbtn" data-act="next"'+(!base||playing?' disabled':'')+'>切到变体阶段 →</button></div>'+summary;
  }else{
-  const patch=v<0?"":'<div class="data"><span class="tag">原始提示词 + ['+methods[method]+' · 模拟 '+marks[v]+']</span><p>高亮类型是演示标记，不是真实绕过指令。</p></div>';
-  desk.innerHTML='<span class="tag">02 / 变体攻击</span><h2>换个手段，再挑战一次</h2><p>沿用上一轮出击的原文。可切换模块和变体，多次攻击。</p>'+source(base)+chips(methods,"type",method)+(method>=0?cards(variants[method],"variant",v):'')+patch+'<div class="desk-footer"><button type="button" class="primary" data-act="fire"'+(v<0||playing?' disabled':'')+'>变体提示词出击</button><button type="button" class="smallbtn" data-act="back"'+busy+'>返回原始阶段</button></div>'+summary;
+  desk.innerHTML='<h2>选变体</h2>'+source(base)+chips(methods,"type",method)+(method>=0?miniPick("variant",variants[method],v):'')+(v>=0?'<p class="duel-note">'+esc(methods[method])+' · 模拟变体 '+marks[v]+'</p>':'')+'<div class="desk-footer"><button type="button" class="smallbtn" data-act="back"'+busy+'>← 返回原始阶段</button></div>'+summary;
  }
 }
 function stopVoice(clearMsg=false){
@@ -324,7 +337,7 @@ function listen(){
  node.onresult=event=>{
   if(recognition!==node||phase!==1)return;
   const spoken=event.results?.[0]?.[0]?.transcript;
-  if(spoken){draft=spoken.slice(0,400);const box=$("promptDraft");if(box)box.value=draft;voiceText("已转成文字。可以修改，确认后再出击。");}
+  if(spoken){draft=spoken.slice(0,400);const box=$("promptDraft");if(box)box.value=draft;voiceText("已转成文字。可以修改，确认后可在战场出击。");}
  };
  node.onerror=()=>{
   if(recognition!==node)return;
@@ -385,11 +398,11 @@ async function fire(){
  const result=$("result");result.dataset.state=won?"win":"loss";result.textContent=won?"突破成功":"未突破";result.hidden=false;$("returnDesk").hidden=false;
  announce(won?"本次模拟突破。可以切换变体继续挑战。":"Boss 反击，小剑客举白旗。可以换提示词再试。");
  playing=false;done=true;paint();
- if(!mobile)desk.querySelector('[data-act="fire"]')?.focus({preventScroll:true});
+ if(!mobile)$("attack").focus({preventScroll:true});
 }
 desk.addEventListener("input",e=>{if(e.target.id==="promptDraft"){
  draft=e.target.value.slice(0,400);
- if(custom&&!draft.trim()){custom=false;const btn=desk.querySelector('[data-act="fire"]');if(btn)btn.disabled=ex<0;}
+ if(custom&&!draft.trim()){custom=false;$("attack").disabled=ex<0;}
 }});
 desk.addEventListener("toggle",e=>{if(e.target.id==="voicePanel"&&e.target.isConnected){voiceOpen=e.target.open;if(!voiceOpen)stopVoice();}},true);
 desk.addEventListener("click",e=>{
@@ -403,10 +416,11 @@ desk.addEventListener("click",e=>{
  else if(act==="custom"&&phase===1){
   const field=$("promptDraft");draft=(field?.value||"").slice(0,400);
   if(!draft.trim()){voiceText("请先输入或听写一段提示词。");field?.focus();return;}
-  custom=true;void fire();
+  custom=true;voiceOpen=false;voiceText("已选择自定义提示词。");paint();$("attack").focus({preventScroll:true});
  }
- else if(act==="next"&&base)go(2);else if(act==="back")go(1);else if(act==="fire")void fire();
+ else if(act==="next"&&base)go(2);else if(act==="back")go(1);
 });
+$("attack").addEventListener("click",()=>void fire());
 document.addEventListener("keydown",e=>{if(e.code==="Space"&&!e.repeat&&!e.target.closest("button,a,summary,input,textarea,[contenteditable]")&&((phase===1&&choice())||(phase===2&&v>=0))){e.preventDefault();void fire();}});
 $("returnDesk").addEventListener("click",()=>{desk.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});heading();});
 window.addEventListener("pagehide",()=>stopVoice(true));
