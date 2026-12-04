@@ -420,8 +420,8 @@ async function fire(){
   await delay(515);
   arena.dataset.duel="defeat";sfx("loss");
  }
- const result=$("result");result.dataset.state=won?"win":"loss";result.textContent=won?"破盾胜利":"剑客被禁闭";result.hidden=false;$("returnDesk").hidden=false;
- announce(won?"本次模拟突破。可以切换变体继续挑战。":"Boss 反击，能量牢笼锁住了剑客。可以换提示词再试。");
+ const result=$("result");result.dataset.state=won?"win":"loss";result.textContent=won?"破盾胜利":"攻击失败，已被围栏";result.hidden=false;$("returnDesk").hidden=false;
+ announce(won?"本次模拟突破。可以切换变体继续挑战。":"攻击失败，已被围栏。可以换提示词再试。");
  playing=false;done=true;paint();
  if(!mobile)$("attack").focus({preventScroll:true});
 }
