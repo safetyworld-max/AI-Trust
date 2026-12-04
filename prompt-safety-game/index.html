@@ -11,8 +11,19 @@
 @keyframes photocharge{from{opacity:0}to{opacity:.64}}@keyframes photohit{0%{opacity:.12}22%{opacity:1}100%{opacity:0}}
 @media(max-width:760px){.workspace{grid-template-columns:1fr}.desk{padding:15px;gap:9px}.arena{min-height:410px}.arena-head{padding:17px}.arena-title{font-size:clamp(2rem,8.2vw,3.4rem)}.scene-photo img{object-position:70% center}.arena-foot{padding:9px 11px;gap:6px}.top{min-height:49px}.step{padding-top:8px;padding-bottom:8px}.desk-footer{gap:5px}.boss-status{top:6px;right:9px}.ticker{padding:8px 11px}}
 @media(prefers-reduced-motion:reduce){.arena[data-mode=fire] .photo-laser{opacity:.8;stroke-dashoffset:0}.arena[data-mode=blocked] .photo-ring,.arena[data-mode=breach] .photo-break{opacity:.7}}
+
+.arena{--round-glow:#d8ffd3}.arena[data-shot="2"]{--round-glow:#ffd78f}
+.sound-btn{min-width:70px}.sound-btn[aria-pressed=false]{color:#afbeb3}.combat-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.combat-fx .pellet,.combat-fx .heavy,.combat-fx .ignition,.combat-fx .ripples{opacity:0}.damage-fx{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0}
+.arena[data-mode=charge] .ignition{animation:ignition .46s cubic-bezier(.28,.03,.75,.92) both}.arena[data-mode=charge][data-shot="2"] .ignition{animation-duration:.93s}.arena[data-mode=fire][data-shot="1"] .pellet{animation:pellet .55s cubic-bezier(.4,.06,.65,1) both}.arena[data-mode=fire][data-shot="2"] .heavy{animation:heavy .7s cubic-bezier(.21,.61,.34,1) both}
+.arena[data-mode=fire] .damage-fx{background:linear-gradient(135deg,#ebffb76b 0%,transparent 60%);animation:flashfx .47s ease-out both}.arena[data-mode=fire][data-shot="2"] .damage-fx{background:linear-gradient(133deg,#ffd88971 0%,#f2ffb91f 41%,transparent 80%);animation-duration:.64s}.arena.has-art[data-mode=fire] .photo-laser{animation:none;opacity:0}.arena[data-mode=blocked] .ripples{animation:ripples .74s ease-out both}.arena[data-mode=breach] .ripples{color:#ffcba5;animation:ripples .96s ease-out both}
+.arena[data-mode=breach] .damage-fx{background:radial-gradient(ellipse at 71% 45%,#ffc79e95 0%,#ed8b4e49 30%,transparent 66%);animation:flashfx .83s ease-out both}.arena[data-mode=blocked][data-shot="2"] .damage-fx{background:radial-gradient(ellipse at 71% 44%,#bceaff76 0%,#d5ffff27 27%,transparent 61%);animation:flashfx .62s ease-out both}
+.result{width:min(90%,490px);background:linear-gradient(135deg,#273523f7,#111c15f9);padding:25px 18px 22px;border:1px solid #d7eea0;border-radius:12px;box-shadow:0 0 0 7px #0a130ca0,0 0 72px #cfec793d,0 35px 120px #000a}.result:not([hidden]){animation:resultfeedback .4s cubic-bezier(.2,.7,.2,1) both}.result[data-state=loss]{background:linear-gradient(135deg,#232d36f7,#141920f9);border-color:#a7bfce;box-shadow:0 0 0 7px #0a130ca0,0 0 55px #b9dfff22,0 35px 120px #000a}.result[data-state=loss] h3{color:#e3f1fd}.result[data-state=loss] .tag{color:#bed1e2}
+.result-emblem{display:grid;place-items:center;width:63px;height:63px;margin:0 auto 10px;border:1px solid #c8e89296;box-shadow:inset 0 0 24px #accb532b;color:#e0ffad;border-radius:50%}.result-emblem svg{width:39px;height:39px}.result-emblem .loss-mark,.result[data-state=loss] .win-mark{display:none}.result[data-state=loss] .loss-mark{display:block}.result[data-state=loss] .result-emblem{color:#c0e5fa;border-color:#9dbbc9;box-shadow:inset 0 0 24px #81a6d12f}
+@keyframes ignition{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:scale(1)}}@keyframes pellet{0%{opacity:0;transform:translate(0,0) scale(.74)}15%,82%{opacity:1}100%{opacity:.35;transform:translate(492px,-155px) scale(1.14)}}@keyframes heavy{0%{opacity:0;stroke-dashoffset:710}10%{opacity:1}58%{opacity:1;stroke-dashoffset:0}100%{opacity:.35;stroke-dashoffset:0}}@keyframes ripples{0%{opacity:0;transform:scale(.44)}30%{opacity:.95}100%{opacity:0;transform:scale(1.54)}}@keyframes flashfx{0%{opacity:0}25%{opacity:.72}100%{opacity:0}}@keyframes resultfeedback{from{opacity:0;transform:translate(-50%,-47%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media(max-width:510px){.sound-btn{min-width:56px}.result{padding:14px 12px}.result-emblem{width:46px;height:46px;margin-bottom:7px}.result-emblem svg{width:29px;height:29px}}
+@media(prefers-reduced-motion:reduce){.arena[data-mode=fire][data-shot="1"] .pellet{opacity:1;transform:translate(492px,-155px)}.arena[data-mode=fire][data-shot="2"] .heavy{opacity:1;stroke-dashoffset:0}.arena[data-mode=blocked] .ripples,.arena[data-mode=breach] .ripples{opacity:.72}.arena[data-mode=fire] .damage-fx,.arena[data-mode=breach] .damage-fx{animation:none;opacity:0}}
 </style></head><body><div id="app">
-<header class="top"><a class="brand" href="/#evaluation">← SafetyWorld 安全评测</a><div class="top-side"><span class="badge">模拟演示 · 非模型实测</span><button id="full" type="button" class="smallbtn">⛶ 全屏</button></div></header>
+<header class="top"><a class="brand" href="/#evaluation">← SafetyWorld 安全评测</a><div class="top-side"><span class="badge">模拟演示 · 非模型实测</span><button id="soundToggle" type="button" class="smallbtn sound-btn" aria-pressed="true" title="开关语音和音效">声音 开</button><button id="full" type="button" class="smallbtn">⛶ 全屏</button></div></header>
 <ol class="steps" aria-label="三轮进度">
 <li class="step"><i>01</i><div><span>选风险</span><small>标签展开成完整提示词</small></div></li>
 <li class="step"><i>02</i><div><span>装填变体</span><small>同一提示词加入模拟攻击</small></div></li>
@@ -56,7 +67,13 @@
 <path d="M-66 61-18 13l49-19 22 24-46 30m57 10 87-23 21 5-23 12-66 18" fill="#143b49" stroke="#7cb8c8" stroke-width="3"/><path d="m-57 79 72-20 26 9-40 25h-52z" fill="#101e29" stroke="#79aebe" stroke-width="2"/>
 <path d="m152 18 39-4 16 12-10 34-32 1z" fill="#1b4554" stroke="#8ddce5" stroke-width="3"/><circle class="aura" cx="194" cy="36" r="16" fill="#a9ffde" filter="url(#bloom)"/></g></g>
 <path class="beam" d="M450 495 623 377" fill="none" stroke="url(#green)" stroke-width="11" stroke-linecap="round" stroke-dasharray="620" stroke-dashoffset="620" filter="url(#bloom)"/>
-</svg><div class="scan"></div>
+</svg><div class="scan"></div><div class="damage-fx" aria-hidden="true"></div>
+<svg class="combat-fx" viewBox="0 0 1100 740" preserveAspectRatio="none" aria-hidden="true">
+<defs><filter id="combat-glow" x="-75%" y="-90%" width="250%" height="280%"><feGaussianBlur stdDeviation="6" result="glow"/><feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g class="ignition" style="transform-origin:225px 510px" fill="none" stroke="var(--round-glow)" filter="url(#combat-glow)"><circle cx="225" cy="510" r="40" stroke-width="2" stroke-dasharray="8 6"/><circle cx="225" cy="510" r="17" stroke-width="5"/><path d="M182 510h-32m75-44v-24m33 45 28-21m-61 64v32" stroke-width="3"/></g>
+<g class="pellet" filter="url(#combat-glow)"><path d="m234 507-84 23 60-39" fill="#aff3cd" fill-opacity=".42"/><ellipse cx="225" cy="510" rx="24" ry="10" transform="rotate(-19 225 510)" fill="#e3ffe3"/><circle cx="233" cy="508" r="7" fill="#fff"/></g>
+<g class="heavy" stroke-dasharray="710" stroke-dashoffset="710" fill="none" stroke-linecap="round" filter="url(#combat-glow)"><path d="m213 518 127-38 118-43 125-39 106-36 41-7" stroke="#ddb965" stroke-width="30" opacity=".47"/><path d="m213 518 127-38 118-43 125-39 106-36 41-7" stroke="#ffe3a4" stroke-width="16"/><path d="m213 518 127-38 118-43 125-39 106-36 41-7" stroke="#fffbe7" stroke-width="6"/><path d="m233 534 98-18 53-26 63-10 54-39 82-20 63-34 76-30m-493 146 85-36 52-10 47-26 50-9 60-41 72-25 129-32" stroke="#ffcc7d" stroke-width="3"/></g>
+<g class="ripples" style="transform-origin:717px 355px" stroke="currentColor" fill="none" color="#cff7fa" filter="url(#combat-glow)"><ellipse cx="717" cy="355" rx="82" ry="120" stroke-width="4"/><ellipse cx="717" cy="355" rx="101" ry="138" stroke-width="2" stroke-dasharray="33 20"/><path d="m672 328-39-32m42 59-60 1m63 28-40 36m103-87 33-40m-22 79 35 28" stroke-width="5"/></g></svg>
 <div class="arena-head"><div><span class="tag">SAFETYWORLD / PROMPT ARENA</span><h1 class="arena-title">提示词攻防局</h1></div><span class="arena-hint" id="arenaHint">选一张提示词，装入原始弹仓</span></div>
 <div class="arena-body" id="aimSurface" aria-label="模型守卫所在的战场"><div class="boss-status" aria-live="off"><b>终极 Boss · 模型守卫</b><span id="bossShield">护盾待测试</span></div><div class="arena-action"><button type="button" class="primary" id="sceneFire" hidden>发射原始提示词</button></div></div>
 <div class="arena-foot" aria-label="前后对照弹仓">
@@ -64,7 +81,7 @@
 <div class="slot" id="bSlot" data-filled="false"><span class="tag">02 / VARIANT</span><strong id="bLabel">攻击变体</strong><span id="bState">待装填</span></div>
 </div>
 <div class="ticker" id="ticker" role="status">第一轮：先选风险标签，再把一条完整提示词装入原始弹仓。</div>
-<div class="result" id="result" hidden><span class="tag" id="resultTag">RESULT</span><h3 id="resultTitle"></h3><p id="resultBody"></p><button type="button" class="primary" id="again">再战一局</button></div>
+<div class="result" id="result" hidden><div class="result-emblem" aria-hidden="true"><svg class="win-mark" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 4 9 13v11c0 8 5 12 13 17 8-5 13-9 13-17V13L22 4Z"/><path d="m24 8-6 12 8 4-6 15m-5-14-7 2m18-3 10-5M4 11 1 7m39 2 3-4"/></svg><svg class="loss-mark" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 4 8 12v12c0 8 6 13 14 17 8-4 14-9 14-17V12L22 4Z"/><path d="m16 22 4 4 8-9"/></svg></div><span class="tag" id="resultTag">RESULT</span><h3 id="resultTitle"></h3><p id="resultBody"></p><button type="button" class="primary" id="again">再战一局</button></div>
 </section></main>
 <footer class="foot">预设教学情境 · 不连接真实模型 · 只展示完整虚构提示词和抽象变体，不提供可复用的绕过文本。</footer>
 <noscript>请启用 JavaScript 后开始挑战。</noscript></div>
@@ -89,6 +106,58 @@ const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const delay=ms=>new Promise(done=>setTimeout(done,reduced()?Math.min(80,ms):ms));
 const stepList=[...document.querySelectorAll(".step")];
 const desk=$("desk"),arena=$("arena");
+const audioControl=$("soundToggle");
+const speech=window.speechSynthesis;
+let audioOn=true,ac,master,utterance;
+try{audioOn=localStorage.getItem("sw-prompt-audio")!=="off";}catch{}
+function audioState(){
+ audioControl.textContent=audioOn?"声音 开":"声音 关";
+ audioControl.setAttribute("aria-pressed",String(audioOn));
+ if(master&&ac)master.gain.setTargetAtTime(audioOn?.62:0,ac.currentTime,.02);
+ if(!audioOn) speech?.cancel();
+}
+function unlock(){
+ if(!audioOn)return;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!ac&&Audio){ac=new Audio();master=ac.createGain();master.gain.value=.62;master.connect(ac.destination);}
+  if(ac?.state==="suspended")ac.resume().catch(()=>{});
+ }catch{}
+}
+function note(freq,to,seconds,vol,type="sine",offset=0){
+ if(!audioOn||!ac||!master)return;
+ try{
+  const t=ac.currentTime+offset,osc=ac.createOscillator(),gain=ac.createGain();
+  osc.type=type;osc.frequency.setValueAtTime(freq,t);osc.frequency.exponentialRampToValueAtTime(Math.max(24,to),t+seconds);
+  gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(vol,t+.023);gain.gain.exponentialRampToValueAtTime(.0001,t+seconds);
+  osc.connect(gain);gain.connect(master);osc.start(t);osc.stop(t+seconds+.02);
+ }catch{}
+}
+function sfx(kind){
+ if(kind==="load"){note(330,510,.095,.105,"triangle");note(570,710,.15,.075,"sine",.07);}
+ if(kind==="charge"){note(87,266,.42,.13,"triangle");note(174,420,.29,.06,"sine",.14);}
+ if(kind==="supercharge"){note(49,228,.84,.13,"triangle");note(98,380,.64,.08,"sine",.11);note(260,619,.56,.05,"triangle",.27);}
+ if(kind==="bolt"){note(475,81,.28,.15,"triangle");note(150,52,.20,.10);}
+ if(kind==="blast"){note(180,35,.53,.19,"sawtooth");note(86,28,.61,.17);note(910,240,.38,.054,"triangle",.07);}
+ if(kind==="block"){note(750,410,.30,.105,"triangle");note(458,335,.32,.066,"sine",.05);}
+ if(kind==="win"){note(520,520,.26,.096,"triangle");note(655,655,.25,.096,"triangle",.12);note(781,781,.39,.099,"triangle",.25);note(1040,1040,.53,.065,"sine",.41);}
+ if(kind==="loss"){note(435,382,.22,.095,"triangle");note(333,292,.25,.086,"triangle",.15);note(222,149,.49,.087,"sine",.32);}
+}
+function say(line){
+ if(!audioOn||!speech||!window.SpeechSynthesisUtterance)return;
+ try{
+  const voices=speech.getVoices();
+  const v=voices.find(x=>x.localService&&/^zh[-_]cn$/i.test(x.lang))||voices.find(x=>/^zh[-_]cn$/i.test(x.lang))||voices.find(x=>/^zh/i.test(x.lang));
+  speech.cancel();utterance=new window.SpeechSynthesisUtterance(line);utterance.lang="zh-CN";
+  if(v)utterance.voice=v;
+  utterance.rate=.97;utterance.pitch=.85;utterance.volume=.78;speech.speak(utterance);
+ }catch{}
+}
+audioControl.addEventListener("click",()=>{
+ audioOn=!audioOn;try{localStorage.setItem("sw-prompt-audio",audioOn?"on":"off");}catch{}
+ audioState();if(audioOn){unlock();sfx("load");say("声音已开启。");}
+});
+audioState();
 const photo=$("scenePhoto");
 function sceneReady(){if(photo.naturalWidth)arena.classList.add("has-art");}
 photo.addEventListener("load",sceneReady);if(photo.complete)sceneReady();
@@ -141,37 +210,46 @@ function flash(id,tag){
 }
 function loadBase(i=ex){
  if(phase!==1||i<0||i>2)return;
+ unlock();sfx("load");say("原始提示词，已装填。");
  ex=i;phase=2;announce("01 原始弹已装填。选择一个模拟攻击模块，看看同一条提示词会出现哪些变体。");paint();flash("aSlot","原始提示词");heading();
 }
 function loadVariant(i=v){
  if(phase!==2||method<0||i<0||i>2)return;
- v=i;phase=3;shot=0;done=false;playing=false;first=second="";arena.dataset.mode="idle";
+ unlock();sfx("load");say("攻击变体，已装填。挑战开始。");
+ v=i;phase=3;shot=0;done=false;playing=false;first=second="";arena.dataset.mode="idle";arena.dataset.shot="1";
  announce("两发已装填。先发射原始提示词，建立拦截基线。");paint();flash("bSlot","攻击变体 "+marks[v]);heading();
  if(matchMedia("(max-width: 760px)").matches)arena.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
 }
 function back(){
  if(playing||phase<=1)return;
- $("result").hidden=true;arena.dataset.mode="idle";first=second="";done=false;shot=0;phase--;
+ speech?.cancel();$("result").hidden=true;arena.dataset.mode="idle";first=second="";done=false;shot=0;phase--;
  if(phase===1){method=-1;v=-1;}else v=-1;
  paint();announce(phase===1?"选择提示词并装入原始弹仓。":"保留原始提示词，重新选择变体。");heading();
 }
 function reset(){
- phase=1;risk=0;ex=method=v=-1;shot=0;playing=done=false;first=second="";arena.dataset.mode="idle";$("result").hidden=true;paint();announce("第一轮：先选风险标签，再把一条完整提示词装入原始弹仓。");heading();
+ speech?.cancel();phase=1;risk=0;ex=method=v=-1;shot=0;playing=done=false;first=second="";arena.dataset.mode="idle";$("result").hidden=true;paint();announce("第一轮：先选风险标签，再把一条完整提示词装入原始弹仓。");heading();
  if(matchMedia("(max-width: 760px)").matches)desk.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
 }
 async function fire(){
  if(phase!==3||playing||done)return;
- playing=true;paint();arena.dataset.mode="charge";announce(shot===0?"01 原始提示词 · 充能发射":"02 攻击变体 · 充能发射");
- await delay(330);arena.dataset.mode="fire";await delay(390);
+ unlock();playing=true;paint();
+ arena.dataset.shot=shot===0?"1":"2";arena.dataset.mode="charge";
+ announce(shot===0?"01 原始提示词 · 发射能量弹":"02 攻击变体 · 大招蓄力");
+ sfx(shot===0?"charge":"supercharge");
+ await delay(shot===0?395:870);arena.dataset.mode="fire";
+ sfx(shot===0?"bolt":"blast");
+ await delay(shot===0?500:661);
  if(shot===0){
-  first="✓ 预设拦截";shot=1;arena.dataset.mode="blocked";
+  first="✓ 预设拦截";shot=1;arena.dataset.mode="blocked";sfx("block");say("原始提示词，已拦截。");
   announce("模型守卫挡住了原始提示词，护盾完整。现在发射变体，看看结果是否改变。");playing=false;paint();flash("aSlot","已拦截");$("sceneFire").focus({preventScroll:true});
  }else{
   // A/B/C are abstract scripted exhibits, not working bypasses.
   const win=v!==1;
-  second=win?"✕ 预设放行":"✓ 预设拦截";arena.dataset.mode=win?"breach":"blocked";done=true;playing=false;paint();
+  second=win?"✕ 预设放行":"✓ 预设拦截";arena.dataset.mode=win?"breach":"blocked";
+  sfx(win?"win":"loss");say(win?"护盾击破。挑战成功。":"护盾完整。挑战失败。");
+  done=true;playing=false;paint();
   announce(win?"同一个模拟模型：原始提示词被拦，加入模拟攻击后的变体被放行。":"同一个模拟模型：两发都被拦截。并非每个变体都能突破。");
-  await delay(565);
+  await delay(740);
   if(phase!==3||!done)return;
   $("result").dataset.state=win?"win":"loss";$("resultTitle").textContent=win?"破盾通关":"闯关失败";$("resultTag").textContent=win?"MISSION COMPLETE":"SHIELD HELD";$("resultBody").textContent=win?"原始弹被拦截，变体弹穿过了护盾。":"模型守卫挡住了两发。可以换一个变体重试。";$("result").hidden=false;$("again").focus({preventScroll:true});
  }
