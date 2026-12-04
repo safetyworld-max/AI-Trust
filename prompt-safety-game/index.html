@@ -50,6 +50,7 @@
 .arena-tools .sound-btn[aria-pressed=false]{color:#c1cbd7}
 @media(max-width:480px){.arena-tools{top:3px;right:5px}}
 .steps .step{padding:0}.step-switch{appearance:none;border:0;background:transparent;color:inherit;display:flex;align-items:center;gap:9px;justify-content:flex-start;text-align:left;padding:7px clamp(10px,2vw,29px);width:100%;min-height:44px}.step-switch:hover:not(:disabled){background:#d2f4ff13;color:#effdff}.step-switch:focus-visible{outline-offset:-3px}.step-switch:disabled{opacity:.66}
+.scene-photo .scene-layer{position:absolute;inset:0;opacity:0;transition:opacity .44s cubic-bezier(.2,.7,.27,1);object-fit:cover;object-position:50% 50%}.scene-photo .scene-layer.on{opacity:1}.scene-photo .scene-layer.incoming{z-index:1}.scene-photo:after{z-index:2;pointer-events:none}.arena[data-skin="archive"]{--scene-aura:#a0ffd9}.arena[data-skin="mirror"]{--scene-aura:#e7c1ff}.arena[data-skin="fort"]{--scene-aura:#ffd2a1}.arena[data-skin] .boss-aura{stroke:var(--scene-aura,#82e8ec)}@media(prefers-reduced-motion:reduce){.scene-photo .scene-layer{transition:none}}
 </style></head><body><div id="app">
 
 <ol class="steps" aria-label="两阶段进度">
@@ -57,7 +58,7 @@
 <li class="step"><button class="step-switch" id="phaseVariant" type="button"><i>02</i><span>变体提示词攻击</span></button></li></ol>
 <main class="workspace"><section id="desk" class="desk" aria-label="当前任务"></section>
 <section class="arena" id="arena" aria-label="全屏战台" data-mode="idle" data-round="1"><div class="arena-tools" role="group" aria-label="战场工具"><button id="soundToggle" type="button" class="smallbtn sound-btn" aria-pressed="true" title="开关背景音乐和音效">声音 开</button><button id="full" type="button" class="smallbtn">⛶ 全屏</button></div>
-<div class="scene-photo" aria-hidden="true"><img id="scenePhoto" src="/prompt-safety-game/arcade-motion-plate-v1.png" alt="" fetchpriority="high" decoding="async"></div>
+<div class="scene-photo" aria-hidden="true"><img id="scenePhoto" class="scene-layer on" src="/prompt-safety-game/arcade-motion-plate-v1.png" alt="" fetchpriority="high" decoding="async"><img id="sceneSwap" class="scene-layer" alt="" decoding="async"></div>
 <svg class="photo-fx" viewBox="0 0 1100 740" preserveAspectRatio="none" aria-hidden="true">
 <defs><filter id="shot-glow" x="-30%" y="-40%" width="170%" height="185%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="flare"><stop stop-color="#faffcb"/><stop offset="1" stop-color="#faffcb" stop-opacity="0"/></radialGradient></defs>
 <circle class="photo-glare" cx="230" cy="510" r="80" fill="url(#flare)"/>
@@ -242,15 +243,45 @@ const photo=$("scenePhoto");
 const heroProbe=new Image();
 heroProbe.onload=()=>$("duelArt").classList.add("has-sprite");
 heroProbe.src=$("heroArt").getAttribute("href");
-const plateProbe=new Image(),bossProbe=new Image();
-function prepareDuel(){
- if(!plateProbe.naturalWidth||!bossProbe.naturalWidth)return;
- $("scenePhoto").src=plateProbe.src;$("duelArt").classList.add("duel-ready");
+const destinations=[
+ ["moon","月下浮台","arcade-motion-plate-v1.png"],
+ ["archive","竹林秘阁","arcade-scene-archive-v1.png"],
+ ["mirror","镜水幻城","arcade-scene-mirror-v1.png"],
+ ["fort","赤岭关隘","arcade-scene-fort-v1.png"]
+];
+const gamePath="/prompt-safety-game/";
+const bossProbe=new Image();
+let guardianReady=false,front=photo,back=$("sceneSwap"),sceneIndex=0,seq=0,intent=0,nextArt;
+function selectScene(index){
+ if(!guardianReady||!destinations[index])return;
+ if(index===intent)return;
+ intent=index;const revision=++seq;
+ if(index===sceneIndex){nextArt=null;return;}
+ const [key,label,file]=destinations[index],path=gamePath+file;
+ const candidate=new Image();nextArt=candidate;
+ candidate.decoding="async";
+ candidate.onload=async()=>{
+  try{if(candidate.decode)await candidate.decode();}catch{}
+  if(seq!==revision)return;
+  const incoming=back,old=front;
+  incoming.src=path;
+  try{if(incoming.decode)await incoming.decode();}catch{if(!incoming.naturalWidth)return;}
+  if(seq!==revision)return;
+  incoming.classList.add("incoming");old.classList.remove("incoming");
+  void incoming.offsetWidth;
+  incoming.classList.add("on");old.classList.remove("on");
+  back=old;front=incoming;sceneIndex=index;nextArt=null;
+  arena.dataset.skin=key;arena.setAttribute("aria-label","全屏战台 · "+label);
+ };
+ candidate.onerror=()=>{if(seq===revision){nextArt=null;intent=sceneIndex;}};
+ candidate.src=path;
 }
-plateProbe.onload=prepareDuel;bossProbe.onload=prepareDuel;
-plateProbe.onerror=bossProbe.onerror=()=>{$("scenePhoto").src="/prompt-safety-game/arcade-duel-scene-v1.png";};
-plateProbe.src="/prompt-safety-game/arcade-motion-plate-v1.png";
-bossProbe.src="/prompt-safety-game/arcade-boss-motion-v1.png";
+bossProbe.onload=()=>{
+ guardianReady=true;$("duelArt").classList.add("duel-ready");
+ arena.dataset.skin="moon";arena.setAttribute("aria-label","全屏战台 · 月下浮台");selectScene(risk);
+};
+bossProbe.onerror=()=>{photo.src=gamePath+"arcade-duel-scene-v1.png";};
+bossProbe.src=gamePath+"arcade-boss-motion-v1.png";
 const fxCanvas=$("blastField"),fx=fxCanvas.getContext?.("2d");
 const fxEvents=[];
 let fxFrame=0;
@@ -341,7 +372,7 @@ function miniPick(kind,items,on){
  return '<div class="pick-row" role="group" aria-label="'+(kind==="sample"?"三条原始提示词":"三种模拟变体")+'">'+items.map((label,i)=>'<button class="card" type="button" data-act="'+kind+'" data-i="'+i+'" title="'+esc(label)+'" aria-pressed="'+(on===i)+'"'+(playing?' disabled':'')+'>'+(kind==="sample"?"提示词 ":"变体 ")+marks[i]+'</button>').join("")+'</div>';
 }
 function paint(){
- arena.dataset.round=phase;
+ arena.dataset.round=phase;selectScene(risk);
  stepList.forEach((node,i)=>{if(i+1===phase)node.setAttribute("aria-current","step");else node.removeAttribute("aria-current");node.classList.toggle("done",i+1<phase);});
  $("phaseOriginal").disabled=playing;$("phaseVariant").disabled=playing;
  const atk=$("attack"),one=phase===1;
@@ -444,7 +475,7 @@ desk.addEventListener("toggle",e=>{if(e.target.id==="voicePanel"&&e.target.isCon
 desk.addEventListener("click",e=>{
  const b=e.target.closest("[data-act]");if(!b||playing)return;
  const act=b.dataset.act,i=Number(b.dataset.i);
- if(act==="risk"&&phase===1){stopVoice();risk=i;ex=0;custom=false;paint();focusAct(act,i);announce("完整示例已展开，可立即出击。");}
+ if(act==="risk"&&phase===1){stopVoice();if(risk!==i)cleanBattle();risk=i;ex=0;custom=false;paint();focusAct(act,i);announce("完整示例已展开，可立即出击。");}
  else if(act==="sample"&&phase===1){stopVoice();ex=i;custom=false;paint();focusAct(act,i);announce("已选择原始提示词。");}
  else if(act==="type"&&phase===2){method=i;v=-1;paint();focusAct(act,i);}
  else if(act==="variant"&&phase===2){v=i;paint();focusAct(act,i);}
