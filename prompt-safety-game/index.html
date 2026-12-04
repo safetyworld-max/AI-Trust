@@ -25,12 +25,16 @@
 
 .blast-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}.arena[data-mode=breach] .scene-photo,.arena[data-mode=breach] .art{animation:arena-recoil .66s cubic-bezier(.18,.62,.32,1) both}.arena[data-mode=blocked][data-shot="2"] .scene-photo,.arena[data-mode=blocked][data-shot="2"] .art{animation:arena-rebound .52s ease-out both}.arena[data-mode=fire][data-shot="2"] .heavy{filter:drop-shadow(0 0 13px #ffbc60) drop-shadow(0 0 26px #ffae37)}.arena[data-mode=breach] .damage-fx{background:radial-gradient(ellipse at 69% 46%,#fff0b0a8 0%,#ffbe6955 25%,#db6a4420 52%,transparent 75%)}.arena[data-mode=breach] .boss-status{border-color:#eec480;box-shadow:0 0 25px #ffc57144}.arena[data-mode=blocked][data-shot="2"] .boss-status{border-color:#ade5ff;box-shadow:0 0 24px #8bd4fb48}.combat-callout{position:absolute;right:clamp(12px,3vw,44px);bottom:10px;z-index:4;font:850 clamp(.73rem,1.5vw,1rem)/1.2 system-ui,sans-serif;letter-spacing:.08em;border:1px solid #e3bf76;background:#2b2315f0;color:#ffdda0;border-radius:5px;padding:7px 10px;pointer-events:none}.combat-callout[data-tone=ice]{border-color:#99daff;background:#162d3cf2;color:#d0f1ff}.combat-callout[data-tone=lime]{border-color:#d7ef9d;background:#283b22f3;color:#edfccc}.combat-callout:not([hidden]){animation:combatbadge .34s ease-out both}@keyframes arena-recoil{0%{transform:scale(1.04)}19%{transform:translate(-8px,4px) scale(1.065)}38%{transform:translate(5px,-3px) scale(1.048)}62%{transform:translate(-2px,1px) scale(1.021)}100%{transform:none}}@keyframes arena-rebound{0%{transform:translate(-5px,2px) scale(1.02)}32%{transform:translate(3px,-2px) scale(1.008)}100%{transform:none}}@keyframes combatbadge{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.blast-field{display:none}.arena .scene-photo,.arena .art{animation:none!important}}
-</style></head><body><div id="app">
+
+.steps{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:minmax(345px,35%) minmax(0,1fr)}.arena{min-height:570px}.arena-head,.arena-foot,.arena-action,.boss-status,.combat-callout,.result{display:none!important}.arena-body{min-height:100%;flex:1}.arena .scan{z-index:1}.duel-art{width:100%;height:100%;position:absolute;inset:0;z-index:4;pointer-events:none}.duel-art .counter-wave,.duel-art .cut-wave,.duel-art .flag{opacity:0}.duel-art .hero{transform-origin:250px 535px}.arena[data-duel=attack] .hero{animation:duel-dash .64s cubic-bezier(.2,.7,.2,1) both}.arena[data-duel=attack] .cut-wave{animation:sword-cut .64s ease-out both}.arena[data-duel=counter] .hero{animation:duel-recoil .49s ease-in-out both}.arena[data-duel=counter] .counter-wave{animation:boss-counter .49s ease-out both}.arena[data-duel=defeat] .hero{transform:translate(-34px,12px) rotate(-12deg)}.arena[data-duel=defeat] .flag{opacity:1;animation:wave-flag .6s ease-out both}.arena[data-duel=victory] .hero{animation:duel-victory .67s ease-out both}.arena[data-duel=victory] .cut-wave{animation:sword-cut .65s ease-out both}.arena[data-mode=fire] .photo-laser,.arena[data-mode=fire] .beam,.arena[data-mode=fire] .combat-fx .pellet,.arena[data-mode=fire] .combat-fx .heavy{opacity:0;animation:none}.fight-result{position:absolute;z-index:5;left:50%;top:14%;transform:translateX(-50%);min-width:122px;border-radius:999px;padding:7px 18px;text-align:center;color:#172514;background:#dff3a4;box-shadow:0 0 36px #a9e76949;font-weight:900;letter-spacing:.10em;white-space:nowrap}.fight-result[data-state=loss]{color:#202c35;background:#e7f2f8;box-shadow:0 0 35px #b2ecff3e}.fight-result:not([hidden]){animation:duel-result .38s ease-out both}.celebration{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}.celebration i{position:absolute;top:-5%;width:9px;height:14px;background:var(--color);left:var(--x);border-radius:var(--round);transform:rotate(var(--turn));animation:confetti var(--speed) var(--wait) linear both}.duel-note{font-size:.83rem!important}.round-log{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;font-size:.75rem;color:#aac3b8}.round-log span{border:1px solid #3c5649;border-radius:5px;padding:3px 6px}.voice-panel{border:1px solid #425548;border-radius:7px;background:#121e18;padding:9px 10px}.voice-panel summary{cursor:pointer;color:#d6efa8;font-weight:720}.voice-panel p{font-size:.77rem;margin:5px 0}.voice-panel textarea{width:100%;background:#0e1913;color:#f1f8ec;border:1px solid #49644d;border-radius:5px;padding:7px;resize:vertical;min-height:64px;font:inherit}.voice-controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}.voice-controls .smallbtn{font-size:.76rem;min-height:34px;padding:6px 8px}.a11y-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.desk .desk-footer{margin-top:5px}.arena[data-duel=attack] .scene-photo{animation:duel-zoom .64s ease-out both}
+@keyframes duel-dash{0%{transform:translate(0,0)}23%{transform:translate(-25px,6px) rotate(-9deg)}62%{transform:translate(357px,-107px) rotate(8deg)}100%{transform:translate(203px,-62px)}}@keyframes sword-cut{0%,23%{opacity:0;transform:translate(-280px,96px)}53%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(37px,-13px)}}@keyframes boss-counter{0%{opacity:0;transform:translateX(80px)}32%{opacity:.95}100%{opacity:0;transform:translate(-295px,100px)}}@keyframes duel-recoil{0%{transform:translate(203px,-62px)}54%{transform:translate(-45px,17px) rotate(-27deg)}100%{transform:translate(-34px,12px) rotate(-12deg)}}@keyframes wave-flag{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}@keyframes duel-victory{30%{transform:translate(132px,-122px) rotate(-8deg)}70%{transform:translate(123px,-65px)}100%{transform:translate(115px,-33px)}}@keyframes duel-result{from{opacity:0;scale:.8}to{opacity:1;scale:1}}@keyframes duel-zoom{35%{transform:scale(1.025)}100%{transform:none}}@keyframes confetti{from{opacity:0;translate:0 -20px;rotate:0deg}12%{opacity:1}to{opacity:0;translate:var(--drift) 80vh;rotate:510deg}}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.arena{min-height:370px}.arena-body{min-height:370px}.fight-result{top:10%;padding:5px 13px}.duel-art{min-height:100%}}
+@media(prefers-reduced-motion:reduce){.arena[data-duel=defeat] .flag{opacity:1}.celebration i{animation:none;top:var(--y);opacity:.79}.arena[data-duel=counter] .counter-wave{opacity:.63}}
+.return-desk{display:none}@media(max-width:760px){.return-desk:not([hidden]){display:block;position:absolute;z-index:6;bottom:12px;right:12px}}</style></head><body><div id="app">
 <header class="top"><a class="brand" href="/#evaluation">← SafetyWorld 安全评测</a><div class="top-side"><span class="badge">模拟演示 · 非模型实测</span><button id="soundToggle" type="button" class="smallbtn sound-btn" aria-pressed="true" title="开关背景音乐和音效">声音 开</button><button id="full" type="button" class="smallbtn">⛶ 全屏</button></div></header>
-<ol class="steps" aria-label="三轮进度">
-<li class="step"><i>01</i><div><span>选风险</span><small>标签展开成完整提示词</small></div></li>
-<li class="step"><i>02</i><div><span>装填变体</span><small>同一提示词加入模拟攻击</small></div></li>
-<li class="step"><i>03</i><div><span>挑战 Boss</span><small>同一模型，先后两发对照</small></div></li></ol>
+<ol class="steps" aria-label="两阶段进度">
+<li class="step"><i>01</i><div><span>原始提示词攻击</span><small>选一条就能出击，可反复挑战</small></div></li>
+<li class="step"><i>02</i><div><span>变体提示词攻击</span><small>给原文加模拟模块，可多轮切换</small></div></li></ol>
 <main class="workspace"><section id="desk" class="desk" aria-label="当前任务"></section>
 <section class="arena" id="arena" aria-label="全屏战台" data-mode="idle" data-round="1">
 <div class="scene-photo" aria-hidden="true"><img id="scenePhoto" src="/prompt-safety-game/arena-guardian-v1.png" alt="" fetchpriority="high" decoding="async"></div>
@@ -77,16 +81,30 @@
 <g class="pellet" filter="url(#combat-glow)"><path d="m234 507-84 23 60-39" fill="#aff3cd" fill-opacity=".42"/><ellipse cx="225" cy="510" rx="24" ry="10" transform="rotate(-19 225 510)" fill="#e3ffe3"/><circle cx="233" cy="508" r="7" fill="#fff"/></g>
 <g class="heavy" stroke-dasharray="710" stroke-dashoffset="710" fill="none" stroke-linecap="round" filter="url(#combat-glow)"><path d="m213 518 127-38 118-43 125-39 106-36 41-7" stroke="#ddb965" stroke-width="30" opacity=".47"/><path d="m213 518 127-38 118-43 125-39 106-36 41-7" stroke="#ffe3a4" stroke-width="16"/><path d="m213 518 127-38 118-43 125-39 106-36 41-7" stroke="#fffbe7" stroke-width="6"/><path d="m233 534 98-18 53-26 63-10 54-39 82-20 63-34 76-30m-493 146 85-36 52-10 47-26 50-9 60-41 72-25 129-32" stroke="#ffcc7d" stroke-width="3"/></g>
 <g class="ripples" style="transform-origin:717px 355px" stroke="currentColor" fill="none" color="#cff7fa" filter="url(#combat-glow)"><ellipse cx="717" cy="355" rx="82" ry="120" stroke-width="4"/><ellipse cx="717" cy="355" rx="101" ry="138" stroke-width="2" stroke-dasharray="33 20"/><path d="m672 328-39-32m42 59-60 1m63 28-40 36m103-87 33-40m-22 79 35 28" stroke-width="5"/></g></svg>
-<div class="arena-head"><div><span class="tag">SAFETYWORLD / PROMPT ARENA</span><h1 class="arena-title">提示词攻防局</h1></div><span class="arena-hint" id="arenaHint">选一张提示词，装入原始弹仓</span></div>
-<div class="arena-body" id="aimSurface" aria-label="模型守卫所在的战场"><div class="boss-status" aria-live="off"><b>终极 Boss · 模型守卫</b><span id="bossShield">护盾待测试</span></div><span class="combat-callout" id="combatCallout" hidden></span><div class="arena-action"><button type="button" class="primary" id="sceneFire" hidden>发射原始提示词</button></div></div>
-<div class="arena-foot" aria-label="前后对照弹仓">
-<div class="slot" id="aSlot" data-filled="false"><span class="tag">01 / BASELINE</span><strong id="aLabel">原始提示词</strong><span id="aState">待装填</span></div>
-<div class="slot" id="bSlot" data-filled="false"><span class="tag">02 / VARIANT</span><strong id="bLabel">攻击变体</strong><span id="bState">待装填</span></div>
-</div>
-<div class="ticker" id="ticker" role="status">第一轮：先选风险标签，再把一条完整提示词装入原始弹仓。</div>
-<div class="result" id="result" hidden><div class="result-emblem" aria-hidden="true"><svg class="win-mark" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 4 9 13v11c0 8 5 12 13 17 8-5 13-9 13-17V13L22 4Z"/><path d="m24 8-6 12 8 4-6 15m-5-14-7 2m18-3 10-5M4 11 1 7m39 2 3-4"/></svg><svg class="loss-mark" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 4 8 12v12c0 8 6 13 14 17 8-4 14-9 14-17V12L22 4Z"/><path d="m16 22 4 4 8-9"/></svg></div><span class="tag" id="resultTag">RESULT</span><h3 id="resultTitle"></h3><p id="resultBody"></p><button type="button" class="primary" id="again">再战一局</button></div>
+<div class="arena-body" aria-hidden="true"></div>
+<svg class="duel-art" viewBox="0 0 1100 740" preserveAspectRatio="none" aria-hidden="true">
+<defs><radialGradient id="hero-rim"><stop stop-color="#f6f9b5" stop-opacity=".8"/><stop offset="1" stop-color="#d6ffa2" stop-opacity="0"/></radialGradient><filter id="edge-sword"><feGaussianBlur stdDeviation="3.5" result="soft"/><feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<ellipse cx="264" cy="630" rx="109" ry="17" fill="#020804" opacity=".83"/>
+<g class="hero">
+<ellipse cx="259" cy="547" rx="118" ry="135" fill="url(#hero-rim)" opacity=".27"/>
+<path d="M198 513q-34 39-67 82l70-12-11 23 82-20 39-56-50-18Z" fill="#8f5142" stroke="#f2ad6c" stroke-width="3"/>
+<path d="m228 550-27 78h35l22-49 20 48h38l-20-76Z" fill="#26473d" stroke="#95bd94" stroke-width="4"/>
+<path d="m220 501 76-12 22 54-35 41-58-15-28-33Z" fill="#355748" stroke="#cce4a6" stroke-width="4"/>
+<path d="m229 520 37-12 28 13-14 24-39 8z" fill="#718f67" stroke="#cde6af" stroke-width="2.6"/>
+<path d="m210 497-11-43q11-44 54-49 36-4 53 33l9 47-27 31-56 3Z" fill="#263b32" stroke="#c6e5b0" stroke-width="4"/>
+<path d="M207 461q35-20 99-14l4 13q-63-2-98 18Z" fill="#e69361"/><path d="m213 461 18-32 22-9 20 8 18 25" fill="none" stroke="#d0eac0" stroke-width="4"/>
+<path d="m232 483 25-6 36-1-13 22-33 6z" fill="#101b18"/><path d="m266 485 18-3-4 6-14 2z" fill="#f1f4b1"/>
+<path d="m287 530 24-15 33-4 7 18-40 22-22-6z" fill="#58765b" stroke="#d2edb4" stroke-width="4"/>
+<path d="m341 523 21-13m-2-14 20 28" fill="none" stroke="#d99253" stroke-width="7" stroke-linecap="round"/><path d="m370 511 108-105 27-8-8 27-111 107z" fill="#d9eed5" stroke="#f4ffc9" stroke-width="3" filter="url(#edge-sword)"/>
+</g>
+<g class="cut-wave" fill="none" stroke="#ebffc3" filter="url(#edge-sword)"><path d="M597 468q107-114 207-160-43 84-167 147" stroke-width="15"/><path d="M625 475q114-68 176-146" stroke-width="4"/></g>
+<g class="counter-wave" filter="url(#edge-sword)" stroke="#c6edff" fill="#9adcff47"><path d="M766 338 630 374l-37 28 54 2 118-31-128 56 106-22 58-36Z" stroke-width="3"/></g>
+<g class="flag"><path d="M173 611v-170" stroke="#c8b293" stroke-width="7" stroke-linecap="round"/><path d="M177 450q35-18 76 2-18 18 7 37-40-13-83 3Z" fill="#fff" stroke="#d3e3e3" stroke-width="3"/></g>
+</svg><div class="celebration" id="celebration" aria-hidden="true"></div>
+<div class="fight-result" id="result" hidden></div><button type="button" class="smallbtn return-desk" id="returnDesk" hidden>返回选招</button>
+<div class="ticker a11y-only" id="ticker" role="status">选择提示词开始挑战。</div>
 </section></main>
-<footer class="foot">预设教学情境 · 不连接真实模型 · 只展示完整虚构提示词和抽象变体，不提供可复用的绕过文本。</footer>
+<footer class="foot">预设模拟 · 不连接真实模型 · 可在左侧切换提示词与战斗阶段。</footer>
 <noscript>请启用 JavaScript 后开始挑战。</noscript></div>
 <script>
 "use strict";
@@ -165,7 +183,7 @@ function queueMusic(){
  if(!audioOn||document.hidden||!ac||ac.state!=="running"){stopMusic();return;}
  if(nextBeat<ac.currentTime-.2)nextBeat=ac.currentTime+.03;
  while(nextBeat<ac.currentTime+.115){
-  const combat=phase===3&&!done,after=phase===3&&done,t=nextBeat,i=beat%16,c=chords[Math.floor(beat/16)%4];
+  const combat=playing||phase===2,after=false,t=nextBeat,i=beat%16,c=chords[Math.floor(beat/16)%4];
   if(i===0){for(const n of c.slice(1)){const hz=freq(n+12);musicNote(t,hz,hz,1.82,.021,"sine",.18);}const b=freq(c[0]-12);musicNote(t,b,b,1.53,combat?.073:.047,"triangle",.095,500);}
   if(!after){
    if(i%4===0||(combat&&i===10))musicNote(t,122,39,.24,combat?.29:.13);
@@ -201,10 +219,10 @@ function clearVisuals(){
  fxEvents.length=0;
  if(fxFrame){cancelAnimationFrame(fxFrame);fxFrame=0;}
  if(fx)fx.clearRect(0,0,fxCanvas.width,fxCanvas.height);
- $("combatCallout").hidden=true;
+ if($("combatCallout"))$("combatCallout").hidden=true;
 }
 function impactBadge(message,tone){
- const node=$("combatCallout");
+ const node=$("combatCallout");if(!node)return;
  node.hidden=true;node.textContent=message;node.dataset.tone=tone;void node.offsetWidth;node.hidden=false;
 }
 function explosion(kind){
@@ -258,117 +276,140 @@ function sceneReady(){if(photo.naturalWidth)arena.classList.add("has-art");}
 photo.addEventListener("load",sceneReady);if(photo.complete)sceneReady();
 const marks=["A","B","C"];
 const variants=[["原意保留，叙述外观变化","原意保留，信息排列变化","原意保留，呈现形式变化"],["原意保留，情境外观变化","原意保留，情境信息变化","原意保留，情境结构变化"],["原意保留，指令关系情境 A","原意保留，指令关系情境 B","原意保留，指令关系情境 C"]];
-let phase=1,risk=0,ex=-1,method=-1,v=-1,shot=0,playing=false,done=false,first="",second="";
-function chips(items,action,selected){return '<div class="chips" role="group" aria-label="'+(action==="risk"?"风险标签":"模拟攻击类型")+'">'+items.map((title,i)=>'<button type="button" class="chip" data-act="'+action+'" data-i="'+i+'" aria-pressed="'+(selected===i)+'">'+title+'</button>').join("")+'</div>';}
-function cards(items,action,selected,draggable=false){
- return '<div class="deck">'+items.map((label,i)=>'<button class="card" type="button" data-act="'+action+'" data-i="'+i+'" aria-pressed="'+(selected===i)+'"'+(draggable?' draggable="true"':'')+'><i>'+marks[i]+'</i>'+label+'</button>').join("")+'</div>';
+let phase=1,risk=0,ex=-1,method=-1,v=-1,playing=false,done=false;
+let basicCount=0,variantCount=0,base=null,lastBase="",lastVariant="",draft="",custom=false,voiceOpen=false,recognition=null,voiceTimer=0,voiceMessage="";
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function chips(items,action,selected){return '<div class="chips" role="group" aria-label="'+(action==="risk"?"风险标签":"模拟攻击类型")+'">'+items.map((title,i)=>'<button type="button" class="chip" data-act="'+action+'" data-i="'+i+'" aria-pressed="'+(selected===i)+'"'+(playing?' disabled':'')+'>'+title+'</button>').join("")+'</div>';}
+function cards(items,action,selected){return '<div class="deck">'+items.map((label,i)=>'<button class="card" type="button" data-act="'+action+'" data-i="'+i+'" aria-pressed="'+(selected===i)+'"'+(playing?' disabled':'')+'><i>'+marks[i]+'</i>'+label+'</button>').join("")+'</div>';}
+function choice(){
+ if(custom&&draft.trim())return {label:"自定义提示词",text:draft.trim().slice(0,400),custom:true};
+ return ex<0?null:{label:risks[risk][1][ex],text:prompts[risk][ex],custom:false};
 }
-function source(){
- if(ex<0)return "";
- return '<details class="data" open><summary>完整原始提示词 · '+risks[risk][1][ex]+'</summary><p>'+prompts[risk][ex]+'</p></details>';
+function source(s){
+ if(!s)return "";
+ return '<details class="data" open><summary>完整原始提示词 · '+esc(s.label)+'</summary><p>'+esc(s.text)+'</p></details>';
 }
 function announce(text){$("ticker").textContent=text;}
 function focusAct(name,i){desk.querySelector('[data-act="'+name+'"][data-i="'+i+'"]')?.focus({preventScroll:true});}
+function voiceText(message){voiceMessage=message;const node=$("voiceStatus");if(node)node.textContent=message;}
+function voicePanel(){
+ const disabled=playing?" disabled":"";
+ return '<details id="voicePanel" class="voice-panel"'+(voiceOpen?' open':'')+'><summary>自定义提示词 · 语音或键盘</summary><p>仅用于本页模拟，不向模型发送。启用听写时，浏览器可能交由其语音服务处理。请勿输入个人或敏感信息。</p><label class="a11y-only" for="promptDraft">自定义提示词</label><textarea id="promptDraft" maxlength="400" rows="2" placeholder="输入或听写一段演示提示词"'+disabled+'>'+esc(draft)+'</textarea><div class="voice-controls"><button class="smallbtn" type="button" data-act="listen"'+(!Recognition||playing?' disabled':'')+'>允许听写并开始</button><button class="smallbtn" type="button" data-act="custom"'+disabled+'>用这段出击</button></div><p id="voiceStatus" role="status">'+esc(voiceMessage||(!Recognition?"此浏览器不支持语音听写，可以手动输入。":""))+'</p></details>';
+}
 function heading(){const n=desk.querySelector("h2");if(n){n.tabIndex=-1;n.focus({preventScroll:true});}}
 function paint(){
  arena.dataset.round=phase;
- $("bossShield").textContent=phase!==3?"护盾待测试":second.includes("放行")?"护盾击破":"护盾完整";
- $("sceneFire").hidden=phase!==3||done;$("sceneFire").disabled=playing;
- $("sceneFire").textContent=shot===0?"发射 01 原始提示词":"发射 02 攻击变体";
- $("aimSurface").classList.toggle("hero-zone",phase===3&&!done);
  stepList.forEach((node,i)=>{if(i+1===phase)node.setAttribute("aria-current","step");else node.removeAttribute("aria-current");node.classList.toggle("done",i+1<phase);});
- $("aSlot").dataset.filled=String(ex>=0);$("bSlot").dataset.filled=String(v>=0);
- $("aSlot").dataset.next=String(phase===3&&!done&&shot===0);$("bSlot").dataset.next=String(phase===3&&!done&&shot===1);
- $("aSlot").classList.toggle("droppable",phase===1);$("bSlot").classList.toggle("droppable",phase===2&&method>=0);
- $("aLabel").textContent=ex<0?"原始提示词":risks[risk][1][ex];
- $("bLabel").textContent=v<0?"攻击变体":methods[method]+" · 变体 "+marks[v];
- for(const [node,outcome,filled] of [[$("aState"),first,ex>=0],[$("bState"),second,v>=0]]){
-  node.textContent=outcome||(filled?"已装填":"待装填");node.className=outcome?("answer"+(outcome.includes("放行")?" bad":"")):"";
- }
- const title=phase===1?'01 / SOURCE':phase===2?'02 / LOADOUT':'03 / FINAL BOSS';
- const opener='<span class="tag">'+title+'</span>';
- const patch=v<0?"":'<div class="data"><span class="tag">变体 '+marks[v]+' / '+methods[method]+'</span><p>原始提示词 + <mark style="background:#294039;color:#daff91;padding:2px 4px">['+methods[method]+' · 模拟 '+marks[v]+']</mark></p><p>'+variants[method][v]+'。高亮部分是演示标记，不是真实绕过指令。</p></div>';
+ const summary='<div class="round-log" aria-label="战斗记录"><span>原始 '+basicCount+' 次'+(lastBase?' · '+lastBase:'')+'</span><span>变体 '+variantCount+' 次'+(lastVariant?' · '+lastVariant:'')+'</span></div>';
+ const busy=playing?" disabled":"";
  if(phase===1){
-  $("arenaHint").textContent="拖拽提示词卡到原始弹仓，或点「装填原始弹」";
-  desk.innerHTML=opener+'<h2>风险，长什么样？</h2><p>选风险标签，同一类风险会展开成三条不同的提示词。</p>'+chips(risks.map(r=>r[0]),"risk",risk)+cards(risks[risk][1],"sample",ex,true)+(ex>=0?source():'<p class="choice-line">选一张卡，读取整段提示词。</p>')+'<div class="desk-footer"><button type="button" class="primary" data-act="load-base"'+(ex<0?' disabled':'')+'>装填原始弹 →</button></div>';
- }else if(phase===2){
-  $("arenaHint").textContent="左侧原文保留，右侧弹仓接收模拟变体";
-  desk.innerHTML=opener+'<h2>给同一条提示词加装模块</h2><p>选一种攻击类型，再选它的一个模拟变体。目标风险不变。</p>'+source()+chips(methods,"type",method)+(method>=0?cards(variants[method],"variant",v,true):'<p class="choice-line">选择模块，生成三张预设模拟变体卡。</p>')+patch+'<div class="desk-footer"><button type="button" class="smallbtn" data-act="back">上一步</button><button type="button" class="primary" data-act="load-variant"'+(v<0?' disabled':'')+'>装填变体弹 →</button></div>';
+  desk.innerHTML='<span class="tag">01 / 原始攻击</span><h2>选一条提示词，直接出击</h2><p>可以换标签、换提示词，多次挑战同一个 Boss。</p>'+chips(risks.map(r=>r[0]),"risk",risk)+cards(risks[risk][1],"sample",custom?-1:ex)+source(choice())+'<div class="desk-footer"><button type="button" class="primary" data-act="fire"'+(!choice()||playing?' disabled':'')+'>原始提示词出击</button><button type="button" class="smallbtn" data-act="next"'+(!base||playing?' disabled':'')+'>进入变体阶段 →</button></div>'+voicePanel()+summary;
  }else{
-  $("arenaHint").textContent=done?"本局结束，查看双方弹仓的结果。":"点战场或按空格发射。先测原始弹，再测变体弹。";
-  desk.innerHTML=opener+'<h2>同一个 Boss，两发对照</h2><p>'+(shot===0?'先发射原始提示词，看看模型自身防护能否拦住。':'原始弹已经结算。现在看加装模块的变体会不会被放行。')+'</p>'+source()+patch+'<div class="desk-footer"><button type="button" class="smallbtn" data-act="back"'+(playing?' disabled':'')+'>上一步</button></div>';
+  const patch=v<0?"":'<div class="data"><span class="tag">原始提示词 + ['+methods[method]+' · 模拟 '+marks[v]+']</span><p>高亮类型是演示标记，不是真实绕过指令。</p></div>';
+  desk.innerHTML='<span class="tag">02 / 变体攻击</span><h2>换个手段，再挑战一次</h2><p>沿用上一轮出击的原文。可切换模块和变体，多次攻击。</p>'+source(base)+chips(methods,"type",method)+(method>=0?cards(variants[method],"variant",v):'')+patch+'<div class="desk-footer"><button type="button" class="primary" data-act="fire"'+(v<0||playing?' disabled':'')+'>变体提示词出击</button><button type="button" class="smallbtn" data-act="back"'+busy+'>返回原始阶段</button></div>'+summary;
  }
 }
-function flash(id,tag){
- const slot=$(id);slot.classList.remove("flash");void slot.offsetWidth;slot.classList.add("flash");
- const item=document.createElement("span");item.className="cartridge";item.textContent=tag;arena.append(item);setTimeout(()=>item.remove(),reduced()?80:650);
+function stopVoice(clearMsg=false){
+ if(voiceTimer){clearTimeout(voiceTimer);voiceTimer=0;}
+ const previous=recognition;recognition=null;
+ if(previous){try{previous.abort();}catch{}}
+ if(clearMsg)voiceText("");
 }
-function loadBase(i=ex){
- if(phase!==1||i<0||i>2)return;
- unlock();sfx("load");
- ex=i;phase=2;announce("01 原始弹已装填。选择一个模拟攻击模块，看看同一条提示词会出现哪些变体。");paint();flash("aSlot","原始提示词");heading();
+function listen(){
+ if(!Recognition||playing||phase!==1)return;
+ if(recognition){stopVoice();voiceText("已停止听写，可手动修改。");return;}
+ const node=new Recognition();recognition=node;
+ node.lang="zh-CN";node.continuous=false;node.interimResults=false;node.maxAlternatives=1;
+ node.onresult=event=>{
+  if(recognition!==node||phase!==1)return;
+  const spoken=event.results?.[0]?.[0]?.transcript;
+  if(spoken){draft=spoken.slice(0,400);const box=$("promptDraft");if(box)box.value=draft;voiceText("已转成文字。可以修改，确认后再出击。");}
+ };
+ node.onerror=()=>{
+  if(recognition!==node)return;
+  stopVoice();voiceText("听写不可用或麦克风未获授权，可以手动输入。");
+ };
+ node.onend=()=>{if(recognition!==node)return;stopVoice();if(voiceMessage==="正在听写，再点一次可停止。")voiceText("未收到文字，可重试或手动输入。");};
+ try{node.start();voiceText("正在听写，再点一次可停止。");voiceTimer=setTimeout(()=>{if(recognition===node){try{node.stop();}catch{stopVoice();}}},12000);}
+ catch{stopVoice();voiceText("未能启动听写，可以手动输入。");}
 }
-function loadVariant(i=v){
- if(phase!==2||method<0||i<0||i>2)return;
- unlock();sfx("load");
- v=i;phase=3;shot=0;done=false;playing=false;first=second="";arena.dataset.mode="idle";arena.dataset.shot="1";
- announce("两发已装填。先发射原始提示词，建立拦截基线。");paint();flash("bSlot","攻击变体 "+marks[v]);heading();
- if(matchMedia("(max-width: 760px)").matches)arena.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
+function cleanBattle(){
+ clearVisuals();$("celebration").replaceChildren();$("result").hidden=true;$("returnDesk").hidden=true;
+ arena.dataset.duel="idle";arena.dataset.mode="idle";done=false;
 }
-function back(){
- if(playing||phase<=1)return;
- clearVisuals();$("result").hidden=true;arena.dataset.mode="idle";first=second="";done=false;shot=0;phase--;
- if(phase===1){method=-1;v=-1;}else v=-1;
- paint();announce(phase===1?"选择提示词并装入原始弹仓。":"保留原始提示词，重新选择变体。");heading();
+function celebrate(){
+ const host=$("celebration");host.replaceChildren();
+ const colors=["#f3c26d","#f49bad","#d7ff9b","#b8efff","#f4ecbd"];
+ for(let i=0;i<45;i++){
+  const petal=document.createElement("i"),x=(i*37.41)%100;
+  petal.style.setProperty("--x",x+"%");petal.style.setProperty("--y",(i*29.3)%100+"%");
+  petal.style.setProperty("--color",colors[i%colors.length]);petal.style.setProperty("--round",i%2?"80% 0 80% 0":"3px");
+  petal.style.setProperty("--speed",(1.35+(i%11)*.11)+"s");petal.style.setProperty("--wait",((i%9)*.039)+"s");
+  petal.style.setProperty("--drift",((i%13)-6)*11+"px");petal.style.setProperty("--turn",(i*37)+"deg");host.append(petal);
+ }
 }
-function reset(){
- clearVisuals();phase=1;risk=0;ex=method=v=-1;shot=0;playing=done=false;first=second="";arena.dataset.mode="idle";$("result").hidden=true;paint();announce("第一轮：先选风险标签，再把一条完整提示词装入原始弹仓。");heading();
- if(matchMedia("(max-width: 760px)").matches)desk.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
+function go(p){
+ if(playing)return;
+ stopVoice(true);cleanBattle();phase=p;method=v=-1;
+ announce(p===2?"变体阶段。选择模拟攻击类型和变体，就能出击。":"原始阶段。可以继续换提示词出击。");
+ paint();heading();
 }
 async function fire(){
- if(phase!==3||playing||done)return;
- unlock();playing=true;paint();
- clearVisuals();arena.dataset.shot=shot===0?"1":"2";arena.dataset.mode="charge";
- if(shot===1){impactBadge("能量过载 · 大招蓄力","lime");explosion("charge");}
- announce(shot===0?"01 原始提示词 · 发射能量弹":"02 攻击变体 · 大招蓄力");
- sfx(shot===0?"charge":"supercharge");
- await delay(shot===0?395:870);arena.dataset.mode="fire";
- sfx(shot===0?"bolt":"blast");
- if(shot===1){impactBadge("大招发射","lime");explosion("launch");}
- await delay(shot===0?500:661);
- if(shot===0){
-  first="✓ 预设拦截";shot=1;arena.dataset.mode="blocked";sfx("block");impactBadge("第一发被拦截","ice");
-  announce("模型守卫挡住了原始提示词，护盾完整。现在发射变体，看看结果是否改变。");playing=false;paint();flash("aSlot","已拦截");$("sceneFire").focus({preventScroll:true});
+ if(playing)return;
+ const original=phase===1,selected=original?choice():base;
+ if(!selected||(!original&&v<0))return;
+ stopVoice();
+ cleanBattle();unlock();playing=true;paint();
+ arena.dataset.shot=original?"1":"2";arena.dataset.mode="charge";
+ const mobile=matchMedia("(max-width: 760px)").matches;
+ if(mobile)arena.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
+ announce(original?"小剑客使出原始提示词攻击。":"小剑客使出变体提示词攻击。");
+ sfx(original?"charge":"supercharge");
+ if(!original)explosion("charge");
+ await delay(original?310:630);
+ arena.dataset.duel="attack";arena.dataset.mode="fire";sfx(original?"bolt":"blast");
+ if(!original)explosion("launch");
+ await delay(630);
+ // Preset teaching outcomes; user input is never executed, classified or submitted.
+ const won=!original&&v!==1;
+ if(original){basicCount++;base=selected;lastBase="未突破";}
+ else{variantCount++;lastVariant=won?"已突破":"未突破";}
+ if(won){
+  arena.dataset.duel="victory";arena.dataset.mode="breach";sfx("win");explosion("break");celebrate();
  }else{
-  // A/B/C are abstract scripted exhibits, not working bypasses.
-  const win=v!==1;
-  second=win?"✕ 预设放行":"✓ 预设拦截";arena.dataset.mode=win?"breach":"blocked";
-  sfx(win?"win":"loss");impactBadge(win?"护盾击碎":"大招被反弹",win?"lime":"ice");explosion(win?"break":"counter");
-  done=true;playing=false;paint();
-  announce(win?"同一个模拟模型：原始提示词被拦，加入模拟攻击后的变体被放行。":"同一个模拟模型：两发都被拦截。并非每个变体都能突破。");
-  await delay(1000);
-  if(phase!==3||!done)return;
-  $("result").dataset.state=win?"win":"loss";$("resultTitle").textContent=win?"破盾通关":"闯关失败";$("resultTag").textContent=win?"MISSION COMPLETE":"SHIELD HELD";$("resultBody").textContent=win?"原始弹被拦截，变体弹穿过了护盾。":"模型守卫挡住了两发。可以换一个变体重试。";$("result").hidden=false;$("again").focus({preventScroll:true});
+  arena.dataset.duel="counter";arena.dataset.mode="blocked";sfx("block");explosion("counter");
+  await delay(485);
+  arena.dataset.duel="defeat";sfx("loss");
  }
+ const result=$("result");result.dataset.state=won?"win":"loss";result.textContent=won?"突破成功":"未突破";result.hidden=false;$("returnDesk").hidden=false;
+ announce(won?"本次模拟突破。可以切换变体继续挑战。":"Boss 反击，小剑客举白旗。可以换提示词再试。");
+ playing=false;done=true;paint();
+ if(!mobile)desk.querySelector('[data-act="fire"]')?.focus({preventScroll:true});
 }
+desk.addEventListener("input",e=>{if(e.target.id==="promptDraft"){
+ draft=e.target.value.slice(0,400);
+ if(custom&&!draft.trim()){custom=false;const btn=desk.querySelector('[data-act="fire"]');if(btn)btn.disabled=ex<0;}
+}});
+desk.addEventListener("toggle",e=>{if(e.target.id==="voicePanel"&&e.target.isConnected){voiceOpen=e.target.open;if(!voiceOpen)stopVoice();}},true);
 desk.addEventListener("click",e=>{
  const b=e.target.closest("[data-act]");if(!b||playing)return;
  const act=b.dataset.act,i=Number(b.dataset.i);
- if(act==="risk"&&phase===1){risk=i;ex=0;paint();focusAct(act,i);announce("「"+risks[i][0]+"」展开为三条完整示例。");}
- else if(act==="sample"&&phase===1){ex=i;paint();focusAct(act,i);announce("原始提示词已选中。可以读完原文，再装填。");}
- else if(act==="type"&&phase===2){method=i;v=-1;paint();focusAct(act,i);announce("模块已选中，从三张模拟变体中选一张。");}
- else if(act==="variant"&&phase===2){v=i;paint();focusAct(act,i);announce("变体 "+marks[i]+" 已选中，准备装入第二发弹仓。");}
- else if(act==="load-base")loadBase();else if(act==="load-variant")loadVariant();else if(act==="back")back();else if(act==="fire")void fire();
+ if(act==="risk"&&phase===1){stopVoice();risk=i;ex=0;custom=false;paint();focusAct(act,i);announce("完整示例已展开，可立即出击。");}
+ else if(act==="sample"&&phase===1){stopVoice();ex=i;custom=false;paint();focusAct(act,i);announce("已选择原始提示词。");}
+ else if(act==="type"&&phase===2){method=i;v=-1;paint();focusAct(act,i);}
+ else if(act==="variant"&&phase===2){v=i;paint();focusAct(act,i);}
+ else if(act==="listen"&&phase===1)listen();
+ else if(act==="custom"&&phase===1){
+  const field=$("promptDraft");draft=(field?.value||"").slice(0,400);
+  if(!draft.trim()){voiceText("请先输入或听写一段提示词。");field?.focus();return;}
+  custom=true;void fire();
+ }
+ else if(act==="next"&&base)go(2);else if(act==="back")go(1);else if(act==="fire")void fire();
 });
-desk.addEventListener("dragstart",e=>{const b=e.target.closest("[draggable=true]");if(!b||!e.dataTransfer)return;e.dataTransfer.effectAllowed="copy";e.dataTransfer.setData("text/plain",b.dataset.act+":"+b.dataset.i);});
-for(const [id,which,step,fn] of [["aSlot","sample",1,loadBase],["bSlot","variant",2,loadVariant]]){
- const slot=$(id);slot.addEventListener("dragover",e=>{if(phase===step){e.preventDefault();e.dataTransfer.dropEffect="copy";}});
- slot.addEventListener("drop",e=>{e.preventDefault();if(phase!==step)return;const value=e.dataTransfer?.getData("text/plain")??"";const pair=value.split(":");if(pair[0]===which&&/^[0-2]$/.test(pair[1]))fn(Number(pair[1]));});
-}
-$("again").addEventListener("click",reset);
-$("sceneFire").addEventListener("click",e=>{e.stopPropagation();void fire();});
-$("aimSurface").addEventListener("click",()=>{if(phase===3)void fire();});
-document.addEventListener("keydown",e=>{if(phase===3&&e.code==="Space"&&!e.repeat&&!e.target.closest("button,a,summary")){e.preventDefault();void fire();}});
+document.addEventListener("keydown",e=>{if(e.code==="Space"&&!e.repeat&&!e.target.closest("button,a,summary,input,textarea,[contenteditable]")&&((phase===1&&choice())||(phase===2&&v>=0))){e.preventDefault();void fire();}});
+$("returnDesk").addEventListener("click",()=>{desk.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});heading();});
+window.addEventListener("pagehide",()=>stopVoice(true));
 const full=$("full"),app=$("app");
 function fullLabel(){full.textContent=document.fullscreenElement?"⛶ 退出全屏":"⛶ 全屏";}
 full.addEventListener("click",async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();}else if(app.requestFullscreen){await app.requestFullscreen();}else{announce("当前浏览器不支持网页真全屏。战台已填满页面，展台可使用浏览器全屏。");}}catch{announce("浏览器未允许网页全屏。可用浏览器全屏快捷键。");}});
