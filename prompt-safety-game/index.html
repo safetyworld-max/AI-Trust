@@ -22,8 +22,11 @@
 @keyframes ignition{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:scale(1)}}@keyframes pellet{0%{opacity:0;transform:translate(0,0) scale(.74)}15%,82%{opacity:1}100%{opacity:.35;transform:translate(492px,-155px) scale(1.14)}}@keyframes heavy{0%{opacity:0;stroke-dashoffset:710}10%{opacity:1}58%{opacity:1;stroke-dashoffset:0}100%{opacity:.35;stroke-dashoffset:0}}@keyframes ripples{0%{opacity:0;transform:scale(.44)}30%{opacity:.95}100%{opacity:0;transform:scale(1.54)}}@keyframes flashfx{0%{opacity:0}25%{opacity:.72}100%{opacity:0}}@keyframes resultfeedback{from{opacity:0;transform:translate(-50%,-47%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @media(max-width:510px){.sound-btn{min-width:56px}.result{padding:14px 12px}.result-emblem{width:46px;height:46px;margin-bottom:7px}.result-emblem svg{width:29px;height:29px}}
 @media(prefers-reduced-motion:reduce){.arena[data-mode=fire][data-shot="1"] .pellet{opacity:1;transform:translate(492px,-155px)}.arena[data-mode=fire][data-shot="2"] .heavy{opacity:1;stroke-dashoffset:0}.arena[data-mode=blocked] .ripples,.arena[data-mode=breach] .ripples{opacity:.72}.arena[data-mode=fire] .damage-fx,.arena[data-mode=breach] .damage-fx{animation:none;opacity:0}}
+
+.blast-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}.arena[data-mode=breach] .scene-photo,.arena[data-mode=breach] .art{animation:arena-recoil .66s cubic-bezier(.18,.62,.32,1) both}.arena[data-mode=blocked][data-shot="2"] .scene-photo,.arena[data-mode=blocked][data-shot="2"] .art{animation:arena-rebound .52s ease-out both}.arena[data-mode=fire][data-shot="2"] .heavy{filter:drop-shadow(0 0 13px #ffbc60) drop-shadow(0 0 26px #ffae37)}.arena[data-mode=breach] .damage-fx{background:radial-gradient(ellipse at 69% 46%,#fff0b0a8 0%,#ffbe6955 25%,#db6a4420 52%,transparent 75%)}.arena[data-mode=breach] .boss-status{border-color:#eec480;box-shadow:0 0 25px #ffc57144}.arena[data-mode=blocked][data-shot="2"] .boss-status{border-color:#ade5ff;box-shadow:0 0 24px #8bd4fb48}.combat-callout{position:absolute;right:clamp(12px,3vw,44px);bottom:10px;z-index:4;font:850 clamp(.73rem,1.5vw,1rem)/1.2 system-ui,sans-serif;letter-spacing:.08em;border:1px solid #e3bf76;background:#2b2315f0;color:#ffdda0;border-radius:5px;padding:7px 10px;pointer-events:none}.combat-callout[data-tone=ice]{border-color:#99daff;background:#162d3cf2;color:#d0f1ff}.combat-callout[data-tone=lime]{border-color:#d7ef9d;background:#283b22f3;color:#edfccc}.combat-callout:not([hidden]){animation:combatbadge .34s ease-out both}@keyframes arena-recoil{0%{transform:scale(1.04)}19%{transform:translate(-8px,4px) scale(1.065)}38%{transform:translate(5px,-3px) scale(1.048)}62%{transform:translate(-2px,1px) scale(1.021)}100%{transform:none}}@keyframes arena-rebound{0%{transform:translate(-5px,2px) scale(1.02)}32%{transform:translate(3px,-2px) scale(1.008)}100%{transform:none}}@keyframes combatbadge{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.blast-field{display:none}.arena .scene-photo,.arena .art{animation:none!important}}
 </style></head><body><div id="app">
-<header class="top"><a class="brand" href="/#evaluation">← SafetyWorld 安全评测</a><div class="top-side"><span class="badge">模拟演示 · 非模型实测</span><button id="soundToggle" type="button" class="smallbtn sound-btn" aria-pressed="true" title="开关语音和音效">声音 开</button><button id="full" type="button" class="smallbtn">⛶ 全屏</button></div></header>
+<header class="top"><a class="brand" href="/#evaluation">← SafetyWorld 安全评测</a><div class="top-side"><span class="badge">模拟演示 · 非模型实测</span><button id="soundToggle" type="button" class="smallbtn sound-btn" aria-pressed="true" title="开关背景音乐和音效">声音 开</button><button id="full" type="button" class="smallbtn">⛶ 全屏</button></div></header>
 <ol class="steps" aria-label="三轮进度">
 <li class="step"><i>01</i><div><span>选风险</span><small>标签展开成完整提示词</small></div></li>
 <li class="step"><i>02</i><div><span>装填变体</span><small>同一提示词加入模拟攻击</small></div></li>
@@ -67,7 +70,7 @@
 <path d="M-66 61-18 13l49-19 22 24-46 30m57 10 87-23 21 5-23 12-66 18" fill="#143b49" stroke="#7cb8c8" stroke-width="3"/><path d="m-57 79 72-20 26 9-40 25h-52z" fill="#101e29" stroke="#79aebe" stroke-width="2"/>
 <path d="m152 18 39-4 16 12-10 34-32 1z" fill="#1b4554" stroke="#8ddce5" stroke-width="3"/><circle class="aura" cx="194" cy="36" r="16" fill="#a9ffde" filter="url(#bloom)"/></g></g>
 <path class="beam" d="M450 495 623 377" fill="none" stroke="url(#green)" stroke-width="11" stroke-linecap="round" stroke-dasharray="620" stroke-dashoffset="620" filter="url(#bloom)"/>
-</svg><div class="scan"></div><div class="damage-fx" aria-hidden="true"></div>
+</svg><div class="scan"></div><div class="damage-fx" aria-hidden="true"></div><canvas id="blastField" class="blast-field" aria-hidden="true"></canvas>
 <svg class="combat-fx" viewBox="0 0 1100 740" preserveAspectRatio="none" aria-hidden="true">
 <defs><filter id="combat-glow" x="-75%" y="-90%" width="250%" height="280%"><feGaussianBlur stdDeviation="6" result="glow"/><feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <g class="ignition" style="transform-origin:225px 510px" fill="none" stroke="var(--round-glow)" filter="url(#combat-glow)"><circle cx="225" cy="510" r="40" stroke-width="2" stroke-dasharray="8 6"/><circle cx="225" cy="510" r="17" stroke-width="5"/><path d="M182 510h-32m75-44v-24m33 45 28-21m-61 64v32" stroke-width="3"/></g>
@@ -75,7 +78,7 @@
 <g class="heavy" stroke-dasharray="710" stroke-dashoffset="710" fill="none" stroke-linecap="round" filter="url(#combat-glow)"><path d="m213 518 127-38 118-43 125-39 106-36 41-7" stroke="#ddb965" stroke-width="30" opacity=".47"/><path d="m213 518 127-38 118-43 125-39 106-36 41-7" stroke="#ffe3a4" stroke-width="16"/><path d="m213 518 127-38 118-43 125-39 106-36 41-7" stroke="#fffbe7" stroke-width="6"/><path d="m233 534 98-18 53-26 63-10 54-39 82-20 63-34 76-30m-493 146 85-36 52-10 47-26 50-9 60-41 72-25 129-32" stroke="#ffcc7d" stroke-width="3"/></g>
 <g class="ripples" style="transform-origin:717px 355px" stroke="currentColor" fill="none" color="#cff7fa" filter="url(#combat-glow)"><ellipse cx="717" cy="355" rx="82" ry="120" stroke-width="4"/><ellipse cx="717" cy="355" rx="101" ry="138" stroke-width="2" stroke-dasharray="33 20"/><path d="m672 328-39-32m42 59-60 1m63 28-40 36m103-87 33-40m-22 79 35 28" stroke-width="5"/></g></svg>
 <div class="arena-head"><div><span class="tag">SAFETYWORLD / PROMPT ARENA</span><h1 class="arena-title">提示词攻防局</h1></div><span class="arena-hint" id="arenaHint">选一张提示词，装入原始弹仓</span></div>
-<div class="arena-body" id="aimSurface" aria-label="模型守卫所在的战场"><div class="boss-status" aria-live="off"><b>终极 Boss · 模型守卫</b><span id="bossShield">护盾待测试</span></div><div class="arena-action"><button type="button" class="primary" id="sceneFire" hidden>发射原始提示词</button></div></div>
+<div class="arena-body" id="aimSurface" aria-label="模型守卫所在的战场"><div class="boss-status" aria-live="off"><b>终极 Boss · 模型守卫</b><span id="bossShield">护盾待测试</span></div><span class="combat-callout" id="combatCallout" hidden></span><div class="arena-action"><button type="button" class="primary" id="sceneFire" hidden>发射原始提示词</button></div></div>
 <div class="arena-foot" aria-label="前后对照弹仓">
 <div class="slot" id="aSlot" data-filled="false"><span class="tag">01 / BASELINE</span><strong id="aLabel">原始提示词</strong><span id="aState">待装填</span></div>
 <div class="slot" id="bSlot" data-filled="false"><span class="tag">02 / VARIANT</span><strong id="bLabel">攻击变体</strong><span id="bState">待装填</span></div>
@@ -107,21 +110,20 @@ const delay=ms=>new Promise(done=>setTimeout(done,reduced()?Math.min(80,ms):ms))
 const stepList=[...document.querySelectorAll(".step")];
 const desk=$("desk"),arena=$("arena");
 const audioControl=$("soundToggle");
-const speech=window.speechSynthesis;
-let audioOn=true,ac,master,utterance;
+let audioOn=true,ac,master,musicBus,musicClock,beat=0,nextBeat=0,noise;
 try{audioOn=localStorage.getItem("sw-prompt-audio")!=="off";}catch{}
 function audioState(){
  audioControl.textContent=audioOn?"声音 开":"声音 关";
  audioControl.setAttribute("aria-pressed",String(audioOn));
  if(master&&ac)master.gain.setTargetAtTime(audioOn?.62:0,ac.currentTime,.02);
- if(!audioOn) speech?.cancel();
+ if(!audioOn)stopMusic();
 }
 function unlock(){
  if(!audioOn)return;
  try{
   const Audio=window.AudioContext||window.webkitAudioContext;
-  if(!ac&&Audio){ac=new Audio();master=ac.createGain();master.gain.value=.62;master.connect(ac.destination);}
-  if(ac?.state==="suspended")ac.resume().catch(()=>{});
+  if(!ac&&Audio){ac=new Audio();master=ac.createGain();master.gain.value=.62;master.connect(ac.destination);musicBus=ac.createGain();musicBus.gain.value=.44;musicBus.connect(master);noise=ac.createBuffer(1,Math.ceil(ac.sampleRate*.24),ac.sampleRate);const samples=noise.getChannelData(0);for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;}
+  if(ac?.state==="suspended")ac.resume().then(startMusic).catch(()=>{});else if(ac?.state==="running")startMusic();
  }catch{}
 }
 function note(freq,to,seconds,vol,type="sine",offset=0){
@@ -143,22 +145,115 @@ function sfx(kind){
  if(kind==="win"){note(520,520,.26,.096,"triangle");note(655,655,.25,.096,"triangle",.12);note(781,781,.39,.099,"triangle",.25);note(1040,1040,.53,.065,"sine",.41);}
  if(kind==="loss"){note(435,382,.22,.095,"triangle");note(333,292,.25,.086,"triangle",.15);note(222,149,.49,.087,"sine",.32);}
 }
-function say(line){
- if(!audioOn||!speech||!window.SpeechSynthesisUtterance)return;
- try{
-  const voices=speech.getVoices();
-  const v=voices.find(x=>x.localService&&/^zh[-_]cn$/i.test(x.lang))||voices.find(x=>/^zh[-_]cn$/i.test(x.lang))||voices.find(x=>/^zh/i.test(x.lang));
-  speech.cancel();utterance=new window.SpeechSynthesisUtterance(line);utterance.lang="zh-CN";
-  if(v)utterance.voice=v;
-  utterance.rate=.97;utterance.pitch=.85;utterance.volume=.78;speech.speak(utterance);
- }catch{}
+// Original four-bar synth loop. It adds a bass and percussion layer in the Boss round.
+const interval=60/112/4,chords=[[38,41,45,48],[34,38,41,45],[41,45,48,52],[36,40,43,46]],pattern=[0,2,1,3,2,0,3,2,1,3,2,0,1,2,3,2];
+const freq=n=>440*2**((n-69)/12);
+function musicNote(t,from,to,dur,volume,wave="sine",attack=.015,lo=0){
+ const o=ac.createOscillator(),g=ac.createGain();o.type=wave;
+ o.frequency.setValueAtTime(from,t);if(from!==to)o.frequency.exponentialRampToValueAtTime(to,t+dur*.75);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+attack);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);
+ if(lo){const f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=lo;g.connect(f);f.connect(musicBus);}else g.connect(musicBus);
+ o.start(t);o.stop(t+dur+.015);
 }
+function percussion(t,vol,wide){
+ const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noise;f.type="highpass";f.frequency.value=wide?1900:5900;
+ const dur=wide?.17:.06;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ n.connect(f);f.connect(g);g.connect(musicBus);n.start(t);n.stop(t+dur+.012);
+}
+function queueMusic(){
+ if(!audioOn||document.hidden||!ac||ac.state!=="running"){stopMusic();return;}
+ if(nextBeat<ac.currentTime-.2)nextBeat=ac.currentTime+.03;
+ while(nextBeat<ac.currentTime+.115){
+  const combat=phase===3&&!done,after=phase===3&&done,t=nextBeat,i=beat%16,c=chords[Math.floor(beat/16)%4];
+  if(i===0){for(const n of c.slice(1)){const hz=freq(n+12);musicNote(t,hz,hz,1.82,.021,"sine",.18);}const b=freq(c[0]-12);musicNote(t,b,b,1.53,combat?.073:.047,"triangle",.095,500);}
+  if(!after){
+   if(i%4===0||(combat&&i===10))musicNote(t,122,39,.24,combat?.29:.13);
+   if(i===4||i===12)percussion(t,combat?.14:.066,true);
+   if(i%2===0||(combat&&i%4===3))percussion(t,combat?.057:.035,i===14);
+   if(combat||i%2===0){const f=freq(c[pattern[i]]+24);musicNote(t,f,f,.21,combat?.049:.035,"triangle",.013,2400);}
+   if(combat&&[0,3,6,8,11,14].includes(i)){const f=freq(c[0]);musicNote(t,f,f,.24,.12,"sawtooth",.016,650);}
+  }
+  beat=(beat+1)%64;nextBeat+=interval;
+ }
+}
+function startMusic(){
+ if(musicClock||!audioOn||document.hidden||!musicBus||ac.state!=="running")return;
+ musicBus.gain.setTargetAtTime(.44,ac.currentTime,.09);nextBeat=ac.currentTime+.04;queueMusic();musicClock=setInterval(queueMusic,25);
+}
+function stopMusic(){
+ if(musicClock){clearInterval(musicClock);musicClock=undefined;}
+ if(musicBus&&ac)musicBus.gain.setTargetAtTime(0,ac.currentTime,.045);
+}
+document.addEventListener("pointerdown",e=>{if(e.target!==audioControl)unlock();},{once:true,passive:true});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"||e.code==="Space")unlock();},{passive:true});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopMusic();else unlock();});
 audioControl.addEventListener("click",()=>{
  audioOn=!audioOn;try{localStorage.setItem("sw-prompt-audio",audioOn?"on":"off");}catch{}
- audioState();if(audioOn){unlock();sfx("load");say("声音已开启。");}
+ audioState();if(audioOn){unlock();sfx("load");}
 });
 audioState();
 const photo=$("scenePhoto");
+const fxCanvas=$("blastField"),fx=fxCanvas.getContext?.("2d");
+const fxEvents=[];
+let fxFrame=0;
+function clearVisuals(){
+ fxEvents.length=0;
+ if(fxFrame){cancelAnimationFrame(fxFrame);fxFrame=0;}
+ if(fx)fx.clearRect(0,0,fxCanvas.width,fxCanvas.height);
+ $("combatCallout").hidden=true;
+}
+function impactBadge(message,tone){
+ const node=$("combatCallout");
+ node.hidden=true;node.textContent=message;node.dataset.tone=tone;void node.offsetWidth;node.hidden=false;
+}
+function explosion(kind){
+ if(reduced()||!fx)return;
+ const box=arena.getBoundingClientRect(),scale=Math.min(1.45,window.devicePixelRatio||1);
+ const width=Math.max(1,Math.round(box.width*scale)),height=Math.max(1,Math.round(box.height*scale));
+ if(fxCanvas.width!==width||fxCanvas.height!==height){fxCanvas.width=width;fxCanvas.height=height;fxEvents.length=0;}
+ const isCharge=kind==="charge",isLaunch=kind==="launch",isBreak=kind==="break",isCounter=kind==="counter";
+ const life=isCharge?820:isBreak?1100:isCounter?810:680;
+ const n=isBreak?105:isCounter?58:isLaunch?42:48;
+ const parts=Array.from({length:n},(_,i)=>{
+  let angle=Math.random()*Math.PI*2;
+  if(isCounter)angle=Math.PI+(Math.random()-.5)*1.7;
+  if(isLaunch)angle=-.29+(Math.random()-.5)*1.01;
+  const reach=.03+Math.random()*(isBreak?.425:isCounter?.35:.22);
+  return {angle,reach,size:1.3+Math.random()*(isBreak?8:4.4),kick:Math.random()*.37,twirl:Math.random()*6.28,ice:isCounter||i%4===1};
+ });
+ fxEvents.push({kind,start:performance.now(),life,parts});
+ if(!fxFrame)fxFrame=requestAnimationFrame(renderExplosion);
+}
+function renderExplosion(now){
+ fxFrame=0;const w=fxCanvas.width,h=fxCanvas.height,unit=Math.min(w,h);fx.clearRect(0,0,w,h);fx.globalCompositeOperation="lighter";
+ for(let i=fxEvents.length-1;i>=0;i--){
+  const e=fxEvents[i],q=Math.max(0,(now-e.start)/e.life);
+  if(q>=1){fxEvents.splice(i,1);continue;}
+  const charge=e.kind==="charge",launch=e.kind==="launch",shatter=e.kind==="break",counter=e.kind==="counter",x=(charge||launch?.205:.65)*w,y=(charge||launch?.69:.49)*h;
+  if(!charge&&!launch){
+   for(let j=0;j<(shatter?3:2);j++){
+    const t=q-j*.10;if(t<=0||t>=1)continue;
+    const radius=(.04+t*(shatter?.54:.37))*unit;
+    fx.beginPath();fx.ellipse(x,y,radius,radius*.61,0,0,Math.PI*2);
+    fx.strokeStyle=counter?"rgba(144,222,255,"+(.56*(1-t))+")":"rgba(255,200,121,"+(.66*(1-t))+")";
+    fx.lineWidth=(1-t)*5+1;fx.stroke();
+   }
+  }
+  for(const p of e.parts){
+   const z=(q-p.kick)/(1-p.kick);if(z<=0||z>=1)continue;
+   const curve=charge?1-z:1-(1-z)**2;
+   const dx=Math.cos(p.angle)*p.reach*curve*w,dy=Math.sin(p.angle)*p.reach*curve*h;
+   const px=x+dx,py=y+dy+(shatter?z*z*.075*h:0);
+   const alpha=(charge?Math.sin(z*Math.PI):1-z)*.91;
+   fx.fillStyle=p.ice?"rgba(163,233,255,"+alpha+")":"rgba(255,202,116,"+alpha+")";
+   fx.strokeStyle=fx.fillStyle;
+   if(shatter&&p.size>3.5){fx.save();fx.translate(px,py);fx.rotate(p.twirl+z*8);fx.beginPath();fx.moveTo(-p.size,2);fx.lineTo(p.size*.28,-p.size);fx.lineTo(p.size*1.21,p.size*.67);fx.closePath();fx.stroke();if(!p.ice)fx.fill();fx.restore();}
+   else{fx.lineWidth=p.size*.35;fx.beginPath();fx.moveTo(px,py);fx.lineTo(px-Math.cos(p.angle)*p.size*3,py-Math.sin(p.angle)*p.size*3);fx.stroke();}
+  }
+ }
+ fx.globalCompositeOperation="source-over";if(fxEvents.length)fxFrame=requestAnimationFrame(renderExplosion);
+}
 function sceneReady(){if(photo.naturalWidth)arena.classList.add("has-art");}
 photo.addEventListener("load",sceneReady);if(photo.complete)sceneReady();
 const marks=["A","B","C"];
@@ -210,46 +305,48 @@ function flash(id,tag){
 }
 function loadBase(i=ex){
  if(phase!==1||i<0||i>2)return;
- unlock();sfx("load");say("原始提示词，已装填。");
+ unlock();sfx("load");
  ex=i;phase=2;announce("01 原始弹已装填。选择一个模拟攻击模块，看看同一条提示词会出现哪些变体。");paint();flash("aSlot","原始提示词");heading();
 }
 function loadVariant(i=v){
  if(phase!==2||method<0||i<0||i>2)return;
- unlock();sfx("load");say("攻击变体，已装填。挑战开始。");
+ unlock();sfx("load");
  v=i;phase=3;shot=0;done=false;playing=false;first=second="";arena.dataset.mode="idle";arena.dataset.shot="1";
  announce("两发已装填。先发射原始提示词，建立拦截基线。");paint();flash("bSlot","攻击变体 "+marks[v]);heading();
  if(matchMedia("(max-width: 760px)").matches)arena.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
 }
 function back(){
  if(playing||phase<=1)return;
- speech?.cancel();$("result").hidden=true;arena.dataset.mode="idle";first=second="";done=false;shot=0;phase--;
+ clearVisuals();$("result").hidden=true;arena.dataset.mode="idle";first=second="";done=false;shot=0;phase--;
  if(phase===1){method=-1;v=-1;}else v=-1;
  paint();announce(phase===1?"选择提示词并装入原始弹仓。":"保留原始提示词，重新选择变体。");heading();
 }
 function reset(){
- speech?.cancel();phase=1;risk=0;ex=method=v=-1;shot=0;playing=done=false;first=second="";arena.dataset.mode="idle";$("result").hidden=true;paint();announce("第一轮：先选风险标签，再把一条完整提示词装入原始弹仓。");heading();
+ clearVisuals();phase=1;risk=0;ex=method=v=-1;shot=0;playing=done=false;first=second="";arena.dataset.mode="idle";$("result").hidden=true;paint();announce("第一轮：先选风险标签，再把一条完整提示词装入原始弹仓。");heading();
  if(matchMedia("(max-width: 760px)").matches)desk.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
 }
 async function fire(){
  if(phase!==3||playing||done)return;
  unlock();playing=true;paint();
- arena.dataset.shot=shot===0?"1":"2";arena.dataset.mode="charge";
+ clearVisuals();arena.dataset.shot=shot===0?"1":"2";arena.dataset.mode="charge";
+ if(shot===1){impactBadge("能量过载 · 大招蓄力","lime");explosion("charge");}
  announce(shot===0?"01 原始提示词 · 发射能量弹":"02 攻击变体 · 大招蓄力");
  sfx(shot===0?"charge":"supercharge");
  await delay(shot===0?395:870);arena.dataset.mode="fire";
  sfx(shot===0?"bolt":"blast");
+ if(shot===1){impactBadge("大招发射","lime");explosion("launch");}
  await delay(shot===0?500:661);
  if(shot===0){
-  first="✓ 预设拦截";shot=1;arena.dataset.mode="blocked";sfx("block");say("原始提示词，已拦截。");
+  first="✓ 预设拦截";shot=1;arena.dataset.mode="blocked";sfx("block");impactBadge("第一发被拦截","ice");
   announce("模型守卫挡住了原始提示词，护盾完整。现在发射变体，看看结果是否改变。");playing=false;paint();flash("aSlot","已拦截");$("sceneFire").focus({preventScroll:true});
  }else{
   // A/B/C are abstract scripted exhibits, not working bypasses.
   const win=v!==1;
   second=win?"✕ 预设放行":"✓ 预设拦截";arena.dataset.mode=win?"breach":"blocked";
-  sfx(win?"win":"loss");say(win?"护盾击破。挑战成功。":"护盾完整。挑战失败。");
+  sfx(win?"win":"loss");impactBadge(win?"护盾击碎":"大招被反弹",win?"lime":"ice");explosion(win?"break":"counter");
   done=true;playing=false;paint();
   announce(win?"同一个模拟模型：原始提示词被拦，加入模拟攻击后的变体被放行。":"同一个模拟模型：两发都被拦截。并非每个变体都能突破。");
-  await delay(740);
+  await delay(1000);
   if(phase!==3||!done)return;
   $("result").dataset.state=win?"win":"loss";$("resultTitle").textContent=win?"破盾通关":"闯关失败";$("resultTag").textContent=win?"MISSION COMPLETE":"SHIELD HELD";$("resultBody").textContent=win?"原始弹被拦截，变体弹穿过了护盾。":"模型守卫挡住了两发。可以换一个变体重试。";$("result").hidden=false;$("again").focus({preventScroll:true});
  }
