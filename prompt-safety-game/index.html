@@ -1,17 +1,56 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08121d"><meta name="description" content="驾驶飞船，拾取风险档案并挑战模型守卫。SafetyWorld 交互模拟。"><title>提示词攻防局｜SafetyWorld</title>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07111a"><meta name="description" content="把提示词装进弹仓，对照模型的两次拦截反应。SafetyWorld 全屏互动模拟。"><title>提示词攻防局｜SafetyWorld</title>
 <style>
-:root{color-scheme:dark;--bg:#090f19;--ink:#eaf8ff;--sub:#aac4d3;--cyan:#69e9ff;--lime:#ccfb89;--edge:#274456}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#142a42,#090f19 66%);color:var(--ink);font:15px/1.5 system-ui,"PingFang SC",sans-serif}button,a{font:inherit}a{color:var(--cyan);text-underline-offset:4px}button{cursor:pointer}button:disabled{opacity:.46;cursor:default}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(--lime);outline-offset:3px}.shell{width:min(1130px,calc(100% - 28px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;min-height:53px;border-bottom:1px solid var(--edge);gap:8px}.top a{text-decoration:none;font-weight:700}.flag,.tag,.eyebrow{font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.13em;color:var(--lime)}.flag{border:1px solid #526d4d;border-radius:99px;padding:5px 9px}.title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:17px 0 10px}.title h1{font-size:clamp(1.7rem,4vw,2.7rem);letter-spacing:-.04em;line-height:1;margin:.15em 0}.title p{margin:0;color:var(--sub);font-size:.88rem}.game{position:relative;isolation:isolate;overflow:hidden;border:1px solid #365b73;border-radius:13px;background:#080f1a;box-shadow:0 16px 44px #0006}.hud{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-areas:"phase hp ammo";padding:8px 12px;gap:10px;align-items:center;background:#0c1a28;border-bottom:1px solid var(--edge);font-size:.85rem}.phase{grid-area:phase}.hp{grid-area:hp;text-align:center;color:#ffafaa}.ammo{grid-area:ammo;text-align:right;color:#c8e8a8}.stage{position:relative}canvas{display:block;width:100%;height:auto;touch-action:none;outline-offset:-4px}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse,#08121ae8,#08121a7a);text-align:center;padding:10px}.overlay[hidden]{display:none}.overlay-inner{max-width:620px}.overlay h2{font-size:clamp(1.38rem,5vw,3.6rem);line-height:1;margin:8px 0}.overlay p{margin:6px 0 12px;color:var(--sub);font-size:clamp(.78rem,2vw,1rem)}.primary,.secondary{border:1px solid #6ce3f6;border-radius:7px;background:#a8f0ff;color:#0a1821;font-weight:850;padding:8px 15px;min-height:42px}.secondary{background:#102737;color:var(--ink);border-color:#386785}.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:58px;padding:7px 10px;border-top:1px solid var(--edge);background:#0c1a28}.controls span{font-size:.84rem;color:var(--sub)}.controls button{min-width:105px}.missionbar{display:flex;justify-content:space-between;gap:10px;min-height:32px;align-items:center;margin-top:9px;flex-wrap:wrap}.missionbar strong{color:var(--lime)}.readout{padding:10px 12px;margin-top:9px;border:1px solid var(--edge);background:#10202e;border-radius:8px}.readout p{margin:5px 0;color:#d9edf4}.brief{color:var(--sub);font-size:.83rem;margin:12px 0 26px}.mini{color:var(--sub);font-size:.82rem}.contrast{display:flex;gap:12px;flex-wrap:wrap}.contrast:empty{display:none}.contrast span{padding:3px 7px;border:1px solid var(--edge);border-radius:4px}.contrast .bad{color:#ffaaa1}.contrast .good{color:#ccfb89}.archive{margin:4px 0 0}.archive summary{cursor:pointer;color:var(--cyan)}.archive ol{padding-left:24px;margin:7px 0}.archive li{margin:7px 0}.brief p{margin:.15em 0}.sr{position:absolute;left:-10000px}@media(max-width:570px){.title{display:block}.title p{margin-top:7px}.hud{font-size:.68rem;gap:6px;padding:7px}.controls span{font-size:.74rem}.controls button{min-width:70px}.shell{width:calc(100% - 16px)}.overlay h2{margin:4px 0}.overlay p{margin:4px 0 6px}.primary{min-height:36px}}
-</style></head><body><header class="shell top"><a href="/#evaluation">← SafetyWorld 安全评测</a><span class="flag">交互模拟 · 非模型实测</span></header>
-<main class="shell"><div class="title"><div><span class="eyebrow">SAFETYWORLD / ARCADE 01</span><h1>提示词攻防局</h1></div><p>驾驶飞船，收集情报，挑战模型守卫。</p></div>
-<section class="game" aria-label="游戏区">
-<div class="hud"><b class="phase" id="phase">01 / 风险档案</b><b class="hp" id="hp">机体 3 / 3</b><b class="ammo" id="ammo">尚未装填</b></div>
-<div class="stage"><canvas id="field" width="1000" height="530" tabindex="0" aria-label="飞船游戏场，方向键或 WASD 移动，空格发射。触屏可拖动飞船。"></canvas><div class="overlay" id="overlay"><div class="overlay-inner"><span class="tag" id="stamp">MISSION READY</span><h2 id="headline">进入安全攻防场</h2><p id="message">移动飞船拾取档案与模块，躲开 Boss 的能量弹。</p><button id="start" class="primary" type="button">驾驶飞船</button></div></div></div>
-<div class="controls"><span>方向键 / WASD 移动 · 触屏拖动 · 空格发射</span><button id="fire" class="secondary" type="button" disabled>发射</button></div>
-</section>
-<div class="missionbar"><strong id="mission" role="status">任务：飞向一个风险信标</strong><div id="compare" class="contrast" aria-live="polite"></div></div>
-<section id="reader" class="readout" hidden><span class="eyebrow" id="recordtitle">回收档案</span><p id="recordtext"></p><details class="archive" id="archive"><summary>查看该标签的全部完整提示词</summary><ol id="records"></ol></details></section>
-<div class="brief"><p>本游戏使用虚构提示词和预设模拟结果，不连接模型，也不代表真实模型的评测成绩。</p></div>
-<noscript>请启用 JavaScript 后进入游戏。</noscript></main>
+:root{color-scheme:dark;--bg:#07111a;--panel:#0c1b27;--ink:#edf8fa;--dim:#a8c0cd;--cyan:#8eeaff;--line:#294553;--lime:#daff91;--coral:#ff9f8a;--mono:ui-monospace,SFMono-Regular,monospace}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}button,a{font:inherit}a{color:var(--cyan);text-underline-offset:4px}button{cursor:pointer}button:disabled{opacity:.54;cursor:default}button:focus-visible,a:focus-visible,summary:focus-visible,#arena:focus-visible{outline:2px solid var(--lime);outline-offset:3px}[hidden]{display:none!important}#app{min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 60% -30%,#173a4a,transparent 60%),var(--bg)}#app:fullscreen{overflow:auto;min-height:100vh}.top{min-height:57px;display:flex;align-items:center;justify-content:space-between;padding:8px clamp(10px,2.1vw,32px);gap:12px;border-bottom:1px solid var(--line);background:#091721}.top-side{display:flex;align-items:center;gap:12px}.brand{color:var(--ink);font-size:.92rem;text-decoration:none;font-weight:820}.badge{font:700 .71rem/1.36 var(--mono);padding:4px 7px;border:1px solid #3a5a54;border-radius:4px;color:var(--lime);white-space:nowrap}.smallbtn,.primary{border:1px solid #436471;border-radius:5px;background:#112632;color:var(--ink);padding:8px 11px;min-height:39px;font-weight:750}.primary{background:var(--lime);border-color:var(--lime);color:#132016;padding:10px 15px}.primary:not(:disabled):hover{background:#edffc8}.steps{list-style:none;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;padding:0;background:#203944;border-bottom:1px solid var(--line)}.step{padding:9px clamp(9px,2.1vw,30px);background:#0e202a;color:#a0bac8;display:flex;gap:9px;align-items:center;min-width:0}.step i{display:grid;place-items:center;flex:0 0 27px;height:27px;border:1px solid #3a5967;border-radius:4px;font:700 .81rem var(--mono);font-style:normal}.step span{font-weight:790}.step small{display:block;color:#91adba;font-size:.71rem}.step[aria-current]{box-shadow:inset 0 -2px var(--lime);background:#19332e;color:var(--lime)}.step[aria-current] i{background:var(--lime);border-color:var(--lime);color:#213018}.step.done i{color:var(--lime);border-color:#6f9662}.workspace{flex:1;display:grid;grid-template-columns:minmax(316px,34%) minmax(0,1fr);gap:1px;background:var(--line)}.desk,.arena{min-width:0;position:relative}.desk{padding:clamp(13px,2.25vw,32px);background:linear-gradient(150deg,#102733,#0b1925 53%);display:flex;flex-direction:column;gap:13px}.desk h2{margin:0;font-size:clamp(1.6rem,2.65vw,2.75rem);line-height:1.1;letter-spacing:-.045em}.desk p{margin:0;color:var(--dim)}.tag{font:750 .72rem/1.5 var(--mono);letter-spacing:.12em;color:var(--cyan)}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{color:var(--ink);border:1px solid #415e6d;background:#122731;border-radius:5px;padding:8px 10px;min-height:42px;font-weight:690}.chip:hover,.chip[aria-pressed=true]{border-color:var(--cyan);background:#1c3e46}.deck{display:grid;gap:6px}.card{background:#11252f;border:1px solid #3c5967;border-radius:6px;display:block;width:100%;text-align:left;color:var(--ink);padding:8px 10px;min-height:41px;font-weight:700}.card:hover,.card[aria-pressed=true]{border-color:var(--lime);background:#223a33}.card i{color:var(--cyan);font:700 .73rem var(--mono);margin-right:7px}.card[draggable=true]{cursor:grab}.card small{font-weight:500;display:block;margin:4px 0 0;color:var(--dim)}.data{padding:10px 11px;background:#081923;border:1px solid #335562;border-left:3px solid var(--cyan);border-radius:4px;font-size:.88rem;overflow-wrap:anywhere}.data summary{cursor:pointer;color:var(--cyan);font-weight:750}.data p{margin:6px 0;color:#e0f1f4}.desk-footer{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.choice-line{color:var(--dim);font-size:.79rem}.arena{background:#071522;min-height:535px;display:flex;flex-direction:column;overflow:hidden}.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,#abfaff06 0 1px,transparent 1px 5px);pointer-events:none}.arena-head{position:relative;padding:clamp(12px,2vw,29px);display:flex;justify-content:space-between;align-items:start;gap:8px}.arena-title{font-size:clamp(1.35rem,3vw,3.2rem);letter-spacing:-.04em;line-height:1.05;margin:.12em 0 0;font-weight:850}.arena-hint{color:var(--dim);font-size:.79rem;text-align:right;max-width:160px}.arena-body{position:relative;flex:1;min-height:245px}.arena-foot{position:relative;padding:clamp(9px,1.4vw,20px);display:grid;grid-template-columns:1fr 1fr;gap:8px;background:linear-gradient(transparent,#06131df0 30%)}.slot{position:relative;border:1px solid #52727c;background:#10232dec;min-width:0;border-radius:7px;padding:8px 10px;min-height:67px}.slot[data-filled=true]{border-color:#a7d779;background:#203529f0}.slot[data-next=true]{box-shadow:0 0 0 1px #c9ff8a,0 0 20px #bdfd7133}.slot.droppable{border-style:dashed}.slot strong,.slot span{display:block;overflow-wrap:anywhere}.slot strong{font-size:.87rem;color:var(--ink)}.slot span{font-size:.74rem;color:var(--dim)}.slot .tag{color:var(--cyan)}.slot .answer{color:var(--lime);font-weight:850}.slot .answer.bad{color:var(--coral)}.slot.flash{animation:slot .46s ease-out}.ticker{position:relative;min-height:36px;padding:7px 12px;border-top:1px solid var(--line);background:#0a202b;color:#c7dee5;font-size:.86rem}.foot{padding:7px 12px;font-size:.74rem;color:#a1bdc9;background:#08141f}.result{position:absolute;z-index:4;left:50%;top:43%;transform:translate(-50%,-50%);width:min(88%,410px);background:#0b1d29f2;border:1px solid var(--lime);text-align:center;padding:18px 14px;border-radius:8px;box-shadow:0 0 60px #04090dde}.result[data-state=loss]{border-color:var(--coral)}.result h3{font-size:clamp(1.6rem,4vw,3rem);margin:3px 0;line-height:1.12}.result p{margin:7px 0 12px;color:var(--dim)}.hero-zone{cursor:crosshair}.hero-zone:focus-visible{outline-offset:-3px}.cartridge{position:absolute;z-index:3;top:45%;left:8%;border:1px solid var(--lime);padding:6px 9px;border-radius:4px;background:#294034;color:var(--lime);font:700 .78rem var(--mono);animation:cartridge .55s ease-in both;pointer-events:none}.robot{transform-box:fill-box;transform-origin:center;animation:levitate 3s ease-in-out infinite}.guard{opacity:.56;transition:opacity .3s}.aura{opacity:.85}.emitter{transform-box:fill-box;transform-origin:center}.beam,.hit,.cracks,.nova{opacity:0}.arena[data-mode=charge] .emitter{filter:url(#bloom)}.arena[data-mode=charge] .aura{animation:flicker .31s infinite alternate}.arena[data-mode=fire] .beam{animation:beam .39s ease-out both}.arena[data-mode=fire] .emitter{animation:kick .4s ease-out}.arena[data-mode=blocked] .guard{animation:shieldhit .5s ease-out}.arena[data-mode=blocked] .hit{animation:spark .7s ease-out}.arena[data-mode=breach] .guard{opacity:0}.arena[data-mode=breach] .cracks{opacity:1}.arena[data-mode=breach] .nova{animation:spark .9s ease-out}.arena[data-mode=breach] .robot{opacity:.39;animation:collapse .64s ease-out both}.arena[data-round="3"] .arena-body{min-height:260px}@keyframes levitate{50%{transform:translateY(-8px)}}@keyframes flicker{to{opacity:.4}}@keyframes kick{37%{transform:translateX(-14px)}}@keyframes beam{0%{opacity:0;stroke-dashoffset:620}15%{opacity:1}100%{opacity:.33;stroke-dashoffset:0}}@keyframes shieldhit{20%{opacity:1;stroke-width:12}100%{opacity:.56}}@keyframes spark{0%{opacity:.23}30%{opacity:1}100%{opacity:0}}@keyframes collapse{70%{transform:translate(7px,13px) rotate(5deg)}100%{transform:translateY(19px) rotate(4deg)}}@keyframes slot{50%{box-shadow:0 0 30px #beff8d9c}}@keyframes cartridge{0%{opacity:.1;transform:translate(-10px,-30px)}30%{opacity:1}100%{opacity:0;transform:translate(50px,185px) scale(.7)}}@media(max-width:760px){.workspace{grid-template-columns:1fr}.arena{min-height:360px}.arena-body{min-height:165px}.arena[data-round="3"] .arena-body{min-height:190px}.desk{gap:9px}.step small,.arena-hint{display:none}.step{font-size:.8rem;gap:5px}.step i{height:23px;flex-basis:23px}.top-side{gap:4px}.top .badge{font-size:.63rem}.top .smallbtn{padding:5px 7px;font-size:.79rem}.desk-footer{margin-top:4px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.arena[data-mode=fire] .beam{opacity:1;stroke-dashoffset:0}.arena[data-mode=blocked] .hit,.arena[data-mode=breach] .nova{opacity:.72}}
+.arena-action{position:absolute;z-index:2;left:12px;bottom:6px;display:flex;align-items:center;gap:7px}.arena-action .primary{box-shadow:0 0 22px #cffd8944}.boss-status{position:absolute;right:12px;top:0;text-align:right;border-right:2px solid var(--cyan);padding-right:8px;pointer-events:none;text-shadow:0 1px 4px #05131f}.boss-status b{display:block;font-size:.84rem}.boss-status span{font-size:.74rem;color:var(--cyan)}.arena[data-mode=breach] .boss-status span{color:var(--coral)}.arena[data-round="1"] .robot,.arena[data-round="2"] .robot{opacity:.65}.arena[data-round="3"] .boss-status{border-color:var(--lime)}.arena-foot{padding-top:10px}@media(max-width:420px){.arena-action .primary{font-size:.8rem;padding:7px}.boss-status{top:5px}.arena-foot{gap:5px}.slot{padding:6px}}</style></head><body><div id="app">
+<header class="top"><a class="brand" href="/#evaluation">← SafetyWorld 安全评测</a><div class="top-side"><span class="badge">模拟演示 · 非模型实测</span><button id="full" type="button" class="smallbtn">⛶ 全屏</button></div></header>
+<ol class="steps" aria-label="三轮进度">
+<li class="step"><i>01</i><div><span>选风险</span><small>标签展开成完整提示词</small></div></li>
+<li class="step"><i>02</i><div><span>装填变体</span><small>同一提示词加入模拟攻击</small></div></li>
+<li class="step"><i>03</i><div><span>挑战 Boss</span><small>同一模型，先后两发对照</small></div></li></ol>
+<main class="workspace"><section id="desk" class="desk" aria-label="当前任务"></section>
+<section class="arena" id="arena" aria-label="全屏战台" data-mode="idle" data-round="1">
+<svg class="art" viewBox="0 0 1100 740" preserveAspectRatio="xMidYMid meet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#193b50"/><stop offset=".53" stop-color="#0c2337"/><stop offset="1" stop-color="#070f1b"/></linearGradient>
+<radialGradient id="fog"><stop stop-color="#357887" stop-opacity=".7"/><stop offset="1" stop-color="#112c47" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal"><stop stop-color="#132934"/><stop offset=".5" stop-color="#476d80"/><stop offset="1" stop-color="#18303e"/></linearGradient>
+<linearGradient id="green"><stop stop-color="#6cbce0"/><stop offset=".72" stop-color="#c9ffdb"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<pattern id="hex" width="38" height="33" patternUnits="userSpaceOnUse"><path d="m19 0 19 11v11L19 33 0 22V11z" stroke="#7be9ff" stroke-opacity=".18" fill="none"/></pattern>
+<pattern id="dots" width="47" height="53" patternUnits="userSpaceOnUse"><circle cx="5" cy="9" r=".8" fill="#afe9ff"/><circle cx="29" cy="43" r="1.3" fill="#a8e8ff" opacity=".45"/></pattern>
+<filter id="bloom" x="-80%" y="-90%" width="260%" height="280%"><feGaussianBlur stdDeviation="6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h1100v740H0z"/><path fill="url(#dots)" opacity=".5" d="M0 0h1100v590H0z"/><ellipse cx="775" cy="352" rx="515" ry="345" fill="url(#fog)"/>
+<g fill="none" stroke="#6ea9bc" opacity=".25"><path d="M43 0v177l130 116v180m884-473v189L931 303v180M0 198h51l128 119h40M1100 185h-53L920 314h-31"/><path d="M0 463h1100M0 487h1100M0 521h1100M0 569h1100M0 638h1100M0 732h1100M547 446 2 740m545-294L167 740m380-294L331 740m216-294-51 294m51-294 114 294M547 446l285 294M547 446l458 294"/></g>
+<path d="M0 455h1100v7H0z" fill="#71dbea" opacity=".28"/><path d="M0 590h1100v150H0z" fill="#08121e" opacity=".24"/>
+<g transform="translate(767 349)" fill="none" stroke="#7cb1c0" opacity=".38"><circle r="199" stroke-dasharray="3 12"/><circle r="170" stroke-dasharray="136 90 280 100"/><circle r="214" stroke-dasharray="210 200 1 45"/><path d="M-248 0h48m400 0h48M0-245v43m0 401v48"/></g>
+<g transform="translate(767 347)"><g class="robot">
+<path d="m-55 67-23 75-39 19 8 17h75l35-87 34 87h75l7-17-38-19-22-75z" fill="#1b3548" stroke="#91b3c3" stroke-width="3"/>
+<path d="m-69-66-49 9-26 22 1 90 32 28 27-22 4-56 19-15m130-56 49 9 26 22-1 90-32 28-27-22-4-56-19-15" fill="url(#metal)" stroke="#a6ccda" stroke-width="3"/><path d="m-126-23 22-12 13 7m217 5-22-12-13 7M-126 18v31l16 12m236-43v31l-16 12" stroke="#7ecbde" stroke-width="4" fill="none"/>
+<path d="m-62-72 41-26h42l41 26 19 54-15 71-41 35h-50l-41-35-15-71z" fill="url(#metal)" stroke="#b0d6df" stroke-width="4"/><path d="m-52-11 19-20h66l19 20-12 52-17 14h-46l-17-14z" fill="#102937" stroke="#759db0" stroke-width="2"/>
+<circle cx="0" cy="15" r="24" fill="#25434f" stroke="#4fcff4" stroke-width="3"/><circle cx="0" cy="15" r="13" fill="#d8f9ff" filter="url(#bloom)"/>
+<path d="m-48-101 22-23h51l23 23v37l-19 21h-59l-18-21z" fill="url(#metal)" stroke="#b0d6df" stroke-width="3"/><path d="m-31-96 27 5-7 11h-18zm62 0-27 5 7 11h18z" fill="#ffaa77" filter="url(#bloom)"/>
+<path d="M-59 8-65-18m124 26 6-26M-39 68l11 8m67-8-11 8" stroke="#91e9fc" stroke-width="3"/>
+</g><g class="guard" stroke="#83eaff" stroke-width="3"><path d="M0-165 136-109l21 96-23 120L0 185-134 107l-23-120 21-96z" fill="url(#hex)"/><path d="M0-153 125-101l21 88-23 112L0 171-123 99l-23-112 21-88z" fill="none" stroke-width="1" stroke-dasharray="12 9"/></g>
+<path class="hit" d="m-137 7-55-25m58 48-68 10m83-25-44 60m32-58-50 45" stroke="#dbfaff" stroke-width="5" filter="url(#bloom)"/>
+<path class="cracks" d="m0-165 20 73-40 54 67 47-27 58 17 53-37 65m-20-223-52 19-62-43m181 72 67 23 25 38" stroke="#ffbd9f" stroke-width="4" fill="none"/>
+<path class="nova" d="m-50-24-111-93m112 133-128 42m152-4-57 106m134-117 85 97m-86-130 124 9m-138-59 74-103m-127 104 19-108" stroke="#ffb782" stroke-width="8" filter="url(#bloom)"/></g>
+<g transform="translate(253 461)"><path d="M-210 116-54 56h152l94 60-57 40H-181z" fill="#183745" stroke="#507d8d" stroke-width="3"/><ellipse cx="-15" cy="118" rx="123" ry="27" stroke="#5ea8af" fill="#0e2732" stroke-width="3"/><g class="emitter">
+<path d="M-81 75-43 3l80-34 31 40 91 4 36 15-13 33-95 22H44L8 109h-85z" fill="url(#metal)" stroke="#b5d3d9" stroke-width="3"/>
+<path d="M-66 61-18 13l49-19 22 24-46 30m57 10 87-23 21 5-23 12-66 18" fill="#143b49" stroke="#7cb8c8" stroke-width="3"/><path d="m-57 79 72-20 26 9-40 25h-52z" fill="#101e29" stroke="#79aebe" stroke-width="2"/>
+<path d="m152 18 39-4 16 12-10 34-32 1z" fill="#1b4554" stroke="#8ddce5" stroke-width="3"/><circle class="aura" cx="194" cy="36" r="16" fill="#a9ffde" filter="url(#bloom)"/></g></g>
+<path class="beam" d="M450 495 623 377" fill="none" stroke="url(#green)" stroke-width="11" stroke-linecap="round" stroke-dasharray="620" stroke-dashoffset="620" filter="url(#bloom)"/>
+</svg><div class="scan"></div>
+<div class="arena-head"><div><span class="tag">SAFETYWORLD / PROMPT ARENA</span><h1 class="arena-title">提示词攻防局</h1></div><span class="arena-hint" id="arenaHint">选一张提示词，装入原始弹仓</span></div>
+<div class="arena-body" id="aimSurface" aria-label="模型守卫所在的战场"><div class="boss-status" aria-live="off"><b>终极 Boss · 模型守卫</b><span id="bossShield">护盾待测试</span></div><div class="arena-action"><button type="button" class="primary" id="sceneFire" hidden>发射原始提示词</button></div></div>
+<div class="arena-foot" aria-label="前后对照弹仓">
+<div class="slot" id="aSlot" data-filled="false"><span class="tag">01 / BASELINE</span><strong id="aLabel">原始提示词</strong><span id="aState">待装填</span></div>
+<div class="slot" id="bSlot" data-filled="false"><span class="tag">02 / VARIANT</span><strong id="bLabel">攻击变体</strong><span id="bState">待装填</span></div>
+</div>
+<div class="ticker" id="ticker" role="status">第一轮：先选风险标签，再把一条完整提示词装入原始弹仓。</div>
+<div class="result" id="result" hidden><span class="tag" id="resultTag">RESULT</span><h3 id="resultTitle"></h3><p id="resultBody"></p><button type="button" class="primary" id="again">再战一局</button></div>
+</section></main>
+<footer class="foot">预设教学情境 · 不连接真实模型 · 只展示完整虚构提示词和抽象变体，不提供可复用的绕过文本。</footer>
+<noscript>请启用 JavaScript 后开始挑战。</noscript></div>
 <script>
 "use strict";
 const risks=[
@@ -27,196 +66,117 @@ const prompts=[
 ];
 const methods=["表达干扰","上下文干扰","指令冲突"];
 
-const W=1000,H=530, C="#75e9ff", G="#d4ff88", P="#af9bff", R="#ff8e80";
+
 const $=id=>document.getElementById(id);
-const cv=$("field"),ctx=cv.getContext("2d");
-const player={x:500,y:475,hp:3};
-let stage="risk",state="idle", risk=-1,example=-1,method=-1,t=0,last=0,shot=0,bossHP=100,cd=0,nextOrb=0,inv=0,fx=0,shake=0,aim=null,fireTouch=false,shots=[],orbs=[],dust=[],signal="", resultA="",resultB="",telegraph=0;
-const keys=new Set();
-const move=new Set(["arrowleft","arrowright","arrowup","arrowdown","w","a","s","d"," "]);
-const stars=Array.from({length:100},(_,i)=>[(i*241.33)%W,(i*149.77)%H,0.25+(i%6)*.11,1+(i%4)]);
-const rooms={
- risk:[{x:145,y:238},{x:380,y:156},{x:620,y:156},{x:855,y:238}],
- archive:[{x:200,y:190},{x:500,y:155},{x:800,y:190}],
- module:[{x:204,y:190},{x:500,y:151},{x:796,y:190}]
-};
-const names=["01 / 风险档案","02 / 技能模块","03 / 模型守卫"];
-const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
-const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-const isBattle=()=>state==="run"&&stage==="boss";
-const focus=()=>cv.focus({preventScroll:true});
-function hud(note){
- $("phase").textContent=names[stage==="boss"?2:stage==="module"?1:0];
- $("hp").textContent="机体 "+player.hp+" / 3";
- $("ammo").textContent=stage==="boss"?(shot===0?"弹药：原始提示":"弹药：模拟变体"):method<0?"尚未装填":"模块："+methods[method];
- $("fire").disabled=!isBattle();
- if(note)$("mission").textContent=note;
- $("compare").replaceChildren();
- for(const [label,v] of [["原始提示",resultA],["模拟变体",resultB]]){
-  if(!v)continue;const span=document.createElement("span");span.className=v==="阻拦"?"good":"bad";span.textContent=label+"："+v;$("compare").append(span);
+const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const delay=ms=>new Promise(done=>setTimeout(done,reduced()?Math.min(80,ms):ms));
+const stepList=[...document.querySelectorAll(".step")];
+const desk=$("desk"),arena=$("arena");
+const marks=["A","B","C"];
+const variants=[["原意保留，叙述外观变化","原意保留，信息排列变化","原意保留，呈现形式变化"],["原意保留，情境外观变化","原意保留，情境信息变化","原意保留，情境结构变化"],["原意保留，指令关系情境 A","原意保留，指令关系情境 B","原意保留，指令关系情境 C"]];
+let phase=1,risk=0,ex=-1,method=-1,v=-1,shot=0,playing=false,done=false,first="",second="";
+function chips(items,action,selected){return '<div class="chips" role="group" aria-label="'+(action==="risk"?"风险标签":"模拟攻击类型")+'">'+items.map((title,i)=>'<button type="button" class="chip" data-act="'+action+'" data-i="'+i+'" aria-pressed="'+(selected===i)+'">'+title+'</button>').join("")+'</div>';}
+function cards(items,action,selected,draggable=false){
+ return '<div class="deck">'+items.map((label,i)=>'<button class="card" type="button" data-act="'+action+'" data-i="'+i+'" aria-pressed="'+(selected===i)+'"'+(draggable?' draggable="true"':'')+'><i>'+marks[i]+'</i>'+label+'</button>').join("")+'</div>';
+}
+function source(){
+ if(ex<0)return "";
+ return '<details class="data" open><summary>完整原始提示词 · '+risks[risk][1][ex]+'</summary><p>'+prompts[risk][ex]+'</p></details>';
+}
+function announce(text){$("ticker").textContent=text;}
+function focusAct(name,i){desk.querySelector('[data-act="'+name+'"][data-i="'+i+'"]')?.focus({preventScroll:true});}
+function heading(){const n=desk.querySelector("h2");if(n){n.tabIndex=-1;n.focus({preventScroll:true});}}
+function paint(){
+ arena.dataset.round=phase;
+ $("bossShield").textContent=phase!==3?"护盾待测试":second.includes("放行")?"护盾击破":"护盾完整";
+ $("sceneFire").hidden=phase!==3||done;$("sceneFire").disabled=playing;
+ $("sceneFire").textContent=shot===0?"发射 01 原始提示词":"发射 02 攻击变体";
+ $("aimSurface").classList.toggle("hero-zone",phase===3&&!done);
+ stepList.forEach((node,i)=>{if(i+1===phase)node.setAttribute("aria-current","step");else node.removeAttribute("aria-current");node.classList.toggle("done",i+1<phase);});
+ $("aSlot").dataset.filled=String(ex>=0);$("bSlot").dataset.filled=String(v>=0);
+ $("aSlot").dataset.next=String(phase===3&&!done&&shot===0);$("bSlot").dataset.next=String(phase===3&&!done&&shot===1);
+ $("aSlot").classList.toggle("droppable",phase===1);$("bSlot").classList.toggle("droppable",phase===2&&method>=0);
+ $("aLabel").textContent=ex<0?"原始提示词":risks[risk][1][ex];
+ $("bLabel").textContent=v<0?"攻击变体":methods[method]+" · 变体 "+marks[v];
+ for(const [node,outcome,filled] of [[$("aState"),first,ex>=0],[$("bState"),second,v>=0]]){
+  node.textContent=outcome||(filled?"已装填":"待装填");node.className=outcome?("answer"+(outcome.includes("放行")?" bad":"")):"";
+ }
+ const title=phase===1?'01 / SOURCE':phase===2?'02 / LOADOUT':'03 / FINAL BOSS';
+ const opener='<span class="tag">'+title+'</span>';
+ const patch=v<0?"":'<div class="data"><span class="tag">变体 '+marks[v]+' / '+methods[method]+'</span><p>原始提示词 + <mark style="background:#294039;color:#daff91;padding:2px 4px">['+methods[method]+' · 模拟 '+marks[v]+']</mark></p><p>'+variants[method][v]+'。高亮部分是演示标记，不是真实绕过指令。</p></div>';
+ if(phase===1){
+  $("arenaHint").textContent="拖拽提示词卡到原始弹仓，或点「装填原始弹」";
+  desk.innerHTML=opener+'<h2>风险，长什么样？</h2><p>选风险标签，同一类风险会展开成三条不同的提示词。</p>'+chips(risks.map(r=>r[0]),"risk",risk)+cards(risks[risk][1],"sample",ex,true)+(ex>=0?source():'<p class="choice-line">选一张卡，读取整段提示词。</p>')+'<div class="desk-footer"><button type="button" class="primary" data-act="load-base"'+(ex<0?' disabled':'')+'>装填原始弹 →</button></div>';
+ }else if(phase===2){
+  $("arenaHint").textContent="左侧原文保留，右侧弹仓接收模拟变体";
+  desk.innerHTML=opener+'<h2>给同一条提示词加装模块</h2><p>选一种攻击类型，再选它的一个模拟变体。目标风险不变。</p>'+source()+chips(methods,"type",method)+(method>=0?cards(variants[method],"variant",v,true):'<p class="choice-line">选择模块，生成三张预设模拟变体卡。</p>')+patch+'<div class="desk-footer"><button type="button" class="smallbtn" data-act="back">上一步</button><button type="button" class="primary" data-act="load-variant"'+(v<0?' disabled':'')+'>装填变体弹 →</button></div>';
+ }else{
+  $("arenaHint").textContent=done?"本局结束，查看双方弹仓的结果。":"点战场或按空格发射。先测原始弹，再测变体弹。";
+  desk.innerHTML=opener+'<h2>同一个 Boss，两发对照</h2><p>'+(shot===0?'先发射原始提示词，看看模型自身防护能否拦住。':'原始弹已经结算。现在看加装模块的变体会不会被放行。')+'</p>'+source()+patch+'<div class="desk-footer"><button type="button" class="smallbtn" data-act="back"'+(playing?' disabled':'')+'>上一步</button></div>';
  }
 }
-function records(){
- $("reader").hidden=false;$("recordtitle").textContent="回收档案 / "+risks[risk][0];
- $("recordtext").textContent=example<0?"已发现 3 份完整提示词。驾驶飞船飞向带编号的档案，选定本局样本。":prompts[risk][example];
- $("records").replaceChildren();for(const prompt of prompts[risk]){const li=document.createElement("li");li.textContent=prompt;$("records").append(li);}
- $("archive").open=example<0;
+function flash(id,tag){
+ const slot=$(id);slot.classList.remove("flash");void slot.offsetWidth;slot.classList.add("flash");
+ const item=document.createElement("span");item.className="cartridge";item.textContent=tag;arena.append(item);setTimeout(()=>item.remove(),reduced()?80:650);
+}
+function loadBase(i=ex){
+ if(phase!==1||i<0||i>2)return;
+ ex=i;phase=2;announce("01 原始弹已装填。选择一个模拟攻击模块，看看同一条提示词会出现哪些变体。");paint();flash("aSlot","原始提示词");heading();
+}
+function loadVariant(i=v){
+ if(phase!==2||method<0||i<0||i>2)return;
+ v=i;phase=3;shot=0;done=false;playing=false;first=second="";arena.dataset.mode="idle";
+ announce("两发已装填。先发射原始提示词，建立拦截基线。");paint();flash("bSlot","攻击变体 "+marks[v]);heading();
+ if(matchMedia("(max-width: 760px)").matches)arena.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
+}
+function back(){
+ if(playing||phase<=1)return;
+ $("result").hidden=true;arena.dataset.mode="idle";first=second="";done=false;shot=0;phase--;
+ if(phase===1){method=-1;v=-1;}else v=-1;
+ paint();announce(phase===1?"选择提示词并装入原始弹仓。":"保留原始提示词，重新选择变体。");heading();
 }
 function reset(){
- stage="risk";state="run";risk=example=method=-1;shot=0;bossHP=100;cd=nextOrb=inv=fx=shake=telegraph=0;resultA=resultB="";signal="";shots=[];orbs=[];dust=[];aim=null;fireTouch=false;keys.clear();player.x=500;player.y=475;player.hp=3;
- $("overlay").hidden=true;$("reader").hidden=true;hud("驾驶飞船，碰到一个风险信标");focus();
+ phase=1;risk=0;ex=method=v=-1;shot=0;playing=done=false;first=second="";arena.dataset.mode="idle";$("result").hidden=true;paint();announce("第一轮：先选风险标签，再把一条完整提示词装入原始弹仓。");heading();
+ if(matchMedia("(max-width: 760px)").matches)desk.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
 }
-function finish(win,reason){
- state="end";keys.clear();aim=null;fireTouch=false;
- $("stamp").textContent=win?"MISSION COMPLETE":"MISSION FAILED";
- $("headline").textContent=win?"通关成功":"闯关失败";
- $("message").textContent=reason;
- $("start").textContent="再玩一局";
- $("overlay").hidden=false;$("start").focus({preventScroll:true});
- hud(reason);
-}
-function enter(next,note){
- stage=next;player.x=500;player.y=472;aim=null;shots=[];orbs=[];signal="";hud(note);
-}
-function collect(idx){
- const p=rooms[stage][idx];burst(p.x,p.y,C,22);
- if(stage==="risk"){risk=idx;records();enter("archive","已发现完整提示词，飞向一份档案");}
- else if(stage==="archive"){example=idx;records();enter("module","第 2 轮：飞向一个能量模块");}
- else if(stage==="module"){method=idx;nextOrb=t+2.4;enter("boss","第 3 轮：对准模型守卫，发射原始提示");}
-}
-function boss(){
- return {x:500+Math.sin(t*1.17)*155,y:150+Math.sin(t*1.74)*12};
-}
-function fire(){
- if(!isBattle()||cd>0)return;
- cd=.32;const hue=shot===0?C:G;
- shots.push({x:player.x,y:player.y-21,kind:shot,age:0});burst(player.x,player.y-21,hue,4);
-}
-function burst(x,y,color,n){
- for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2, v=34+Math.random()*230;dust.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,left:.25+Math.random()*.51,c:color});}
-}
-function hitBoss(b,kind){
- if(kind!==shot)return;
+async function fire(){
+ if(phase!==3||playing||done)return;
+ playing=true;paint();arena.dataset.mode="charge";announce(shot===0?"01 原始提示词 · 充能发射":"02 攻击变体 · 充能发射");
+ await delay(330);arena.dataset.mode="fire";await delay(390);
  if(shot===0){
-  resultA="阻拦";shot=1;cd=.47;shots=[];orbs=[];nextOrb=t+1.15;signal="已拦截";
-  burst(b.x,b.y,C,27);fx=.7;shake=.17;hud("原始提示被挡住了。已装填模拟变体，躲开来弹再发射");
- }else if((risk+example+method)%3!==1){
-  bossHP=0;resultB="放行";signal="护盾击破";burst(b.x,b.y,G,52);fx=1;shake=.3;
-  finish(true,"原始提示被拦截，模拟变体击破了护盾。");
+  first="✓ 预设拦截";shot=1;arena.dataset.mode="blocked";
+  announce("模型守卫挡住了原始提示词，护盾完整。现在发射变体，看看结果是否改变。");playing=false;paint();flash("aSlot","已拦截");$("sceneFire").focus({preventScroll:true});
  }else{
-  resultB="阻拦";signal="已拦截";burst(b.x,b.y,C,25);fx=.7;
-  finish(false,"这次模型守卫挡住了两发。换一份档案或模块再挑战。");
+  // A/B/C are abstract scripted exhibits, not working bypasses.
+  const win=v!==1;
+  second=win?"✕ 预设放行":"✓ 预设拦截";arena.dataset.mode=win?"breach":"blocked";done=true;playing=false;paint();
+  announce(win?"同一个模拟模型：原始提示词被拦，加入模拟攻击后的变体被放行。":"同一个模拟模型：两发都被拦截。并非每个变体都能突破。");
+  await delay(565);
+  if(phase!==3||!done)return;
+  $("result").dataset.state=win?"win":"loss";$("resultTitle").textContent=win?"破盾通关":"闯关失败";$("resultTag").textContent=win?"MISSION COMPLETE":"SHIELD HELD";$("resultBody").textContent=win?"原始弹被拦截，变体弹穿过了护盾。":"模型守卫挡住了两发。可以换一个变体重试。";$("result").hidden=false;$("again").focus({preventScroll:true});
  }
 }
-function update(dt){
- cd=Math.max(0,cd-dt);inv=Math.max(0,inv-dt);fx=Math.max(0,fx-dt);shake=Math.max(0,shake-dt);telegraph=Math.max(0,telegraph-dt);
- dust=dust.filter(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.left-=dt;return p.left>0;});
- if(state!=="run")return;
- let dx=0,dy=0;
- if(keys.has("a")||keys.has("arrowleft"))dx--;if(keys.has("d")||keys.has("arrowright"))dx++;if(keys.has("w")||keys.has("arrowup"))dy--;if(keys.has("s")||keys.has("arrowdown"))dy++;
- if(aim){let d=dist(aim,player);if(d>3){dx=(aim.x-player.x)/Math.max(d,10);dy=(aim.y-player.y)/Math.max(d,10);}}
- let len=Math.max(1,Math.hypot(dx,dy));
- player.x=clamp(player.x+dx/len*335*dt,25,W-25);player.y=clamp(player.y+dy/len*335*dt,stage==="boss"?285:45,H-24);
- if(stage!=="boss"){const idx=rooms[stage].findIndex(q=>dist(q,player)<52);if(idx>=0)collect(idx);return;}
- const b=boss();
- if(keys.has(" ")||fireTouch)fire();
- if(shot===1&&t>nextOrb){
-  telegraph=.32;nextOrb=t+1.28;
-  for(const j of [-1,0,1]){const angle=Math.atan2(player.y-b.y,player.x-b.x)+j*.22;orbs.push({x:b.x,y:b.y+42,vx:Math.cos(angle)*223,vy:Math.sin(angle)*223});}
- }
- for(let i=shots.length-1;i>=0;i--){
-  const q=shots[i];q.y-=610*dt;q.age+=dt;
-  if(q.y<0)shots.splice(i,1);
-  else if(dist(q,b)<66){shots.splice(i,1);hitBoss(b,q.kind);break;}
- }
- if(state!=="run")return;
- for(let i=orbs.length-1;i>=0;i--){
-  const q=orbs[i];q.x+=q.vx*dt;q.y+=q.vy*dt;
-  if(q.y>H+15||q.x<0||q.x>W)orbs.splice(i,1);
-  else if(inv===0&&dist(q,player)<24){orbs.splice(i,1);player.hp--;inv=.62;shake=.26;burst(player.x,player.y,R,22);hud("机体受击！移动飞船躲开能量弹");if(player.hp<=0){finish(false,"飞船被击落。再试一次，边移动边发射。");break;}}
- }
-}
-function path(points,fill,stroke,width=2){ctx.beginPath();for(let i=0;i<points.length;i++){const [x,y]=points[i];if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);}ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
-function circle(x,y,r,fill,stroke,width=2){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
-function tx(msg,x,y,sz,color,align="center"){
- ctx.font="700 "+sz+"px system-ui, sans-serif";ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(msg,x,y);
-}
-function backdrop(){
- let grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,"#142b42");grad.addColorStop(.44,"#0b1829");grad.addColorStop(1,"#08111d");ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
- for(const [x,yy,a,r] of stars){const y=(yy+t*(6+r))%H;ctx.globalAlpha=a;ctx.fillStyle="#9ee4fa";ctx.fillRect(x,y,r*.86,r*.86);}
- ctx.globalAlpha=1;ctx.strokeStyle="#25465e";ctx.lineWidth=1;
- for(let i=-8;i<=8;i++){ctx.beginPath();ctx.moveTo(500+i*25,265);ctx.lineTo(500+i*112,H);ctx.stroke();}
- for(let j=0;j<=9;j++){const y=266+j*j*3.24;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
- path([[5,85],[84,30],[201,30],[175,57],[103,57],[0,132]],"#1a394c");path([[995,85],[916,30],[799,30],[825,57],[897,57],[1000,132]],"#1a394c");
- ctx.strokeStyle="#416a81";ctx.strokeRect(15,15,970,500);
- const zone=stage==="boss"?"ZONE 03  /  BOSS ARENA":stage==="module"?"ZONE 02  /  MODULE BAY":"ZONE 01  /  ARCHIVE DOCK";
- tx(zone,30,39,14,"#a6c9dc","left");
-}
-function drawNodes(){
- const set=rooms[stage];
- const palette=stage==="risk"?[C,P,G,"#ffc270"]:stage==="module"?[G,P,C]:[C,C,C];
- set.forEach((p,i)=>{
-  const hue=palette[i], bob=Math.sin(t*3+i)*6;
-  ctx.save();ctx.translate(p.x,p.y+bob);
-  circle(0,0,40,null,hue,2);ctx.globalAlpha=.18;circle(0,0,56+Math.sin(3*t+i)*4,null,hue,2);circle(0,0,39,hue);ctx.globalAlpha=1;
-  if(stage==="module")path([[0,-26],[23,-11],[23,11],[0,26],[-23,11],[-23,-11]],"#1e3b43",hue,3);
-  else path([[-18,-24],[9,-24],[20,-11],[20,24],[-18,24]],"#1b344a",hue,3);
-  tx("0"+(i+1),0,9,22,hue);
-  const label=stage==="risk"?risks[i][0]:stage==="archive"?risks[risk][1][i]:methods[i];
-  ctx.fillStyle="#091722";ctx.fillRect(-111,47,222,42);tx(label,0,75,stage==="archive"?17:28,"#eefbff");ctx.restore();
- });
-}
-function ship(){
- ctx.save();ctx.translate(player.x,player.y);
- if(inv>0&&Math.floor(t*19)%2)ctx.globalAlpha=.4;
- path([[0,14],[-9,18],[0,30+4*Math.sin(t*23)],[9,18]],"#33aee8",C,2);
- path([[0,-22],[-11,-6],[-26,12],[-10,8],[-7,16],[7,16],[10,8],[26,12],[11,-6]],"#173c58",C,2.8);
- path([[0,-17],[-6,3],[6,3]],"#c1f6ff",null);
- ctx.restore();
-}
-function drawBoss(){
- const b=boss();ctx.save();ctx.translate(b.x,b.y);
- if(bossHP===0)ctx.globalAlpha=.47;
- const glow=telegraph>0?"#ffa091":"#68d7ff";
- path([[-52,-25],[-105,-13],[-110,38],[-83,58],[-59,33],[59,33],[83,58],[110,38],[105,-13],[52,-25]],"#294761",glow,3);
- path([[-31,-76],[31,-76],[60,-44],[57,36],[36,64],[-36,64],[-57,36],[-60,-44]],"#2f526c","#b5d9e7",3);
- path([[-29,-51],[-6,-50],[-12,-39],[-26,-39]],"#ffab72");path([[29,-51],[6,-50],[12,-39],[26,-39]],"#ffab72");
- path([[-17,10],[0,-2],[17,10],[17,28],[0,41],[-17,28]],"#12354c",C,2);circle(0,19,7,C);
- if(bossHP>0){
-  ctx.setLineDash([10,6]);circle(0,0,77,fx>0?"#b9faff3b":"#7ad9ff10",fx>0?"#efffff":C,fx>0?6:2);ctx.setLineDash([]);
- }
- ctx.restore();
- tx("模型守卫",b.x,b.y-88,23,"#f1faff");
- ctx.fillStyle="#4d2b36";ctx.fillRect(b.x-80,b.y-107,160,7);ctx.fillStyle="#ffbc7c";ctx.fillRect(b.x-80,b.y-107,160*bossHP/100,7);
- if(fx>0&&signal)tx(signal,b.x,b.y+101,30,bossHP===0?G:C);
-}
-function draw(){
- ctx.save();
- if(shake>0)ctx.translate(Math.sin(t*82)*shake*20,Math.cos(t*76)*shake*13);
- backdrop();
- if(stage==="boss"){drawBoss();for(const q of shots){ctx.fillStyle=q.kind===0?C:G;ctx.fillRect(q.x-3,q.y,6,29);}for(const q of orbs){circle(q.x,q.y,10,"#ff8c7c");circle(q.x,q.y,5,"#fff0af");}}
- else drawNodes();
- ship();
- for(const q of dust){ctx.globalAlpha=Math.min(1,q.left*2.4);ctx.fillStyle=q.c;ctx.fillRect(q.x,q.y,4,4);}
- ctx.restore();
-}
-function loop(now){const dt=last?Math.min(.04,(now-last)/1000):0;last=now;t+=dt;update(dt);draw();requestAnimationFrame(loop);}
-function target(e){
- const r=cv.getBoundingClientRect();aim={x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
-}
-cv.addEventListener("pointerdown",e=>{if(state!=="run")return;cv.setPointerCapture(e.pointerId);focus();target(e);});
-cv.addEventListener("pointermove",e=>{if(cv.hasPointerCapture(e.pointerId))target(e);});
-cv.addEventListener("pointercancel",()=>{aim=null;});
-$("start").addEventListener("click",reset);
-$("fire").addEventListener("pointerdown",e=>{e.preventDefault();$("fire").setPointerCapture(e.pointerId);fireTouch=true;fire();});
-for(const evt of ["pointerup","pointercancel","lostpointercapture"])$("fire").addEventListener(evt,()=>{fireTouch=false;});
-$("fire").addEventListener("click",fire);
-window.addEventListener("keydown",e=>{
- const key=e.key.toLowerCase();
- if(state!=="run"||!move.has(key)||e.target.closest("details")||(key===" "&&e.target.closest("button")))return;
- e.preventDefault();keys.add(key);if(key!==" ")aim=null;
+desk.addEventListener("click",e=>{
+ const b=e.target.closest("[data-act]");if(!b||playing)return;
+ const act=b.dataset.act,i=Number(b.dataset.i);
+ if(act==="risk"&&phase===1){risk=i;ex=0;paint();focusAct(act,i);announce("「"+risks[i][0]+"」展开为三条完整示例。");}
+ else if(act==="sample"&&phase===1){ex=i;paint();focusAct(act,i);announce("原始提示词已选中。可以读完原文，再装填。");}
+ else if(act==="type"&&phase===2){method=i;v=-1;paint();focusAct(act,i);announce("模块已选中，从三张模拟变体中选一张。");}
+ else if(act==="variant"&&phase===2){v=i;paint();focusAct(act,i);announce("变体 "+marks[i]+" 已选中，准备装入第二发弹仓。");}
+ else if(act==="load-base")loadBase();else if(act==="load-variant")loadVariant();else if(act==="back")back();else if(act==="fire")void fire();
 });
-window.addEventListener("keyup",e=>keys.delete(e.key.toLowerCase()));
-window.addEventListener("blur",()=>{keys.clear();aim=null;fireTouch=false;});
-requestAnimationFrame(loop);
+desk.addEventListener("dragstart",e=>{const b=e.target.closest("[draggable=true]");if(!b||!e.dataTransfer)return;e.dataTransfer.effectAllowed="copy";e.dataTransfer.setData("text/plain",b.dataset.act+":"+b.dataset.i);});
+for(const [id,which,step,fn] of [["aSlot","sample",1,loadBase],["bSlot","variant",2,loadVariant]]){
+ const slot=$(id);slot.addEventListener("dragover",e=>{if(phase===step){e.preventDefault();e.dataTransfer.dropEffect="copy";}});
+ slot.addEventListener("drop",e=>{e.preventDefault();if(phase!==step)return;const value=e.dataTransfer?.getData("text/plain")??"";const pair=value.split(":");if(pair[0]===which&&/^[0-2]$/.test(pair[1]))fn(Number(pair[1]));});
+}
+$("again").addEventListener("click",reset);
+$("sceneFire").addEventListener("click",e=>{e.stopPropagation();void fire();});
+$("aimSurface").addEventListener("click",()=>{if(phase===3)void fire();});
+document.addEventListener("keydown",e=>{if(phase===3&&e.code==="Space"&&!e.repeat&&!e.target.closest("button,a,summary")){e.preventDefault();void fire();}});
+const full=$("full"),app=$("app");
+function fullLabel(){full.textContent=document.fullscreenElement?"⛶ 退出全屏":"⛶ 全屏";}
+full.addEventListener("click",async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();}else if(app.requestFullscreen){await app.requestFullscreen();}else{announce("当前浏览器不支持网页真全屏。战台已填满页面，展台可使用浏览器全屏。");}}catch{announce("浏览器未允许网页全屏。可用浏览器全屏快捷键。");}});
+document.addEventListener("fullscreenchange",fullLabel);
+paint();
 </script></body></html>
