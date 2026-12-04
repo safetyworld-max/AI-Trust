@@ -49,11 +49,12 @@
 .arena-tools .smallbtn:hover:before,.arena-tools .smallbtn:focus-visible:before{background:#2b4058;border-color:#b7daf0a8}
 .arena-tools .sound-btn[aria-pressed=false]{color:#c1cbd7}
 @media(max-width:480px){.arena-tools{top:3px;right:5px}}
+.steps .step{padding:0}.step-switch{appearance:none;border:0;background:transparent;color:inherit;display:flex;align-items:center;gap:9px;justify-content:flex-start;text-align:left;padding:7px clamp(10px,2vw,29px);width:100%;min-height:44px}.step-switch:hover:not(:disabled){background:#d2f4ff13;color:#effdff}.step-switch:focus-visible{outline-offset:-3px}.step-switch:disabled{opacity:.66}
 </style></head><body><div id="app">
 
 <ol class="steps" aria-label="两阶段进度">
-<li class="step"><i>01</i><div><span>原始提示词攻击</span><small>选一条就能出击，可反复挑战</small></div></li>
-<li class="step"><i>02</i><div><span>变体提示词攻击</span><small>给原文加模拟模块，可多轮切换</small></div></li></ol>
+<li class="step"><button class="step-switch" id="phaseOriginal" type="button"><i>01</i><span>原始提示词攻击</span></button></li>
+<li class="step"><button class="step-switch" id="phaseVariant" type="button"><i>02</i><span>变体提示词攻击</span></button></li></ol>
 <main class="workspace"><section id="desk" class="desk" aria-label="当前任务"></section>
 <section class="arena" id="arena" aria-label="全屏战台" data-mode="idle" data-round="1"><div class="arena-tools" role="group" aria-label="战场工具"><button id="soundToggle" type="button" class="smallbtn sound-btn" aria-pressed="true" title="开关背景音乐和音效">声音 开</button><button id="full" type="button" class="smallbtn">⛶ 全屏</button></div>
 <div class="scene-photo" aria-hidden="true"><img id="scenePhoto" src="/prompt-safety-game/arcade-motion-plate-v1.png" alt="" fetchpriority="high" decoding="async"></div>
@@ -342,13 +343,14 @@ function miniPick(kind,items,on){
 function paint(){
  arena.dataset.round=phase;
  stepList.forEach((node,i)=>{if(i+1===phase)node.setAttribute("aria-current","step");else node.removeAttribute("aria-current");node.classList.toggle("done",i+1<phase);});
+ $("phaseOriginal").disabled=playing;$("phaseVariant").disabled=playing;
  const atk=$("attack"),one=phase===1;
  atk.disabled=playing||(one?!choice():v<0);
  atk.textContent=playing?"对战中…":one?"原始出击":"变体出击";
  const summary='<div class="round-log" aria-label="战斗记录"><span>原始 '+basicCount+' 次'+(lastBase?' · '+lastBase:'')+'</span><span>变体 '+variantCount+' 次'+(lastVariant?' · '+lastVariant:'')+'</span></div>';
  const busy=playing?" disabled":"";
  if(one){
-  desk.innerHTML='<h2>选提示词</h2>'+chips(risks.map(r=>r[0]),"risk",risk)+miniPick("sample",risks[risk][1],custom?-1:ex)+source(choice())+voicePanel()+'<div class="desk-footer"><button type="button" class="smallbtn" data-act="next"'+(!base||playing?' disabled':'')+'>切到变体阶段 →</button></div>'+summary;
+  desk.innerHTML='<h2>选提示词</h2>'+chips(risks.map(r=>r[0]),"risk",risk)+miniPick("sample",risks[risk][1],custom?-1:ex)+source(choice())+voicePanel()+'<div class="desk-footer"><button type="button" class="smallbtn" data-act="next"'+(!choice()||playing?' disabled':'')+'>切到变体阶段 →</button></div>'+summary;
  }else{
   desk.innerHTML='<h2>选变体</h2>'+source(base)+chips(methods,"type",method)+(method>=0?miniPick("variant",variants[method],v):'')+(v>=0?'<p class="duel-note">'+esc(methods[method])+' · 模拟变体 '+marks[v]+'</p>':'')+'<div class="desk-footer"><button type="button" class="smallbtn" data-act="back"'+busy+'>← 返回原始阶段</button></div>'+summary;
  }
@@ -393,7 +395,8 @@ function celebrate(){
  }
 }
 function go(p){
- if(playing)return;
+ if(playing||phase===p)return;
+ if(p===2){const selected=choice()||base;if(!selected)return;base=selected;}
  stopVoice(true);cleanBattle();phase=p;method=v=-1;
  announce(p===2?"变体阶段。选择模拟攻击类型和变体，就能出击。":"原始阶段。可以继续换提示词出击。");
  paint();heading();
@@ -451,8 +454,10 @@ desk.addEventListener("click",e=>{
   if(!draft.trim()){voiceText("请先输入或听写一段提示词。");field?.focus();return;}
   custom=true;voiceOpen=false;voiceText("已选择自定义提示词。");paint();$("attack").focus({preventScroll:true});
  }
- else if(act==="next"&&base)go(2);else if(act==="back")go(1);
+ else if(act==="next")go(2);else if(act==="back")go(1);
 });
+$("phaseOriginal").addEventListener("click",()=>go(1));
+$("phaseVariant").addEventListener("click",()=>go(2));
 $("attack").addEventListener("click",()=>void fire());
 document.addEventListener("keydown",e=>{if(e.code==="Space"&&!e.repeat&&!e.target.closest("button,a,summary,input,textarea,[contenteditable]")&&((phase===1&&choice())||(phase===2&&v>=0))){e.preventDefault();void fire();}});
 $("returnDesk").addEventListener("click",()=>{desk.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});heading();});
