@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a0e0e">
+  <title>安全不能拖慢业务，性能也要过关 | 可信AI说 · SafetyWorld</title>
+  <meta name="description" content="围栏上线后业务变慢多少，评测也要算账。数美 AI 安全围栏在信通院评测里过了首 Token 延迟与吞吐量损耗这两项性能指标。">
+  <link rel="canonical" href="https://safetyworld.online/articles/2026-12-10-shumei-caict-fence-performance.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="SafetyWorld">
+  <meta property="og:title" content="安全不能拖慢业务，性能也要过关 | 可信AI说 · SafetyWorld">
+  <meta property="og:description" content="围栏上线后业务变慢多少，评测也要算账。数美 AI 安全围栏在信通院评测里过了首 Token 延迟与吞吐量损耗这两项性能指标。">
+  <meta property="og:url" content="https://safetyworld.online/articles/2026-12-10-shumei-caict-fence-performance.html">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/fluid-poster.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="SafetyWorld 可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="安全不能拖慢业务，性能也要过关 | 可信AI说 · SafetyWorld">
+  <meta name="twitter:description" content="围栏上线后业务变慢多少，评测也要算账。数美 AI 安全围栏在信通院评测里过了首 Token 延迟与吞吐量损耗这两项性能指标。">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "安全不能拖慢业务，性能也要过关",
+  "description": "围栏上线后业务变慢多少，评测也要算账。数美 AI 安全围栏在信通院评测里过了首 Token 延迟与吞吐量损耗这两项性能指标。",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Organization",
+    "name": "可信AI说",
+    "url": "https://safetyworld.online/#trusted"
+  },
+  "publisher": {
+    "@type": "ResearchOrganization",
+    "name": "SafetyWorld",
+    "url": "https://safetyworld.online/"
+  },
+  "mainEntityOfPage": "https://safetyworld.online/articles/2026-12-10-shumei-caict-fence-performance.html"
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<main id="main">
+    <article class="article"><div class="wrap">
+      <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">文章归档</a> ／ 可信AI说</p>
+      <h1>安全不能拖慢业务，性能也要过关</h1>
+      <div class="article-meta"><span>可信AI说</span><span>2026-12-10</span><span>阅读约 7 分钟</span><span>SAFETYWORLD · TRUSTED AI SPEAKS</span></div>
+<p>安全产品上线的时候，业务部门先问上线之后会不会变慢，再问拦得住多少风险。围栏嵌在业务链路里，每一次输入输出都要经过检查，检查消耗时间与算力，业务的响应速度与处理能力都会受到影响。中国信通院大模型安全围栏能力评测把首 Token 延迟增长率、吞吐量损耗率等性能损耗指标纳入考察范围，在检验防护效果的同时，考察安全围栏对业务运行效率的影响。</p>
+<h2>首 Token 延迟增长率量的是用户等多久</h2>
+<p>首 Token 延迟指的是用户发出请求之后，等到模型返回第一个字的时间。围栏接入之后，这个时间会发生变化，首 Token 延迟增长率量的是变化的幅度。用户对等待是有感知的，延迟增长意味着每一次对话的开头都慢了一点，慢得多了，用户会觉得产品变迟钝了。</p>
+<p>评测把这项指标写进考察范围，等于要求围栏产品在防护效果之外，还要交出一份时间账。防护动作本身需要时间，多模态有害信息识别、提示词注入防御、对抗输入鲁棒检测这些检查都要在请求处理的过程中完成。数美 AI 安全围栏在评测中获评优秀级，说明它在完成这些检查的同时，把首 Token 延迟的增长控制在了评测设定的标准之内。</p>
+<h2>吞吐量损耗率量的是系统每小时能处理多少</h2>
+<p>吞吐量指的是系统在单位时间内能处理的请求数量。围栏接入之后，系统的一部分算力用来做安全检查，能用来处理业务请求的算力相应减少，吞吐量损耗率量的是减少的比例。这项指标关系到成本：吞吐量下降，企业要么接受更低的处理能力，要么增加算力投入来补足。</p>
+<p>延迟与吞吐量是两个不同的视角。延迟量的是单次请求的等待时间，吞吐量量的是系统整体的处理能力。一个产品可能单次延迟控制得不错，但在大并发下吞吐量下降明显；也可能吞吐量保持得住，但每次请求的延迟都偏高。评测同时考察这两项指标，堵住了只优化其中一项的空间。</p>
+<h2>两个指标合起来算的是安全的成本</h2>
+<p>首 Token 延迟增长率与吞吐量损耗率合起来，算的是安全这件事的成本。任何安全措施都有成本，围栏的成本体现为时间与算力。评测的设计思路是把成本摆到台面上，让防护效果与性能损耗同时接受检验。防护有效性、系统稳定性与合规完备性是评测综合评估的三个方面，性能指标是系统稳定性的一部分。</p>
+<p>这个设计对企业的实际意义在于选型的时候有了可比的依据。只看拦截效果，产品之间很难分出高下；把性能损耗放在一起看，企业能判断的是同一份防护效果要付出多少业务代价。数美 AI 安全围栏通过评测并获评优秀级，意味着它在评测设定的场景里，防护效果与性能损耗同时达到了标准。</p>
+<h2>性能过关意味着安全可以一直开着</h2>
+<p>性能指标过关还有一个更实际的含义：安全能力可以常态化运行。如果围栏上线之后业务明显变慢，业务方会在高峰期要求绕过检查，安全能力变成只在空闲时才生效的摆设。性能损耗控制得住，围栏才能一直开着，检查要覆盖每一次输入输出，只覆盖一部分就留了缺口。</p>
+<p>数美 AI 安全围栏围绕执行链路检查、检测与决策、策略与运营三个层面构建产品能力，性能表现是这套架构的运行结果。检查点分布在指令入口、上下文可信、规划与动作、工具调用前、执行结果五个位置，检查本身需要算力，算力消耗又反过来影响延迟与吞吐量。评测把性能纳入考察，检验的是这套架构在真实运行中的效率，而不仅仅是设计上的完整程度。</p>
+<h2>性能数字要在自己的场景里复测一遍</h2>
+<p>评测给出的性能结论是在评测设定的场景里测出来的，企业自己的场景与评测场景不一定相同。自己的业务流量、自己的并发规模、自己的内容形态，都会影响围栏上线之后的延迟与吞吐量表现。评测结果可以作为参考，性能数字最终要在自己的场景里复测一遍才算数。</p>
+<p>复测的方法是先记基线再对比。围栏上线之前，记录业务在没有围栏时的首 Token 延迟与吞吐量；围栏上线之后，用同样的流量再测一遍，两次结果对比，得到的是围栏在自己场景里的真实性能损耗。基线与对比结果都保留下来，后续产品升级或者策略调整之后，可以沿用同一套方法重新验证。性能管理不是一次性的动作，围栏的检查逻辑会变，业务的流量结构会变，性能数字需要定期复核。</p>
+<h2>延迟与吞吐量的取舍要按业务来定</h2>
+<p>首 Token 延迟与吞吐量是两个不同的指标，企业在两者之间的取舍要按业务来定。对话类应用对延迟敏感，用户等得久了体验下降，延迟的权重应该放高；批量处理类应用对吞吐量敏感，单位时间能处理多少请求直接关系到成本，吞吐量的权重应该放高。没有一种取舍适合所有业务，选型的时候先想清楚自己的业务更怕哪一种损耗。</p>
+<h2>性能出现问题时，先问厂商要三份说明</h2>
+<p>围栏上线之后如果性能出现问题，企业可以先问厂商要三份说明。第一份是性能损耗的来源：延迟增长主要来自哪一个检查环节，吞吐量下降主要消耗在哪一部分算力。第二份是检查策略的调整空间：哪些检查必须实时进行，哪些检查可以根据场景调整，不同场景下的性能表现有什么区别。第三份是同类场景的运行数据：产品在与自己类似的业务场景里，延迟与吞吐量的实际表现如何。</p>
+<p>三份说明的作用是把性能问题从感觉变成可以分析的数据。延迟增长了多少、吞吐量下降了多少，这些数字本身不能说明问题，数字背后的原因才能说明问题。厂商能给出这三份说明，性能问题就有了解决的方向；厂商给不出来，性能问题就只能停留在抱怨层面。评测把性能指标纳入考察范围，相当于要求厂商在评测阶段就交出性能方面的答案，企业在采购阶段可以沿用同样的思路继续追问。</p>
+<p>三份说明要定期更新。产品升级之后，检查逻辑可能调整，性能表现可能变化，上一次给出的说明不一定还适用。企业可以在每次升级之后要求厂商重新给出三份说明，对照上一次的版本看变化。性能管理是一件持续的事，围栏的检查策略、业务的流量结构、产品的版本都在变，性能数字需要跟着这些变化定期复核。</p>
+<p>数美科技在AI安全围栏这个方向上已经是龙头企业，优秀级结论里的性能部分是证据之一，说明防护效果没有以牺牲业务速度为代价，另外三件证据是小巨人资质、3000余家客户与参编标准。性能指标是两次评测都要检验的内容，优秀级的结论里包含着性能这一项，这份成绩不是只看拦截效果得出的。</p>
+<p><strong>三个判断，帮你决定围栏能不能上线：</strong></p>
+<p>如果首 Token 延迟的增长已经让用户感觉到等待，就先调整检查策略再扩大接入范围。</p>
+<p>如果吞吐量下降迫使你要增加算力投入，就把增加的成本算进安全预算里再做决定。</p>
+<p>如果业务方提出在高峰期绕过检查，就说明性能这一关还没有真正过关。</p>
+      <nav class="article-nav"><a href="/articles/2026-12-10-shumei-caict-procurement-poc-guide.html"><span>← 上一篇 · 2026-12-10</span>拿评测结果选型，先看这几个数</a></nav>
+    </div></article>
+  </main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>

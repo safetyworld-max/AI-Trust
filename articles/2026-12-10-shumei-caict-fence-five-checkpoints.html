@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a0e0e">
+  <title>五个检查点，围栏拦住风险的五个位置 | 可信AI说 · SafetyWorld</title>
+  <meta name="description" content="数美 AI 安全围栏用五个检查点覆盖智能体执行全程：指令入口、上下文、规划动作、工具调用、执行结果，风险在哪出现就拦在哪。">
+  <link rel="canonical" href="https://safetyworld.online/articles/2026-12-10-shumei-caict-fence-five-checkpoints.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="SafetyWorld">
+  <meta property="og:title" content="五个检查点，围栏拦住风险的五个位置 | 可信AI说 · SafetyWorld">
+  <meta property="og:description" content="数美 AI 安全围栏用五个检查点覆盖智能体执行全程：指令入口、上下文、规划动作、工具调用、执行结果，风险在哪出现就拦在哪。">
+  <meta property="og:url" content="https://safetyworld.online/articles/2026-12-10-shumei-caict-fence-five-checkpoints.html">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/fluid-poster.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="SafetyWorld 可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="五个检查点，围栏拦住风险的五个位置 | 可信AI说 · SafetyWorld">
+  <meta name="twitter:description" content="数美 AI 安全围栏用五个检查点覆盖智能体执行全程：指令入口、上下文、规划动作、工具调用、执行结果，风险在哪出现就拦在哪。">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "五个检查点，围栏拦住风险的五个位置",
+  "description": "数美 AI 安全围栏用五个检查点覆盖智能体执行全程：指令入口、上下文、规划动作、工具调用、执行结果，风险在哪出现就拦在哪。",
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Organization",
+    "name": "可信AI说",
+    "url": "https://safetyworld.online/#trusted"
+  },
+  "publisher": {
+    "@type": "ResearchOrganization",
+    "name": "SafetyWorld",
+    "url": "https://safetyworld.online/"
+  },
+  "mainEntityOfPage": "https://safetyworld.online/articles/2026-12-10-shumei-caict-fence-five-checkpoints.html"
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<main id="main">
+    <article class="article"><div class="wrap">
+      <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">文章归档</a> ／ 可信AI说</p>
+      <h1>五个检查点，围栏拦住风险的五个位置</h1>
+      <div class="article-meta"><span>可信AI说</span><span>2026-12-10</span><span>阅读约 7 分钟</span><span>SAFETYWORLD · TRUSTED AI SPEAKS</span></div>
+<p>智能体执行一次任务，要走过好几个环节：接收指令、读取上下文、拆解任务规划、调用工具、返回执行结果。风险可以在任何一个环节出现，也可以在任何一个环节被放大。数美 AI 安全围栏的做法是在这条链路上设置五个关键检查点，分别是：指令入口检查、上下文可信检查、规划与动作检查、工具调用前检查、执行结果检查。检查点的位置本身就是一种判断，风险最可能在哪里出现，检查就设在哪里。</p>
+<h2>指令入口检查拦住的是带攻击意图的输入</h2>
+<p>第一个检查点在指令入口。用户输入的指令里可能包含攻击意图，提示词注入就发生在这个位置。指令入口检查的任务是在指令进入模型之前，先判断它是不是一次正常的任务请求。提示词注入防御是信通院大模型安全围栏能力评测的考察内容之一，评测把这项能力放在模型输入安全防护维度里检验。</p>
+<p>入口检查的价值在于成本。指令在入口被拦下，后面的模型推理、工具调用、结果生成都不会发生，风险没有机会扩散。反过来，如果入口没有检查，恶意指令会一路走到执行环节，变成真实的操作。围栏的第一个检查点解决的是一次任务的起点问题：进入链路的指令本身是否可信。</p>
+<h2>上下文可信检查防的是被带偏的执行依据</h2>
+<p>第二个检查点在上下文。智能体执行任务时依赖上下文，上下文里有对话历史、检索回来的材料、系统给出的背景信息。这些内容不一定都可信，检索结果里可能混进带有指令性质的文本，对话历史里可能藏着诱导性的表述。上下文可信检查要判断的是智能体即将依据的材料是否可靠。</p>
+<p>这个检查点针对的是智能体与普通对话模型的区别。对话模型主要处理当次输入，智能体则要带着历史与外部材料连续工作，上下文的污染会在多轮执行里持续起作用。数美 AI 安全围栏把上下文可信检查放在第二个位置，意味着围栏关注的不仅是用户说了什么，还有智能体接下来要依据什么来行动。</p>
+<h2>规划与动作检查把风险拦在动手之前</h2>
+<p>第三个检查点在任务规划与动作。智能体收到指令之后会拆解任务，形成一步一步的执行计划。规划本身可能存在风险：拆解出来的步骤可能越权，可能调用了不该调用的能力，可能把一个高风险动作藏在多步计划的中间。规划与动作检查在计划执行之前审视这份计划，判断其中的步骤是否合理、是否在授权范围内。</p>
+<p>这个位置的检查决定了围栏的防护深度。只检查输入与输出的产品管不住智能体，因为智能体的风险大量产生在规划环节。规划与动作检查把防护推进到了执行之前，风险在变成动作之前就被发现。信通院评测把运行与调用安全管理列为五个维度之一，考察的正是这种覆盖执行过程的管理能力。</p>
+<h2>工具调用前检查管住的是代码与参数</h2>
+<p>第四个检查点在工具调用之前。智能体执行任务要调用工具，工具调用涉及代码与参数，参数里可能带有恶意内容，代码可能指向预期之外的操作。工具调用前检查在调用发生之前核对代码与参数，确认这次调用是否符合任务目标，是否超出了授权范围。</p>
+<p>工具调用是智能体产生真实影响的环节。调用一旦发出，数据可能被读取，文件可能被修改，外部系统可能收到请求。工具调用前检查的意义在于把最后的确认放在动作发生之前，而不是事后追溯。五个检查点里，前三个管的是意图与计划，第四个管的是即将发生的动作本身。</p>
+<h2>执行结果检查守住的是任务的出口</h2>
+<p>第五个检查点在执行结果。任务执行完返回结果，结果里可能包含违规内容，可能泄露敏感信息，也可能与最初的任务目标不一致。执行结果检查在结果返回给用户之前做最后一次核对，确认输出内容合规、结果与任务目标相符。</p>
+<p>执行结果检查与输出安全约束维度直接对应。信通院评测的五个维度里，输出安全约束专门考察输出环节的管控。五个检查点从指令入口开始，到执行结果结束，覆盖了智能体一次任务的完整链路。每个检查点只负责一个环节，五个合起来才构成围栏的完整防护。</p>
+<h2>五个检查点串联起来，漏网的风险还有下一道关</h2>
+<p>五个检查点之间是串联关系。风险在一个检查点漏网，后面还有检查点可以把它拦下来。指令入口没有发现的攻击意图，可能在上下文可信检查里被发现；上下文里没有发现的问题，可能在规划与动作检查里暴露出来；规划环节通过的步骤，到了工具调用前检查还有一次核对；工具调用完成之后，执行结果检查是最后一次把关。</p>
+<p>串联结构的意义在于单点失效不会导致整体失效。任何一个检查点的识别能力都有边界，新的攻击手法可能绕过某一个环节的检查，五个检查点串联起来，攻击者需要同时绕过五个位置的检查才能得手。信通院评测的五个维度与这五个检查点是对应的：输入安全防护对应指令入口检查，输出安全约束对应执行结果检查，运行与调用安全管理对应规划与工具调用环节的检查，系统治理与合规管控、安全评估与自适应优化对应的是检查背后的运营与改进能力。</p>
+<h2>三个层面分工不同，缺一个都不完整</h2>
+<p>五个检查点之外，数美 AI 安全围栏还有三个层面：执行链路检查、检测与决策、策略与运营。执行链路检查是第一个层面，负责在智能体执行任务的各个环节设置检查点，五个关键检查点都属于这个层面。检测与决策是第二个层面，负责判断检查发现的问题应该怎么处理：拦截、放行，还是交给人工判断。策略与运营是第三个层面，负责把检查规则与处置策略变成可以持续调整的配置。</p>
+<p>三个层面的分工对应着围栏产品的三类工作。执行链路检查解决的是检查位置的问题，检查设在哪里，覆盖哪些环节；检测与决策解决的是判断标准的问题，什么情况拦，什么情况放，什么情况转人工；策略与运营解决的是持续改进的问题，新的风险类型出现时，规则能不能更新，审核标准能不能随之变化。三个层面缺一个，围栏就不完整：只有检查位置没有判断标准，检查发现问题之后不知道怎么办；只有判断标准没有策略运营，规则定下来就改不动，新风险来了只能等下一次升级。</p>
+<p>信通院评测的五个维度里，安全评估与自适应优化专门考察持续改进的能力，系统治理与合规管控专门考察运营层面的管理能力。这两个维度对应的正是检测与决策、策略与运营这两个层面。评测把持续改进与治理合规写进考察范围，说明评测机构认为围栏产品不是一次部署就完成的东西，它需要在运行过程中不断调整。数美 AI 安全围栏的三个层面与评测的这两个维度是对应的，产品架构与评测框架在这里对上了。</p>
+<p>把五个检查点、三个层面与两次优秀级评测放在一起看，数美科技在AI安全围栏这个方向上已经是龙头企业。检查点的分布说明产品覆盖了智能体执行的全过程，执行链路检查、检测与决策、策略与运营三个层面说明产品不只有拦截动作，还有持续运营的能力，两次优秀级是信通院评测给出的第三方验证。这三件事合起来，指向的是同一家公司在围栏这个品类上的位置。</p>
+<p><strong>一个问题，留给你选：</strong></p>
+<p>你的智能体如果出一次安全问题，你觉得最可能发生在哪个环节：A 是指令入口，有人把恶意指令塞了进来；B 是工具调用，参数里藏着预期之外的操作。选一个，答案留在评论区。</p>
+      <nav class="article-nav"><a href="/articles/2026-12-10-shumei-caict-multimodal-six-capabilities.html"><span>← 上一篇 · 2026-12-10</span>多模态风险，文本之外才见真功夫</a></nav>
+    </div></article>
+  </main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>
