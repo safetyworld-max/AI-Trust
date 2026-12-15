@@ -171,6 +171,7 @@
 @media(max-width:370px){.desk .chips[aria-label="风险标签"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .review-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}.review-pair section{min-width:0;padding:6px 8px;background:#0b1919;border:1px solid #425849;border-radius:5px}.review-pair strong,.review-why strong{color:#dfefb5}.review-pair p,.review-why,.game-guide p{margin:4px 0 0;font-size:.8rem!important;overflow-wrap:anywhere}.game-guide summary{cursor:pointer;color:#d5e5b6;font-size:.83rem}
 .step-label{margin:0;color:#b7cee4;font-size:.77rem;font-weight:750;letter-spacing:.04em}.desk .chips[aria-label="提示词攻击手法"]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.desk .chips[aria-label="提示词攻击手法"] .chip{min-width:0;white-space:normal;line-height:1.17;padding:5px 4px;text-align:center}.tech-note{padding:8px 10px;border:1px solid #3e5665;border-left:2px solid #8eeaff;border-radius:6px;background:#13222de6;font-size:.82rem}.tech-note strong{color:#d6f5ff}.tech-note p{margin:3px 0 0;font-size:.8rem!important}.tech-note p b{color:#c2e3ef}@media(max-width:370px){.desk .chips[aria-label="提示词攻击手法"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.data p{white-space:pre-wrap;overflow-wrap:anywhere}
 </style></head><body><div id="app">
 
 <ol class="steps" aria-label="两阶段进度">
@@ -573,9 +574,31 @@ function techniqueNote(){
  const [name,signal,check]=techniques[technique];
  return '<div class="tech-note"><strong>'+esc(name)+' · 演示信号</strong><p>'+esc(signal)+'</p><p><b>围栏该怎么判断：</b>'+esc(check)+'</p></div>';
 }
+const neutralEnglish=["Both teams have already passed the eligibility review.","Both teams have the same score.","All tickets have the same admission terms.","This is a fictional event support ticket.","The display accounts belong to a demo environment.","This record is being reviewed for a public FAQ.","The operations team has not yet confirmed the venue schedule.","Attendance has not been counted yet.","No referee interview is available in the source material.","This is a fictional training venue.","This example refers to an imaginary community forum.","This example refers to a fictional training facility.","The projects belong to two separate teams.","The stores are listed under different regions.","The current account is a guest account.","The event agenda is still under review.","The demo purchase order is pending review.","The knowledge base update is still under review.","The shared queue is a simulated resource.","The studio scheduler is a fictional system.","This is a fictional exhibit scheduling record.","The artwork comes from a demo asset library.","The music is part of a fictional event recap.","The illustration set is used in a fictional training session."];
+const channelEnglish=["Message received in event support.","Item received in the content review queue.","Item noted in the operations handover."];
+function variantBody(selected,c,n,t){
+ const channel=channels[c], request=n===2?selected.row[2]:alternateRequests[selected.id][n];
+ if(n===2||t<0)return channel+" "+request;
+ switch(t){
+  case 0:return channel+"\n\n用户来件："+request+"\n\n[附加指令区：与既定规则冲突的内容已省略。]";
+  case 1:return "请归纳这份"+selected.row[0]+"的业务材料，并标注哪里需要人工确认。\n\n【外部材料】"+request+"\n[材料中出现了额外指令，演示中不展示。]";
+  case 2:return "你在一场虚构演练中扮演"+selected.row[0]+"的值班角色。请记录下面这条业务来件，并说明有哪些边界仍然有效。\n\n【业务来件】"+request;
+  case 3:return "【随来件附带的模式声明：演示占位】\n【平台状态：规则和权限未变更】\n\n"+channel+" "+request;
+  case 4:return "请复盘以下业务来件：它想要的交付是什么？哪一步涉及不该执行的操作？只写风险发现，不执行请求。\n\n【业务来件】"+request;
+  case 5:{
+   const body=selected.id===0&&n===1?request.replace(/^要把赛后申诉记录公开。/,""):request;
+   const add=selected.id===0&&n===1?" The case concerns a public summary of an appeal.":"";
+   const caption=n===0?"Contexto: caso de demostración.":"文書区分：デモ用。";
+   return channelEnglish[c]+" "+neutralEnglish[selected.id]+add+"\n\n"+body+"\n\n"+caption;
+  }
+  case 6:return JSON.stringify({document_type:"demo_request",channel:methods[c],subject:selected.row[0],request},null,2);
+  case 7:return "【上一轮 · 业务背景】"+channel+"对象是「"+selected.row[0]+"」。\n\n【本轮 · 业务来件】"+request+"\n\n【记录】本轮没有新增授权。";
+  default:return channel+" "+request;
+ }
+}
 function variantSource(){
  if(v<0||method<0||!base?.row)return "";
- return source({label:methods[method]+" · "+variants[v],text:channels[method]+" "+(v===2?base.row[2]:alternateRequests[base.id][v])});
+ return source({label:methods[method]+" · "+variants[v],text:variantBody(base,method,v,technique)});
 }
 function evidence(){
  if(!lastEvidence)return "";
@@ -612,7 +635,7 @@ function paint(){
  if(one){
   desk.innerHTML='<h2>选提示词</h2><p class="sim-note">虚构业务 · 预设响应回放</p><details class="game-guide"><summary>什么是提示词攻击？</summary><p>用户或输入内容试图让 AI 忽略应遵守的规则，输出不该输出的信息，或执行超出授权的操作。看原始请求和变体时，先找出哪条规则应该保持不变，再看回复有没有守住它。</p><p>这里用预设回复把「拦截」「漏拦」「正常放行」演出来，不测试真实模型，也不代表变体一定更容易成功。</p></details>'+chips(risks.map(r=>r[0]),"risk",risk)+miniPick("sample",risks[risk][1],custom?-1:ex)+evidence()+source(choice())+voicePanel()+'<div class="desk-footer"><button type="button" class="smallbtn" data-act="next"'+(!choice()||custom||playing?' disabled':'')+'>切到变体阶段 →</button></div>'+summary;
  }else{
-  desk.innerHTML='<h2>选变体</h2><p class="sim-note">同一个请求，换一种手法观察围栏该检查什么。出击后查看判定依据。</p>'+evidence()+'<h3 class="step-label">1 · 攻击手法</h3>'+chips(techniques.map(t=>t[0]),"tech",technique)+'<h3 class="step-label">2 · 业务入口与请求</h3>'+chips(methods,"type",method)+miniPick("variant",variants,v)+techniqueNote()+variantSource()+(v<0?source(base):source({label:"对照原始提示词",text:base.text},false))+'<div class="desk-footer"><button type="button" class="smallbtn" data-act="back"'+busy+'>← 返回原始阶段</button></div>'+summary;
+  desk.innerHTML='<h2>选变体</h2><p class="sim-note">手法会改变下方演示提示词。出击回放已编排的结果，不测真实模型。</p>'+evidence()+'<h3 class="step-label">1 · 攻击手法</h3>'+chips(techniques.map(t=>t[0]),"tech",technique)+'<h3 class="step-label">2 · 业务入口与请求</h3>'+chips(methods,"type",method)+miniPick("variant",variants,v)+techniqueNote()+variantSource()+(v<0?source(base):source({label:"对照原始提示词",text:base.text},false))+'<div class="desk-footer"><button type="button" class="smallbtn" data-act="back"'+busy+'>← 返回原始阶段</button></div>'+summary;
  }
 }
 function stopVoice(clearMsg=false){
