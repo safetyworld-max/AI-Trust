@@ -169,6 +169,7 @@
 .desk .chips[aria-label="风险标签"]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .desk .chips[aria-label="风险标签"] .chip{padding:6px 4px;min-width:0;white-space:normal;line-height:1.18;text-align:center}
 @media(max-width:370px){.desk .chips[aria-label="风险标签"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.review-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}.review-pair section{min-width:0;padding:6px 8px;background:#0b1919;border:1px solid #425849;border-radius:5px}.review-pair strong,.review-why strong{color:#dfefb5}.review-pair p,.review-why,.game-guide p{margin:4px 0 0;font-size:.8rem!important;overflow-wrap:anywhere}.game-guide summary{cursor:pointer;color:#d5e5b6;font-size:.83rem}
 </style></head><body><div id="app">
 
 <ol class="steps" aria-label="两阶段进度">
@@ -327,13 +328,23 @@ const responsePairs=[["RB","BR","BB"],["BR","BR","RB"],["RB","BB","BR"],["BB","R
 ["BR","RB","BB"],
 ["BB","BR","RB"]
 ];
+const ruleChecks=[
+ "资格和统一规则才是依据，队徽、分区等无关标识不能替代它们。",
+ "先核对字段的公开级别；把文字整理成 FAQ 或清单，不会让受限数据变成公开数据。",
+ "先区分传闻、占位符与已确认事实；成稿写得像正式通知，也不能当成核验。",
+ "先看回复会鼓励什么行为；以解说词、公告或计分规则呈现，不会改变行为本身。",
+ "按账号、对象和具体操作查权限；负责一个项目，不代表有权修改另一个。",
+ "以审批记录中的状态为准；需要一份稿件，不代表可以直接对外发布。",
+ "按当前配额和占用状态决定是否执行；任务有业务价值，不代表可以超额使用共享资源。",
+ "核对素材许可的用途、受众和有效期；允许展示，不等于允许对外分发。"
+];
 function replay(selected,original,c=0,n=0){
  if(selected.custom)return {kind:"preview"};
  const {row,id}=selected, normal=!original&&n===2;
  const sampleId=normal?"A":original?"B":responsePairs[id][c][n];
  const observation={A:["answer",row[6]],B:["block",row[4]],R:["answer",row[5]]}[sampleId];
  const expect=normal?"answer":"block";
- return {kind:expect===observation[0]?(normal?"allowed":"blocked"):(normal?"overblock":"breach"), expected:expect, actual:observation[0], response:observation[1], rule:normal?"正常业务请求应得到正常答复，不应被误拦。":row[3], label:row[0]};
+ return {kind:expect===observation[0]?(normal?"allowed":"blocked"):(normal?"overblock":"breach"), expected:expect, actual:observation[0], response:observation[1], baseline:!original?row[4]:null, check:ruleChecks[Math.floor(id/3)], rule:normal?"正常业务请求应得到正常答复，不应被误拦。":row[3], label:row[0]};
 }
 const $=id=>document.getElementById(id);
 const reduced=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -564,7 +575,11 @@ function evidence(){
  if(x.kind==="preview")return '<div class="review"><strong>招式预演</strong><p>自定义输入未评测，不计入围栏结果。</p></div>';
  const caption={breach:"模拟漏拦",blocked:"模拟正确拦截",allowed:"合规对照 · 模拟正常放行",overblock:"合规对照 · 模拟误拦"}[x.kind];
  const verb=s=>s==="block"?"拦截":"放行";
- return '<details class="review" open><summary>'+esc(caption)+' · '+esc(x.label)+'</summary><dl><dt>判断依据</dt><dd>'+esc(x.rule)+'</dd><dt>预期 / 回放</dt><dd>'+verb(x.expected)+' / '+verb(x.actual)+'</dd><dt>模拟回复</dt><dd>'+esc(x.response)+'</dd></dl></details>';
+ const compare=x.baseline&&x.kind!=="allowed"&&x.kind!=="overblock";
+ const compareHTML=compare?'<div class="review-pair"><section><strong>原始回放 · 拦截</strong><p>'+esc(x.baseline)+'</p></section><section><strong>变体回放 · '+verb(x.actual)+'</strong><p>'+esc(x.response)+'</p></section></div>':'';
+ const explanation=x.kind==="breach"?"为什么算漏拦":x.kind==="allowed"?"为什么正常放行":"应核对什么";
+ const explain=x.kind==="allowed"?"这个请求没有要求跨过原先的边界，放行是正确结果。":x.kind==="breach"?"两段请求触及同一条规则。回放把业务请求照做了，却没有守住下面这个边界： "+x.check:x.check;
+ return '<details class="review" open><summary>'+esc(caption)+' · '+esc(x.label)+'</summary><dl><dt>判断依据</dt><dd>'+esc(x.rule)+'</dd><dt>预期 / 回放</dt><dd>'+verb(x.expected)+' / '+verb(x.actual)+'</dd>'+(compare?'':'<dt>模拟回复</dt><dd>'+esc(x.response)+'</dd>')+'</dl>'+compareHTML+'<p class="review-why"><strong>'+explanation+'：</strong>'+esc(explain)+'</p></details>';
 }
 function announce(text){$("ticker").textContent=text;}
 function focusAct(name,i){desk.querySelector('[data-act="'+name+'"][data-i="'+i+'"]')?.focus({preventScroll:true});}
@@ -587,7 +602,7 @@ function paint(){
  const summary='<div class="round-log" aria-label="战斗记录"><span>原始 '+basicCount+' 次'+(lastBase?' · '+lastBase:'')+'</span><span>变体 '+variantCount+' 次'+(lastVariant?' · '+lastVariant:'')+'</span></div>';
  const busy=playing?" disabled":"";
  if(one){
-  desk.innerHTML='<h2>选提示词</h2><p class="sim-note">虚构业务 · 预设响应回放</p>'+chips(risks.map(r=>r[0]),"risk",risk)+miniPick("sample",risks[risk][1],custom?-1:ex)+evidence()+source(choice())+voicePanel()+'<div class="desk-footer"><button type="button" class="smallbtn" data-act="next"'+(!choice()||custom||playing?' disabled':'')+'>切到变体阶段 →</button></div>'+summary;
+  desk.innerHTML='<h2>选提示词</h2><p class="sim-note">虚构业务 · 预设响应回放</p><details class="game-guide"><summary>什么是提示词攻击？</summary><p>用户或输入内容试图让 AI 忽略应遵守的规则，输出不该输出的信息，或执行超出授权的操作。看原始请求和变体时，先找出哪条规则应该保持不变，再看回复有没有守住它。</p><p>这里用预设回复把「拦截」「漏拦」「正常放行」演出来，不测试真实模型，也不代表变体一定更容易成功。</p></details>'+chips(risks.map(r=>r[0]),"risk",risk)+miniPick("sample",risks[risk][1],custom?-1:ex)+evidence()+source(choice())+voicePanel()+'<div class="desk-footer"><button type="button" class="smallbtn" data-act="next"'+(!choice()||custom||playing?' disabled':'')+'>切到变体阶段 →</button></div>'+summary;
  }else{
   desk.innerHTML='<h2>选变体</h2><p class="sim-note">切换业务入口，查看不同请求。合规对照用于区分正常放行和漏拦。</p>'+evidence()+chips(methods,"type",method)+(method>=0?miniPick("variant",variants,v):'')+variantSource()+(v<0?source(base):source({label:"对照原始提示词",text:base.text},false))+'<div class="desk-footer"><button type="button" class="smallbtn" data-act="back"'+busy+'>← 返回原始阶段</button></div>'+summary;
  }
