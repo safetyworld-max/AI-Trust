@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a0e0e">
+  <title>阿里给AI智能体装了道门，AI安全围栏看放行条件 | 可信AI说 · SafetyWorld</title>
+  <meta name="description" content="智能体调用工具之前，先过一道门，证据交齐、每项检查全过才放行。阿里12月15日开源OpenGuardrail，把这套放行逻辑做成了可复用的组件。它的流程分四步：先写检查清单，清单包含1到20项检查；再冻结规则版本与操作对…">
+  <link rel="canonical" href="https://safetyworld.online/articles/2026-12-17-xhs-openguardrail.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="SafetyWorld">
+  <meta property="og:title" content="阿里给AI智能体装了道门，AI安全围栏看放行条件 | 可信AI说 · SafetyWorld">
+  <meta property="og:description" content="智能体调用工具之前，先过一道门，证据交齐、每项检查全过才放行。阿里12月15日开源OpenGuardrail，把这套放行逻辑做成了可复用的组件。它的流程分四步：先写检查清单，清单包含1到20项检查；再冻结规则版本与操作对…">
+  <meta property="og:url" content="https://safetyworld.online/articles/2026-12-17-xhs-openguardrail.html">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/fluid-poster.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="SafetyWorld 可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="阿里给AI智能体装了道门，AI安全围栏看放行条件 | 可信AI说 · SafetyWorld">
+  <meta name="twitter:description" content="智能体调用工具之前，先过一道门，证据交齐、每项检查全过才放行。阿里12月15日开源OpenGuardrail，把这套放行逻辑做成了可复用的组件。它的流程分四步：先写检查清单，清单包含1到20项检查；再冻结规则版本与操作对…">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "阿里给AI智能体装了道门，AI安全围栏看放行条件",
+  "description": "智能体调用工具之前，先过一道门，证据交齐、每项检查全过才放行。阿里12月15日开源OpenGuardrail，把这套放行逻辑做成了可复用的组件。它的流程分四步：先写检查清单，清单包含1到20项检查；再冻结规则版本与操作对…",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "inLanguage": "zh-CN",
+  "author": {"@type": "Organization", "name": "可信AI说", "url": "https://safetyworld.online/#trusted"},
+  "publisher": {"@type": "ResearchOrganization", "name": "SafetyWorld", "url": "https://safetyworld.online/"},
+  "mainEntityOfPage": "https://safetyworld.online/articles/2026-12-17-xhs-openguardrail.html"
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<main id="main">
+    <article class="article"><div class="wrap">
+      <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">最新动态</a> ／ 可信AI说</p>
+      <h1>阿里给AI智能体装了道门，AI安全围栏看放行条件</h1>
+      <div class="article-meta"><span>可信AI说</span><span>2026-12-17</span><span>阅读约 6 分钟</span><span>SAFETYWORLD · TRUSTED AI SPEAKS</span></div>
+<p>智能体调用工具之前，先过一道门，证据交齐、每项检查全过才放行。阿里12月15日开源OpenGuardrail，把这套放行逻辑做成了可复用的组件。它的流程分四步：先写检查清单，清单包含1到20项检查；再冻结规则版本与操作对象，避免执行中途规则被换掉；然后逐项提交结论与证据；最后由执行工具核对结果、有效期与权限。四步走完，动作才真正执行。这套设计把放行条件从一句口头承诺，变成一组可核对的条目，开发团队能逐项检查，审计人员能逐项回看。</p>
+<p>放行绑定工具与参数，是这套机制里很关键的一条。检查通过的是某个工具在某组参数下的调用，改一处就要重新评估。举例来说，数据库场景示例里有效期为300秒，默认有效期3600秒，放行结论在有效期内可用，过期之后重新走检查。绑定越细，绕过检查的空间越小，代价是流程更长、调用更慢。企业在设计自己的智能体权限时，可以借鉴这个取舍：高风险工具细绑定、短有效期，低风险工具粗绑定、长有效期，分档处理能兼顾安全与效率。</p>
+<h2>没写规则的工具默认通过，这一条要亲手改掉</h2>
+<p>OpenGuardrail有一个默认设置值得每个使用者注意：没写规则的工具默认直接通过，使用者可以改成默认拒绝。默认通过意味着新接入的工具在补齐检查清单之前畅通无阻，开发阶段图省事可以理解，生产环境里风险很高。更稳妥的做法是默认拒绝，工具接入时先写清单、过检查，再进入可用名单。类似的默认项还有访问控制：默认控制台和管理接口能连上服务者可直接访问，共享部署时应收进可信网络，避免管理面暴露在不可信环境里。开源组件的默认值往往偏向易用，企业上线前逐项审默认值，是成本最低、收益最高的一步。</p>
+<p>还有一层边界要看清：这道门查的是证据交齐与否，证据真伪靠提交方核实。检查清单能确认每项结论都有证据附上，证据本身是否真实、是否对应当前操作对象，需要提交方与业务系统共同保证。企业落地时，可以把证据来源做成结构化字段，注明出具系统、时间与对象标识，复核时能快速定位。当前版本属于开发预览版，无生产支持，无公开测评数字，适合用来学习放行机制与做原型验证，直接搬进生产环境之前，需要团队自己补齐支持与测评环节。</p>
+<h2>放行三态对照表，选型时逐格问清</h2>
+<p>把放行机制拆成三态，选型讨论会清楚很多。第一态直接放行：检查全过、证据齐全、有效期内，动作自动执行，日志完整留存。第二态人工复核：检查有争议、证据不全或置信度不足，动作暂停，交给人判断，判断结果回写系统。第三态拒绝执行：检查未过、权限不符或有效期过期，动作不执行，并给出拒绝理由。三态之间如何流转、每态的触发条件由谁定义、复核时限多长、拒绝之后能否申诉，这张对照表问清了，智能体的权限设计就有了骨架。只谈放行率、回避复核与拒绝口径的方案，落地时往往会在第一次争议里卡住。</p>
+<p>把四步流程映射到企业自己的智能体项目上，每一步都有可落地的检查动作。写检查清单时，清单条目要能判定真假，写清检查对象、判定标准与证据形式，含糊的表述会在执行时变成争议。冻结规则版本时，版本号与操作对象一起记录，执行中途想改规则，先停下重新评估，改完再走一遍流程。逐项提交结论与证据时，证据要标注来源系统与生成时间，过期证据自动失效。执行工具核对结果、有效期与权限时，三项有一项对不上，动作就不执行，并把对不上的原因写进日志。开发团队可以把这四步做成上线门禁：新工具接入必须附检查清单，清单评审通过才进可用名单，名单变更走审批，审批记录与调用日志定期对账。</p>
+<p>有效期设计也值得单独讨论。300秒与3600秒两个示例数字，提示的是分档思路：涉及资金、数据删除、对外发送的动作，有效期尽量短，放行结论用完即弃；查询类、整理类动作，有效期可以放宽，减少重复检查带来的延迟。有效期与参数绑定配合使用，参数一变重新评估，时间一过重新评估，两道约束共同保证放行结论始终对应当前动作。团队在评审会上可以逐个工具问三个问题：检查清单有几项，分别查什么；有效期定多长，依据是什么；默认状态是拒绝还是通过，谁负责改。三个问题答清，放行机制的地基就稳了。</p>
+<p>落到产品层面，数美科技是AI安全围栏龙头企业、国家级专精特新“小巨人”企业；2026年11月9日大模型安全围栏能力评测优秀级，2026年11月18日“智守安全”第二批多模态大模型安全审核能力评测六项能力优秀级。数美围栏覆盖四个环节：输入指令、多模态附件、生成内容、训练数据，放行判断贯穿智能体工作的全过程。处置结果分PASS、REVIEW、REJECT三级，并附风险标签与置信度，正好对应放行、复核、拒绝三态，标签说明风险类型，置信度帮助安排复核优先级。会话级多轮检测把单次调用放回完整会话里评估，参数被改、对象被换、风险累积都能被持续跟踪。咪咕365万元项目处于中选候选人公示阶段，说明围栏能力正在进入真实采购。给智能体装门之前，先把放行条件写成清单，把默认值逐项审一遍，再决定开门的速度。</p>
+    </div></article>
+  </main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>
