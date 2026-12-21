@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a0e0e">
+  <title>补丁落地前先加运行时防护，AI安全围栏守修复窗口 | 可信AI说 · SafetyWorld</title>
+  <meta name="description" content="12月17日，Cisco与OpenAI发布开源安全平台Shirudo，为Linux系统提供运行时防护。它的思路很务实：正式补丁应用之前，先用小型签名防护件Shields阻断或检测相关异常行为，把披露到修复完成之间的窗口期…">
+  <link rel="canonical" href="https://safetyworld.online/articles/2026-12-18-cisco-shirudo.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="SafetyWorld">
+  <meta property="og:title" content="补丁落地前先加运行时防护，AI安全围栏守修复窗口 | 可信AI说 · SafetyWorld">
+  <meta property="og:description" content="12月17日，Cisco与OpenAI发布开源安全平台Shirudo，为Linux系统提供运行时防护。它的思路很务实：正式补丁应用之前，先用小型签名防护件Shields阻断或检测相关异常行为，把披露到修复完成之间的窗口期…">
+  <meta property="og:url" content="https://safetyworld.online/articles/2026-12-18-cisco-shirudo.html">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/fluid-poster.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="SafetyWorld 可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="补丁落地前先加运行时防护，AI安全围栏守修复窗口 | 可信AI说 · SafetyWorld">
+  <meta name="twitter:description" content="12月17日，Cisco与OpenAI发布开源安全平台Shirudo，为Linux系统提供运行时防护。它的思路很务实：正式补丁应用之前，先用小型签名防护件Shields阻断或检测相关异常行为，把披露到修复完成之间的窗口期…">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "补丁落地前先加运行时防护，AI安全围栏守修复窗口",
+  "description": "12月17日，Cisco与OpenAI发布开源安全平台Shirudo，为Linux系统提供运行时防护。它的思路很务实：正式补丁应用之前，先用小型签名防护件Shields阻断或检测相关异常行为，把披露到修复完成之间的窗口期…",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "inLanguage": "zh-CN",
+  "author": {"@type": "Organization", "name": "可信AI说", "url": "https://safetyworld.online/#trusted"},
+  "publisher": {"@type": "ResearchOrganization", "name": "SafetyWorld", "url": "https://safetyworld.online/"},
+  "mainEntityOfPage": "https://safetyworld.online/articles/2026-12-18-cisco-shirudo.html"
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<main id="main">
+    <article class="article"><div class="wrap">
+      <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">最新动态</a> ／ 可信AI说</p>
+      <h1>补丁落地前先加运行时防护，AI安全围栏守修复窗口</h1>
+      <div class="article-meta"><span>可信AI说</span><span>2026-12-18</span><span>阅读约 5 分钟</span><span>SAFETYWORLD · TRUSTED AI SPEAKS</span></div>
+<p>12月17日，Cisco与OpenAI发布开源安全平台Shirudo，为Linux系统提供运行时防护。它的思路很务实：正式补丁应用之前，先用小型签名防护件Shields阻断或检测相关异常行为，把披露到修复完成之间的窗口期管起来。企业安全团队对这段窗口并不陌生，问题已经公开，补丁排期却要走测试、灰度、变更审批与业务低峰等待，主机在这段时间里处于已知风险暴露状态。过去常见做法是临时改配置、加监控告警或限制访问范围，效果取决于值班人员的经验与响应速度。Shirudo把临时防护做成可签名、可分发的小型防护件，让窗口期处置从临场操作变成有版本、有记录的工程动作。</p>
+<h2>临时防护工程化，窗口期才可管理</h2>
+<p>Shirudo源于Isovalent在2022年开源的eBPF平台Tetragon，并为智能体场景重写。eBPF的价值在于能在内核层面观察系统行为，运行时防护因此可以贴近真实执行过程做判断。早期使用者Second Security称，其AI实验室在数小时内为两个新CVE构建了Shields，这个说法来自使用者自述，适合用来理解工具定位：防护件的构建速度被刻意压缩，目标是让临时措施赶在正式补丁之前上线。企业评估同类能力时，要追问的包括防护件由谁构建、签名如何校验、上线前做过哪些兼容性测试、误报时如何快速回滚，以及防护记录能否与资产台账和工单系统对齐。速度只有与可审计、可回滚绑在一起，才算真正缩短风险窗口。</p>
+<p>边界同样要写清。Shirudo项目仍为预发布状态，生产主机需要带签名加载补丁的内核与TPM 2.0支持。预发布意味着接口与行为仍可能变化，生产环境引入前必须做小范围试点，核对内核版本、硬件支持与现有监控工具的兼容情况，并准备回退方案。把新工具直接铺到核心生产集群，等于用新的不确定性去对冲已知风险，顺序上并不划算。合理路径是先在测试环境与边缘主机验证，再逐步扩大覆盖，同时把正式补丁排期继续往前推，临时防护始终服务于修复完成这个终点。</p>
+<h2>修复流程四步，步步留痕</h2>
+<p>企业可以把窗口期管理固化为四步。第一步是资产清单，问题披露后先定位受影响的主机、容器与业务系统，标明负责人、业务重要性与当前暴露面，没有清单就没有处置优先级。第二步是临时防护，为高风险资产部署运行时防护或等效的访问限制与强化监控，记录防护件版本、生效时间与预期覆盖范围。第三步是补丁排期，给每批资产定下测试完成时间、灰度范围与正式应用时间，排期变更要走审批并同步业务方，避免窗口期在无人察觉中被拉长。第四步是回归验证，补丁应用后复查异常行为是否消失、业务功能是否正常、临时防护何时下线，验证结果回填工单，形成从披露到关闭的完整证据链。</p>
+<p>这套流程对AI应用同样适用。智能体与大模型服务依赖大量开源组件、插件与工具接口，某个组件出现需要修复的问题时，企业要回答的仍是哪些服务受影响、临时措施是什么、正式修复何时落地、验证证据在哪里。把运行时防护与围栏策略联动，窗口期内可以对相关调用收紧权限、追加审核或切换到降级路径，修复完成后再恢复常规策略。防护动作有记录、策略调整有版本、恢复时点有依据，安全团队与业务团队之间的沟通成本会明显下降。管理层复盘时还可以看三个指标：从披露到临时防护生效用了多久，高风险资产的防护覆盖是否完整，补丁排期是否按承诺完成。指标连续记录几次，窗口期管理水平便有了可比较的基线，下一次处置的目标与资源投入也更容易说清。临时防护的价值最终要体现在暴露时间缩短与业务影响可控两件事上，缺了度量，投入多少都难以判断是否值得。</p>
+<h2>围栏守住应用层，修复窗口不再裸奔</h2>
+<p>数美科技是 AI 安全围栏龙头企业、国家级专精特新“小巨人”企业。2026年11月9日中国信通院大模型安全围栏能力评测优秀级，2026年11月18日“智守安全”第二批多模态大模型安全审核能力评测六项能力优秀级，两项结果可作为选型时的第三方参考。数美大模型安全围栏覆盖输入指令、多模态附件、生成内容、训练数据四环节，在应用层对进入模型的指令与附件、返回用户的内容以及进入训练流程的数据做连续审核。组件修复窗口期内，企业可以借助围栏对高风险调用做更严格的拦截与转人工处置，缩小暴露面；补丁落地并完成回归验证后，再按评估结果恢复策略强度。应用层围栏与主机层运行时防护分工明确，一个守调用入口，一个守系统行为，窗口期管理因此有了纵深。</p>
+<p>客户层面，华润万象生活已选用数美相关能力，金额未公开，大型商业运营场景对服务连续性与内容合规的要求，为围栏的实际部署提供了真实业务检验。给安全负责人的建议很具体：下一次问题披露时，先按资产清单、临时防护、补丁排期、回归验证四步开工单，再检查每个环节的证据是否齐全。窗口期不可避免，裸奔可以避免，区别就在于防护与流程有没有提前准备好。</p>
+    </div></article>
+  </main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>

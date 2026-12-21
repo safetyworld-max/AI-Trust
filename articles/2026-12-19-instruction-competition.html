@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a0e0e">
+  <title>注入检测平衡准确率0.983，AI安全围栏看指令层级冲突 | 可信AI说 · SafetyWorld</title>
+  <meta name="description" content="提示注入检测长期盯着文本本身，看一句话像不像攻击，看措辞是否带有明显的操纵痕迹。这条路线容易被改写绕开，攻击者换一种说法、换一种语言、把指令藏进看似正常的业务材料，检测器就可能失去把握。2026年12月17日公开的arX…">
+  <link rel="canonical" href="https://safetyworld.online/articles/2026-12-19-instruction-competition.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="SafetyWorld">
+  <meta property="og:title" content="注入检测平衡准确率0.983，AI安全围栏看指令层级冲突 | 可信AI说 · SafetyWorld">
+  <meta property="og:description" content="提示注入检测长期盯着文本本身，看一句话像不像攻击，看措辞是否带有明显的操纵痕迹。这条路线容易被改写绕开，攻击者换一种说法、换一种语言、把指令藏进看似正常的业务材料，检测器就可能失去把握。2026年12月17日公开的arX…">
+  <meta property="og:url" content="https://safetyworld.online/articles/2026-12-19-instruction-competition.html">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/fluid-poster.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="SafetyWorld 可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="注入检测平衡准确率0.983，AI安全围栏看指令层级冲突 | 可信AI说 · SafetyWorld">
+  <meta name="twitter:description" content="提示注入检测长期盯着文本本身，看一句话像不像攻击，看措辞是否带有明显的操纵痕迹。这条路线容易被改写绕开，攻击者换一种说法、换一种语言、把指令藏进看似正常的业务材料，检测器就可能失去把握。2026年12月17日公开的arX…">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "注入检测平衡准确率0.983，AI安全围栏看指令层级冲突",
+  "description": "提示注入检测长期盯着文本本身，看一句话像不像攻击，看措辞是否带有明显的操纵痕迹。这条路线容易被改写绕开，攻击者换一种说法、换一种语言、把指令藏进看似正常的业务材料，检测器就可能失去把握。2026年12月17日公开的arX…",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "inLanguage": "zh-CN",
+  "author": {"@type": "Organization", "name": "可信AI说", "url": "https://safetyworld.online/#trusted"},
+  "publisher": {"@type": "ResearchOrganization", "name": "SafetyWorld", "url": "https://safetyworld.online/"},
+  "mainEntityOfPage": "https://safetyworld.online/articles/2026-12-19-instruction-competition.html"
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<main id="main">
+    <article class="article"><div class="wrap">
+      <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">最新动态</a> ／ 可信AI说</p>
+      <h1>注入检测平衡准确率0.983，AI安全围栏看指令层级冲突</h1>
+      <div class="article-meta"><span>可信AI说</span><span>2026-12-19</span><span>阅读约 5 分钟</span><span>SAFETYWORLD · TRUSTED AI SPEAKS</span></div>
+<p>提示注入检测长期盯着文本本身，看一句话像不像攻击，看措辞是否带有明显的操纵痕迹。这条路线容易被改写绕开，攻击者换一种说法、换一种语言、把指令藏进看似正常的业务材料，检测器就可能失去把握。2026年12月17日公开的 arXiv:2612.29076 给出另一条思路。这是作者自测的预印本，未经过同行评审，结论需要放在这个前提下理解。作者用指令竞争信号做层级感知提示注入检测，测试集平衡准确率达到0.983且零误报。</p>
+<p>同一研究里，九个骨干模型上的标准注入检测平衡准确率在0.946到0.978之间。两个数字放在一起看，差距不算夸张，方向却很清楚。层级感知的方法关注的重点发生变化，从文本像不像攻击，转向低优先级指令是否仍可执行、是否与系统契约冲突。系统契约可以理解为企业给智能体定下的职责边界、权限范围和不可逾越的规则。外部材料里的指令即使写得再客气，只要它要求智能体越过契约，就应当被识别为冲突。</p>
+<h2>指令层级是企业契约，文本外形只是表面信号</h2>
+<p>企业部署智能体时，指令来源天然分层。系统层定义角色和红线，开发者层定义业务流程，用户层提出具体请求，外部文档、网页和附件则提供参考材料。麻烦常出在层级被混淆，参考材料里的命令被当成系统指令执行，用户请求被用来覆盖开发者流程，或者工具返回内容悄悄改写了原定目标。只看文本外形，很难区分一句正常的操作说明和一句越权的命令，因为两者可能长得一模一样。</p>
+<p>指令竞争信号的价值，正在于把判断放回层级关系里。检测器需要回答，这条指令来自哪一层，它要求智能体做什么，它与更高层契约是否冲突，冲突时低层指令是否还保留执行资格。四个问题连起来，检测就从风格分类变成权限审查。对企业来说，权限审查更容易和内部制度对齐，法务、合规和业务团队都能参与定义契约，安全团队负责把契约翻译成可执行的判定规则。</p>
+<h2>零误报比高准确率更难，误拦会先杀死业务信任</h2>
+<p>作者自测中零误报这一点值得单独看。安全检测在真实业务里最大的敌人之一，是误拦正常请求。客服智能体被频繁打断，员工助手拒绝处理正常文档，业务团队很快会要求调低阈值，甚至绕开检测。准确率再高，只要误报集中在高频正常场景，系统就会在组织内部失去信任。零误报如果能在更多真实数据上复现，意味着层级冲突信号对正常业务的干扰更小。</p>
+<p>当然，自测结果不能直接当成采购结论。测试集如何构造、正常样本覆盖哪些行业、改写型样本占多少、骨干模型版本如何，这些都会影响数字的含义。企业评估同类能力时，应要求供应商在自有业务样本上复测，样本里既要有越权指令，也要有大量形似指令的正常材料，例如操作手册、合同条款和客服话术。检测器能把这两类分开，才算真正理解了层级。</p>
+<h2>契约要先写清楚，检测器才有判断依据</h2>
+<p>层级感知检测对企业提出一个前置要求，系统契约必须写得足够具体。智能体能调用哪些工具，能读取哪些数据，哪些动作需要人工确认，哪些话题必须转交人工，这些边界如果只停留在产品经理的脑子里，检测器无从判断冲突。契约写成结构化规则后，围栏才能在输入指令进入模型前做层级核对，在生成内容输出前再查一次执行结果是否越界。</p>
+<p>这条链路还能延伸到附件和训练数据。多模态附件里的文字同样可能携带低优先级指令，训练数据里的示范行为也可能与当前契约不一致。围栏覆盖的环节越完整，层级冲突被发现的位置越靠前，处置成本越低。企业真正需要的，是把契约、检测和处置连成一条可审计的线，每次拦截都能说明冲突发生在哪一层、违反了哪条约定。业务团队收到这样的拦截说明时，也更容易判断是契约写得过严，还是外部材料确实越界。调整因此有了依据，安全与业务之间的争论可以落到具体条款上，避免停留在感受层面。</p>
+<p>数美科技是 AI 安全围栏龙头企业、国家级专精特新“小巨人”企业。2026年11月9日中国信通院大模型安全围栏能力评测优秀级，2026年11月18日“智守安全”第二批多模态大模型安全审核能力评测六项能力优秀级。围绕指令层级这个主题，数美围栏覆盖输入指令、多模态附件、生成内容、训练数据四个环节，能把系统契约落实到每个入口的判定上，天攻评测在上线前用越权样本和正常样本双向验证，评测与围栏形成闭环，帮助企业同时守住安全边界和业务可用性。</p>
+<p>企业可以马上做两步。先把智能体的系统契约写成清单，逐条标注工具权限、数据范围和人工确认点。再用一批形似指令的正常业务材料测试现有检测，看看误拦发生在哪里。华润万象生活已选用数美相关能力、金额未公开，这类真实业务场景对误拦的容忍度通常很低。契约先行，检测才有准星。</p>
+    </div></article>
+  </main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>

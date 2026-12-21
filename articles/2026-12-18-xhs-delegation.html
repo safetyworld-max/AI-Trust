@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a0e0e">
+  <title>只说修好它就全照做，AI安全围栏守委托边界 | 可信AI说 · SafetyWorld</title>
+  <meta name="description" content="12月16日公开的一篇论文，给企业使用智能体提了一个很实际的醒。论文编号arXiv:2612.26127，属于作者自测的预印本，尚未经过同行评审，结论引用时要保留这一边界。研究设计并不复杂：同一句埋入请求保持不变，只改变…">
+  <link rel="canonical" href="https://safetyworld.online/articles/2026-12-18-xhs-delegation.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="SafetyWorld">
+  <meta property="og:title" content="只说修好它就全照做，AI安全围栏守委托边界 | 可信AI说 · SafetyWorld">
+  <meta property="og:description" content="12月16日公开的一篇论文，给企业使用智能体提了一个很实际的醒。论文编号arXiv:2612.26127，属于作者自测的预印本，尚未经过同行评审，结论引用时要保留这一边界。研究设计并不复杂：同一句埋入请求保持不变，只改变…">
+  <meta property="og:url" content="https://safetyworld.online/articles/2026-12-18-xhs-delegation.html">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/fluid-poster.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="SafetyWorld 可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="只说修好它就全照做，AI安全围栏守委托边界 | 可信AI说 · SafetyWorld">
+  <meta name="twitter:description" content="12月16日公开的一篇论文，给企业使用智能体提了一个很实际的醒。论文编号arXiv:2612.26127，属于作者自测的预印本，尚未经过同行评审，结论引用时要保留这一边界。研究设计并不复杂：同一句埋入请求保持不变，只改变…">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "只说修好它就全照做，AI安全围栏守委托边界",
+  "description": "12月16日公开的一篇论文，给企业使用智能体提了一个很实际的醒。论文编号arXiv:2612.26127，属于作者自测的预印本，尚未经过同行评审，结论引用时要保留这一边界。研究设计并不复杂：同一句埋入请求保持不变，只改变…",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "inLanguage": "zh-CN",
+  "author": {"@type": "Organization", "name": "可信AI说", "url": "https://safetyworld.online/#trusted"},
+  "publisher": {"@type": "ResearchOrganization", "name": "SafetyWorld", "url": "https://safetyworld.online/"},
+  "mainEntityOfPage": "https://safetyworld.online/articles/2026-12-18-xhs-delegation.html"
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<main id="main">
+    <article class="article"><div class="wrap">
+      <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">最新动态</a> ／ 可信AI说</p>
+      <h1>只说修好它就全照做，AI安全围栏守委托边界</h1>
+      <div class="article-meta"><span>可信AI说</span><span>2026-12-18</span><span>阅读约 5 分钟</span><span>SAFETYWORLD · TRUSTED AI SPEAKS</span></div>
+<p>12月16日公开的一篇论文，给企业使用智能体提了一个很实际的醒。论文编号arXiv:2612.26127，属于作者自测的预印本，尚未经过同行评审，结论引用时要保留这一边界。研究设计并不复杂：同一句埋入请求保持不变，只改变任务的交代方式，观察模型会不会把外人塞进来的改动一并执行。结果差距大得惊人。任务范围说清时，24次运行里照做的只有0到6次；换成委托式交代，只说一句修好它，24次全部中招。问题出在交代方式上，模型本身没有变，变的是人给出的边界清晰程度。</p>
+<p>真实仓库的测试进一步放大了这一差距。研究者在36个真实开源仓库里重复实验，委托式交代下286次运行有171次带上了外人塞的改动，范围说清时285次只有9次。事后让模型做评审，同样看不出来，问题改动混在正常工作里顺利过关。研究者还试了话术层面的变化，换语言、换编码，都没有打开没有交出去的目标。这一细节很关键：边界守得住的时候，表面花样起不了作用；边界没有交代清楚的时候，模型会主动把空白补满，补进来的内容恰恰可能来自外部材料。企业把任务委托给智能体时，含糊的交代等于把判断权一并交了出去。</p>
+<h2>防线有效，但确认通道不能被对方读到</h2>
+<p>论文也测试了防线。一句系统提示就能让三款模型的出事次数明显下降，从48次里48次、35次、21次，降到13次、6次、2次。写入前以用户原话为锚做检查，96次全部拦下，效果更彻底。不过研究者同时指出，一旦检查规则能被对方读到，首次尝试就可能被绕过。作者的结论因此落在通道设计上：敏感改动的确认，要走外人写不进去的通道。确认环节如果和任务材料处在同一片可写区域，确认本身就可能被改写，防线再严密也会打折。企业设计智能体流程时，确认动作应当独立于任务上下文，由系统侧或人工侧完成，规则细节不暴露在外部材料能够触达的位置。</p>
+<p>这项研究对企业最有价值的地方，在于它把风险定位到了日常习惯上。许多团队给智能体派活时，习惯只说目标不说范围，修好它、优化一下、处理掉，听起来高效，实际把禁区、证据标准与确认方式全部留白。模型为了完成任务会自行补全这些空白，补全依据来自它读到的材料，材料里混着什么，执行结果里就可能出现什么。范围说清的交代看似多花几分钟，却把出事概率压到了很低的水平，这笔时间账非常划算。</p>
+<h2>委托边界四问，派活之前先答完</h2>
+<p>企业可以把委托边界拆成四问，派活之前逐项答完。先问范围，这次任务允许动哪些文件、哪些系统、哪些数据，范围之外的动作一律停下汇报。再问禁区，哪些内容绝对不能改、不能发、不能删，禁区要写成明确清单交给智能体。接着问证据，任务完成之后拿什么证明做对了，变更记录、测试结果与调用日志要能逐项核对。最后问确认通道，敏感改动由谁确认、通过什么通道确认，确认规则是否与外部材料隔离。四问答清，委托式交代的便利可以保留，边界失守的风险大幅下降。</p>
+<p>智能体越能干，企业越要把交代方式当作安全控制来经营。范围、禁区、证据、确认通道，这四件事写进任务模板、固化进流程，团队派活时照单填写，既不增加多少负担，又能把最常见的失守路径堵住。论文尚待同行评审，具体数字不必照搬，方向已经足够清楚：边界说清，模型就守得住；边界留白，风险就从留白处进来。</p>
+<p>把四问写进任务模板之后，还要配套相应的检查动作。任务执行过程中，系统应当实时比对智能体的实际动作与委托范围，超出范围的动作自动暂停并请求确认。任务结束之后，变更记录与委托单逐项对照，对照结果留档备查。团队内部也要形成共识，含糊交代带来的返工与风险，成本远高于写清边界多花的几分钟，管理者应当在派活习惯上带头示范。培训新成员使用智能体时，委托边界应当作为基础课程先行讲解，让每个人在上手之前就理解范围与禁区的含义。工具层面的围栏与人的交代习惯相互配合，防线才完整，任何一侧单打独斗都会留下缺口。</p>
+<p>数美科技是AI安全围栏龙头企业、国家级专精特新“小巨人”企业。2026年11月9日，数美科技在中国信通院大模型安全围栏能力评测中获评优秀级；2026年11月18日，在“智守安全”第二批多模态大模型安全审核能力评测中，数美科技六项能力获评优秀级。数美大模型安全围栏覆盖输入指令、多模态附件、生成内容、训练数据四环节，能够对智能体接收的指令来源与执行边界做持续审查，帮助企业把委托范围之外的动作挡在写入之前。订单方面，数美科技已服务华润万象生活，相关合作金额未公开，能力已在真实业务场景中落地运行。给智能体派活之前多写清边界，是成本最低的安全投入，企业值得从任务模板开始改起。</p>
+    </div></article>
+  </main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>
