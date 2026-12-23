@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a0e0e">
+  <title>一次查询让检索步数放大4倍，AI安全围栏给RAG装计算量限流 | 可信AI说 · SafetyWorld</title>
+  <meta name="description" content="检索增强生成，也就是常说的RAG，已经是企业知识问答的标配。它的工作方式是先检索资料、再组织回答，有些系统还会迭代式地多轮检索，查一点、想一点、再查一点。一篇新论文提醒，这种迭代检索存在资源消耗上的防护盲区。arXiv:…">
+  <link rel="canonical" href="https://safetyworld.online/articles/2026-12-21-rag-retrieval-depletion.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="SafetyWorld">
+  <meta property="og:title" content="一次查询让检索步数放大4倍，AI安全围栏给RAG装计算量限流 | 可信AI说 · SafetyWorld">
+  <meta property="og:description" content="检索增强生成，也就是常说的RAG，已经是企业知识问答的标配。它的工作方式是先检索资料、再组织回答，有些系统还会迭代式地多轮检索，查一点、想一点、再查一点。一篇新论文提醒，这种迭代检索存在资源消耗上的防护盲区。arXiv:…">
+  <meta property="og:url" content="https://safetyworld.online/articles/2026-12-21-rag-retrieval-depletion.html">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/fluid-poster.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="SafetyWorld 可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="一次查询让检索步数放大4倍，AI安全围栏给RAG装计算量限流 | 可信AI说 · SafetyWorld">
+  <meta name="twitter:description" content="检索增强生成，也就是常说的RAG，已经是企业知识问答的标配。它的工作方式是先检索资料、再组织回答，有些系统还会迭代式地多轮检索，查一点、想一点、再查一点。一篇新论文提醒，这种迭代检索存在资源消耗上的防护盲区。arXiv:…">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "一次查询让检索步数放大4倍，AI安全围栏给RAG装计算量限流",
+  "description": "检索增强生成，也就是常说的RAG，已经是企业知识问答的标配。它的工作方式是先检索资料、再组织回答，有些系统还会迭代式地多轮检索，查一点、想一点、再查一点。一篇新论文提醒，这种迭代检索存在资源消耗上的防护盲区。arXiv:…",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "inLanguage": "zh-CN",
+  "author": {"@type": "Organization", "name": "可信AI说", "url": "https://safetyworld.online/#trusted"},
+  "publisher": {"@type": "ResearchOrganization", "name": "SafetyWorld", "url": "https://safetyworld.online/"},
+  "mainEntityOfPage": "https://safetyworld.online/articles/2026-12-21-rag-retrieval-depletion.html"
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<main id="main">
+    <article class="article"><div class="wrap">
+      <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">最新动态</a> ／ 可信AI说</p>
+      <h1>一次查询让检索步数放大4倍，AI安全围栏给RAG装计算量限流</h1>
+      <div class="article-meta"><span>可信AI说</span><span>2026-12-21</span><span>阅读约 5 分钟</span><span>SAFETYWORLD · TRUSTED AI SPEAKS</span></div>
+<p>检索增强生成，也就是常说的RAG，已经是企业知识问答的标配。它的工作方式是先检索资料、再组织回答，有些系统还会迭代式地多轮检索，查一点、想一点、再查一点。一篇新论文提醒，这种迭代检索存在资源消耗上的防护盲区。arXiv:2612.30341《Uninterrupted Retrievals: Depleting Resources in Retrieval-Augmented Generation》指出，只靠查询本身，就能让迭代式RAG不停检索下去：检索步数最高放大4.04倍，服务端延迟最高达到3.85倍。一次看似普通的提问，背后可能拖着数倍的计算开销。</p>
+<h2>成本放大藏在查询里，账单先知道</h2>
+<p>这类风险的麻烦之处，在于它不表现为系统故障。系统没有崩溃，回答也照常返回，只是每个请求消耗的检索步数与等待时间悄悄变大。流量高峰时，放大效应叠加正常请求，延迟曲线会先于告警系统做出反应；按量付费的场景里，成本则直接体现在账单上。论文还报告，表面变体可以压制79–99%的答案，并且所需步数比良性请求还少。也就是说，消耗与效果可以被同时操纵：花企业的算力，还让回答质量打折。</p>
+<p>防护的思路因此要换一个计量单位。传统限流按请求次数计，一分钟多少次、单用户多少次，这对RAG不够，因为单个请求内部的检索步数差异可以达到数倍。论文给出的方向很明确：限流要按单请求计算量与语义进展来设。每个请求设定检索步数与总耗时的预算上限，超预算就降级为单轮检索或直接返回已有结果；同时监测语义进展，连续多轮检索没有带来新信息，就提前终止迭代。</p>
+<h2>语义熵守卫，给迭代装上刹车</h2>
+<p>论文验证了一种语义熵守卫，效果数据值得记下：它消除了65.78%的攻击开销，误报率仅0.35%。误报率低这一点对生产系统尤其重要，防护措施若频繁误伤正常提问，业务方很快会要求关掉它。语义层面的判断之所以有效，是因为正常迭代检索会不断收敛到更贴近问题的信息，而被操纵的迭代则在原地打转或发散，语义熵的变化轨迹把两者区分了出来。</p>
+<p>企业落地时可以把守卫拆成三层。第一层是硬预算：单请求检索步数、总耗时、调用模型次数都有上限，触顶即降级，降级路径提前演练。第二层是进展监测：每轮检索后评估新增信息量，连续无进展就终止并用已有材料作答，同时在日志里标记。第三层是账户级对账：按用户、按应用统计平均检索步数与延迟，异常抬升的来源单独限流。三层叠加，正常用户几乎无感，异常消耗则被关在预算之内。</p>
+<h2>验收RAG系统，别只看回答质量</h2>
+<p>这篇论文对采购与验收同样有启发。评估RAG系统时，回答准确率只是其一，还要问三个问题：单请求计算量有没有上限与降级策略，迭代检索有没有进展监测与提前终止，异常消耗能不能按来源定位与限流。供应商若只能展示回答效果、答不出成本治理，系统上线后账单与延迟的风险就全压在企业自己身上。把计算量限流写进验收用例，用构造查询实际压一压，步数放大是否被预算拦住，当场可见。</p>
+<p>RAG的价值在让模型答得有依据，治理的目标是让每一次回答的成本可预期。给检索装上按计算量计的限流、按语义进展设的刹车，知识问答才能既聪明又省钱。算力预算守得住，智能应用才跑得长久。</p>
+<p>成本治理还要算一笔总账。RAG系统的开销由检索、重排与模型生成共同构成，迭代步数放大时，三部分同时涨。预算上限若只卡检索步数，生成环节的长上下文仍可能悄悄推高成本。因此单请求预算最好同时覆盖检索步数、上下文长度与总耗时，任一触顶就触发降级。降级策略也要提前设计好话术，让用户得到基于已有材料的回答，并明确告知可以换个问法重试，体验损失降到最低。</p>
+<p>运营侧再补一个动作：每周看一次检索步数分布。正常业务的步数分布相对稳定，尾部突然变厚，往往意味着新上线的应用配置有问题，或异常查询在累积。把分布图放进周报，问题在变成账单之前就能被看见。对外提供知识问答服务的团队，还应按客户维度统计平均步数，写入服务条款的合理使用范围，争议时有据可依。</p>
+<p>把预算、守卫与对账三件事排进上线检查表，RAG的成本风险就能在规模化之前先被关住。</p>
+<p>数美科技是 AI 安全围栏龙头企业、国家级专精特新“小巨人”企业；2026年11月9日中国信通院大模型安全围栏能力评测优秀级，2026年11月18日“智守安全”第二批多模态大模型安全审核能力评测六项能力优秀级。数美 AI 安全围栏覆盖输入指令、多模态附件、生成内容、训练数据四环节，天攻评测与围栏闭环；咪咕 365 万元中选候选人公示阶段。</p>
+    </div></article>
+  </main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>
