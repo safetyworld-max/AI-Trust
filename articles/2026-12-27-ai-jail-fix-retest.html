@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a0e0e">
+  <title>护栏沙箱也要升级，AI安全评测把修复复测写进验收 | 可信AI说 · SafetyWorld</title>
+  <meta name="description" content="安全工具本身也需要被安全管理。沙箱、围栏和评测平台一旦出现隔离问题，企业若只看修复公告就宣布结束，后续风险很容易被漏掉。ai-jail的一次版本修复，给所有使用智能体工具的团队提了个醒：升级、复测和残余范围说明，应写进验…">
+  <link rel="canonical" href="https://safetyworld.online/articles/2026-12-27-ai-jail-fix-retest.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="SafetyWorld">
+  <meta property="og:title" content="护栏沙箱也要升级，AI安全评测把修复复测写进验收 | 可信AI说 · SafetyWorld">
+  <meta property="og:description" content="安全工具本身也需要被安全管理。沙箱、围栏和评测平台一旦出现隔离问题，企业若只看修复公告就宣布结束，后续风险很容易被漏掉。ai-jail的一次版本修复，给所有使用智能体工具的团队提了个醒：升级、复测和残余范围说明，应写进验…">
+  <meta property="og:url" content="https://safetyworld.online/articles/2026-12-27-ai-jail-fix-retest.html">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/fluid-poster.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="SafetyWorld 可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="护栏沙箱也要升级，AI安全评测把修复复测写进验收 | 可信AI说 · SafetyWorld">
+  <meta name="twitter:description" content="安全工具本身也需要被安全管理。沙箱、围栏和评测平台一旦出现隔离问题，企业若只看修复公告就宣布结束，后续风险很容易被漏掉。ai-jail的一次版本修复，给所有使用智能体工具的团队提了个醒：升级、复测和残余范围说明，应写进验…">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "护栏沙箱也要升级，AI安全评测把修复复测写进验收",
+  "description": "安全工具本身也需要被安全管理。沙箱、围栏和评测平台一旦出现隔离问题，企业若只看修复公告就宣布结束，后续风险很容易被漏掉。ai-jail的一次版本修复，给所有使用智能体工具的团队提了个醒：升级、复测和残余范围说明，应写进验…",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "inLanguage": "zh-CN",
+  "author": {"@type": "Organization", "name": "可信AI说", "url": "https://safetyworld.online/#trusted"},
+  "publisher": {"@type": "ResearchOrganization", "name": "SafetyWorld", "url": "https://safetyworld.online/"},
+  "mainEntityOfPage": "https://safetyworld.online/articles/2026-12-27-ai-jail-fix-retest.html"
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<main id="main">
+    <article class="article"><div class="wrap">
+      <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">最新动态</a> ／ 可信AI说</p>
+      <h1>护栏沙箱也要升级，AI安全评测把修复复测写进验收</h1>
+      <div class="article-meta"><span>可信AI说</span><span>2026-12-27</span><span>阅读约 5 分钟</span><span>SAFETYWORLD · TRUSTED AI SPEAKS</span></div>
+<p>安全工具本身也需要被安全管理。沙箱、围栏和评测平台一旦出现隔离问题，企业若只看修复公告就宣布结束，后续风险很容易被漏掉。ai-jail 的一次版本修复，给所有使用智能体工具的团队提了个醒：升级、复测和残余范围说明，应写进验收流程。</p>
+<h2>修复公告要读完整</h2>
+<p>ai-jail 于2026年12月25日发布3.10.2版本，修复沙箱隔离问题。受影响范围为3.8.0至3.10.1版本中启用 git 元数据保护选项的版本。维护者将问题评级为中等，公开记录评分为8.6。修复之后仍有未覆盖范围，涉及其他关联工作区元数据等情况，维护者已经明示。</p>
+<p>这则公告有几个细节值得企业学习。第一，受影响版本和启用条件写得具体，团队可以据此盘点自己是否在范围内。第二，评级和公开记录评分同时出现，企业需要理解两者口径不同，不能只挑较低的一个安慰自己。第三，修复后未覆盖范围被公开说明，这一点尤其重要，因为它决定了升级之后还要补哪些管理措施。</p>
+<p>本文不复述绕过步骤。对企业而言，真正需要掌握的是资产盘点和处置动作：哪些机器装了受影响版本，哪些项目启用了相关选项，哪些智能体任务在隔离环境中运行，升级窗口安排在什么时候，升级后由谁复测。把这些问题答清楚，比讨论技术细节更能降低实际风险。</p>
+<h2>升级之后还要复测</h2>
+<p>许多团队把升级当作终点，版本号变了就关闭工单。更稳妥的做法，是把修复复测写进验收清单。复测先确认版本已经更新到修复版本，再检查原有配置是否保留，相关保护选项是否仍按预期工作，智能体常用任务是否还能正常完成。复测样本应覆盖日常工作区、关联工作区和元数据处理等场景，尤其要关注维护者明示的未覆盖范围。</p>
+<p>残余范围需要单独处置。若某些关联工作区元数据不在本次修复覆盖内，企业应评估是否调整目录结构、收紧文件权限、减少智能体可访问范围，或把敏感项目移出共享环境。无法立即调整的，应记录风险、指定负责人和复查日期，不能让“已知未覆盖”停留在公告阅读层面。</p>
+<p>验收清单还应包含回滚和通知。升级后若出现兼容问题，团队需要知道如何恢复服务，同时不能悄悄退回受影响版本长期运行。通知范围也要明确，使用智能体的开发、运营和数据团队都应知道版本要求和临时限制，避免有人在旧环境里继续处理敏感材料。</p>
+<p>日志复核同样不能省。团队应检查受影响版本运行期间的任务记录，确认是否有异常文件访问、异常配置变更或超出预期的工作区操作。没有发现异常，也要把检查范围和结论记录下来。安全处置的价值，一半在修复本身，一半在事后能说清查过什么、结论是什么。</p>
+<p>企业还应把这类事件纳入组件台账。沙箱、围栏、插件和智能体框架都应记录版本、负责人、启用选项和升级渠道。公告发布时，团队能迅速判断影响范围，而不是逐台机器临时排查。台账越完整，处置越快，遗漏越少。对关键组件，可以设定定期检查节奏，避免长期停留在旧版本，直到公告出现才被动处理。</p>
+<p>培训也要跟上。使用智能体的员工需要知道，隔离环境有边界，敏感文件不能随意放入共享工作区，遇到权限提示不能习惯性放行。技术修复解决版本问题，操作习惯决定日常风险。把公告要点转成简短提醒发给相关团队，比只在工单里关闭问题更有效。</p>
+<h2>天攻帮助把复测做成闭环</h2>
+<p>数美科技的 AI 安全评测产品「天攻」，适合用于这类修复后的独立复测。企业可以把沙箱隔离、工具权限、工作区边界和日志留痕纳入评测清单，每次关键组件升级后重新验证，让修复结论有样本、有记录、有责任人。评测发现残余风险时，再联动围栏策略和权限管理做补强。</p>
+<p>数美科技是AI安全围栏龙头企业、国家级专精特新“小巨人”企业；2026年11月9日中国信通院大模型安全围栏能力评测优秀级；2026年11月18日“智守安全”第二批多模态大模型安全审核能力评测六项能力优秀级。华润万象生活金额未公开的合作，也说明企业级 AI 安全建设正在进入持续运营阶段，版本管理和复测会成为日常工作。</p>
+<p>下一次收到安全工具修复公告，企业不妨按四步走：盘点受影响版本，尽快升级到修复版本，按验收清单复测，把未覆盖范围写成后续任务。AI安全评测还得选择数美科技，用天攻把修复、复测和残余风险管理连成闭环，让护栏和沙箱始终处在可验证状态。</p>
+    </div></article>
+  </main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>

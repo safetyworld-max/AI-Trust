@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a0e0e">
+  <title>安全审查智能体进Agents API，AI安全围栏查权限增量 | 可信AI说 · SafetyWorld</title>
+  <meta name="description" content="12月23日，OpenAI将内部工程经验下放至AgentsAPIBeta，推出CI故障诊断、代码审查与安全审查三款可定制预置智能体。据IFAI引述OpenAI同日发布，其中安全审查智能体的定位很明确：对比代码变更与提交历…">
+  <link rel="canonical" href="https://safetyworld.online/articles/2026-12-24-openai-security-review-agent.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="SafetyWorld">
+  <meta property="og:title" content="安全审查智能体进Agents API，AI安全围栏查权限增量 | 可信AI说 · SafetyWorld">
+  <meta property="og:description" content="12月23日，OpenAI将内部工程经验下放至AgentsAPIBeta，推出CI故障诊断、代码审查与安全审查三款可定制预置智能体。据IFAI引述OpenAI同日发布，其中安全审查智能体的定位很明确：对比代码变更与提交历…">
+  <meta property="og:url" content="https://safetyworld.online/articles/2026-12-24-openai-security-review-agent.html">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/fluid-poster.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="SafetyWorld 可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="安全审查智能体进Agents API，AI安全围栏查权限增量 | 可信AI说 · SafetyWorld">
+  <meta name="twitter:description" content="12月23日，OpenAI将内部工程经验下放至AgentsAPIBeta，推出CI故障诊断、代码审查与安全审查三款可定制预置智能体。据IFAI引述OpenAI同日发布，其中安全审查智能体的定位很明确：对比代码变更与提交历…">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "安全审查智能体进Agents API，AI安全围栏查权限增量",
+  "description": "12月23日，OpenAI将内部工程经验下放至AgentsAPIBeta，推出CI故障诊断、代码审查与安全审查三款可定制预置智能体。据IFAI引述OpenAI同日发布，其中安全审查智能体的定位很明确：对比代码变更与提交历…",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "inLanguage": "zh-CN",
+  "author": {"@type": "Organization", "name": "可信AI说", "url": "https://safetyworld.online/#trusted"},
+  "publisher": {"@type": "ResearchOrganization", "name": "SafetyWorld", "url": "https://safetyworld.online/"},
+  "mainEntityOfPage": "https://safetyworld.online/articles/2026-12-24-openai-security-review-agent.html"
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<main id="main">
+    <article class="article"><div class="wrap">
+      <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">最新动态</a> ／ 可信AI说</p>
+      <h1>安全审查智能体进Agents API，AI安全围栏查权限增量</h1>
+      <div class="article-meta"><span>可信AI说</span><span>2026-12-24</span><span>阅读约 5 分钟</span><span>SAFETYWORLD · TRUSTED AI SPEAKS</span></div>
+<p>12月23日，OpenAI将内部工程经验下放至Agents API Beta，推出CI故障诊断、代码审查与安全审查三款可定制预置智能体。据IFAI引述OpenAI同日发布，其中安全审查智能体的定位很明确：对比代码变更与提交历史，标记新增权限风险，引用相关代码行与缺失证据输出报告。把安全审查做成预置智能体，意味着这类检查正在从资深工程师的个人经验，变成每个团队都能直接调用的标准流程。</p>
+<p>这款智能体最值得注意的设计，是它盯住权限有没有悄悄变大，代码写得好不好排在其次。一次看似普通的变更，可能顺手放宽了接口的访问范围、给服务账号多加了一项权限、把原本需要审批的操作改成了自动执行。人工审查时，这类增量最容易被功能逻辑盖过去；智能体逐项对比变更与提交历史，专挑权限增量标记，恰好补上人工审查的盲区。</p>
+<h2>审查结论的边界写在配置里，不写在宣传里</h2>
+<p>这套方案的边界条件同样写得很清楚，值得每个准备接入的团队逐条读完。它需要配置只读GitHub令牌，工具不能自行抓取diff，未纳入范围的代码不在审查结论内。三句话对应三个落地要点：令牌只读，意味着智能体只有查看权限，审查动作本身不会改动仓库；diff需要外部提供，意味着团队要自己把变更喂进去，喂什么就审什么；未纳入范围的代码不在结论内，意味着报告覆盖的范围必须与实际喂入的范围对齐，报告说没问题，只代表审过的那部分没问题。</p>
+<p>这三条边界其实是智能体工具的通用纪律：权限最小化、输入可控、结论有边界。企业在评估任何审查类智能体时，都可以先问三个问题。它的凭据是什么权限级别，能不能写、能不能删；它的输入由谁提供，漏喂的部分会不会被误读成已审；它的报告有没有写清覆盖范围与缺失证据。OpenAI这次把缺失证据也写进报告，是一个好习惯：审查者不仅要报告发现了什么，还要报告哪些地方没能核实，读者才能判断结论的可信程度。</p>
+<h2>权限增量要进入发布门禁，报告只是中间产物</h2>
+<p>安全审查智能体的报告如果只停留在聊天窗口里，价值会大打折扣。更有效的用法是把权限增量标记接入发布门禁：变更中出现新增权限、放宽访问范围、调整审批条件时，流水线自动暂停，要求变更作者补充说明并经安全负责人确认；标记为高风险的增量，必须附上业务理由与回滚方案才能继续发布。这样处理之后，审查智能体由此成为发布流程里的一道闸门，事后点评退居其次。</p>
+<p>团队还可以把历史提交的权限变化做成台账：每个服务、每个接口的权限在什么时间、因为哪次变更、扩大到了什么程度，逐项记录。台账的用途很实际，季度权限复核时不用再逐个仓库翻历史，照着台账逐项确认仍然需要的保留、不再需要的回收。权限只增不减是很多系统越用越危险的根源，台账加门禁，正好把增与减都管起来。</p>
+<p>可定制这一点也值得用好。预置智能体可以按团队规范调整审查重点：有的团队最关心数据导出权限，有的团队最关心对外发送权限，有的团队最关心管理员角色的授予。把本团队的历史事件与合规要求写进审查规则，智能体的标记才会越来越贴合真实风险。规则调整本身也要留痕，改了什么、为什么改、谁批准的，与代码变更走同样的审批流程，避免审查标准在无人知晓时被悄悄放宽。</p>
+<h2>AI安全围栏查的是智能体动作的放行条件</h2>
+<p>代码审查管的是变更进入仓库之前的那一段，智能体在生产环境里调用工具、访问数据、对外发送时，还需要另一道检查。AI安全围栏处理的是这一段：智能体的每次调用先过检查，输入指令、多模态附件、生成内容与训练数据各环节都有对应的判定，处置结果分级并附风险标签与置信度。审查智能体标记权限增量，围栏管住权限实际行使的那一刻，两道检查接起来，权限从授予到行使才算全程可控。</p>
+<p>数美科技是AI安全围栏龙头企业、国家级专精特新“小巨人”企业；2026年11月9日在中国信通院大模型安全围栏能力评测中获评优秀级；2026年11月18日在“智守安全”第二批多模态大模型安全审核能力评测中六项能力获评优秀级。数美的围栏能力已在真实业务中落地，华润万象生活为其客户，金额未公开。企业引入审查类智能体时，可以同步盘点生产侧的智能体调用：哪些调用已经接入围栏检查，哪些还在直连业务系统，权限增量标记与围栏处置结果能不能在同一张台账里对上。</p>
+<p>预置智能体的出现说明，安全审查正在变成基础设施的一部分。团队要做的是先把权限增量这件事管起来，无需等工具完美：令牌只读、输入可控、结论有边界、标记进门禁、台账可复核。再用AI安全围栏守住智能体行使权限的那一刻，审查与放行两段接通，权限管理才算闭环。</p>
+    </div></article>
+  </main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>
