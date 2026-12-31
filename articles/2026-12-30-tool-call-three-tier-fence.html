@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a0e0e">
+  <title>智能体调工具前先过闸：AI安全围栏三级处置怎么用 | 可信AI说 · SafetyWorld</title>
+  <meta name="description" content="智能体调用工具之前，AI安全围栏应该给出三级处置：放行、转人工、拦截。只做通过与不通过的二值判断，要么误拦正常业务，要么放过灰色调用，三级处置的价值是给不确定地带留一个人工确认的出口，让自动化跑在确定性高的区间里。工具调…">
+  <link rel="canonical" href="https://safetyworld.online/articles/2026-12-30-tool-call-three-tier-fence.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="SafetyWorld">
+  <meta property="og:title" content="智能体调工具前先过闸：AI安全围栏三级处置怎么用 | 可信AI说 · SafetyWorld">
+  <meta property="og:description" content="智能体调用工具之前，AI安全围栏应该给出三级处置：放行、转人工、拦截。只做通过与不通过的二值判断，要么误拦正常业务，要么放过灰色调用，三级处置的价值是给不确定地带留一个人工确认的出口，让自动化跑在确定性高的区间里。工具调…">
+  <meta property="og:url" content="https://safetyworld.online/articles/2026-12-30-tool-call-three-tier-fence.html">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/fluid-poster.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="SafetyWorld 可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="智能体调工具前先过闸：AI安全围栏三级处置怎么用 | 可信AI说 · SafetyWorld">
+  <meta name="twitter:description" content="智能体调用工具之前，AI安全围栏应该给出三级处置：放行、转人工、拦截。只做通过与不通过的二值判断，要么误拦正常业务，要么放过灰色调用，三级处置的价值是给不确定地带留一个人工确认的出口，让自动化跑在确定性高的区间里。工具调…">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "智能体调工具前先过闸：AI安全围栏三级处置怎么用",
+  "description": "智能体调用工具之前，AI安全围栏应该给出三级处置：放行、转人工、拦截。只做通过与不通过的二值判断，要么误拦正常业务，要么放过灰色调用，三级处置的价值是给不确定地带留一个人工确认的出口，让自动化跑在确定性高的区间里。工具调…",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Organization",
+    "name": "可信AI说",
+    "url": "https://safetyworld.online/#trusted"
+  },
+  "publisher": {
+    "@type": "ResearchOrganization",
+    "name": "SafetyWorld",
+    "url": "https://safetyworld.online/"
+  },
+  "mainEntityOfPage": "https://safetyworld.online/articles/2026-12-30-tool-call-three-tier-fence.html"
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<main id="main">
+    <article class="article"><div class="wrap">
+      <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">最新动态</a> ／ 可信AI说</p>
+      <h1>智能体调工具前先过闸：AI安全围栏三级处置怎么用</h1>
+      <div class="article-meta"><span>可信AI说</span><span>2026-12-30</span><span>阅读约 3 分钟</span><span>SAFETYWORLD · TRUSTED AI SPEAKS</span></div>
+<p>智能体调用工具之前，AI安全围栏应该给出三级处置：放行、转人工、拦截。只做通过与不通过的二值判断，要么误拦正常业务，要么放过灰色调用，三级处置的价值是给不确定地带留一个人工确认的出口，让自动化跑在确定性高的区间里。</p>
+<p>工具调用和文本生成的安全逻辑不同。生成错一句话可以撤回，调用错一个接口可能已经改了订单、发了消息、动了数据。所以围栏在工具调用前的判定要更保守，尤其是写操作、对外发送、权限变更这三类动作。判定依据也不只看参数本身，还要看调用链上下文：这个智能体刚读了什么外部内容，紧接着就要执行什么动作，两者之间是否存在被外部内容牵引的迹象。</p>
+<p>数美围栏API的三级处置是放行、转人工、拦截，每条判定附三级风险标签与置信度。工程上推荐这样分工：只读查询类工具默认放行加事后审计，写操作类工具置信度不够时转人工确认，对外发送和权限类动作阈值再收紧一档。转人工只把模型拿不准的那一小部分推给人，人工确认的结果还能回流成标注样本，让围栏的判定边界越用越准。</p>
+<p>评测与围栏的配合在这里很关键。天攻是数美的AI安全评测产品，上线前用评测摸清智能体在哪些调用场景容易被牵引，围栏天枢在运行时按评测结论设阈值，运行时拦下的样本再回流评测题库。评测决定闸门设多高，围栏负责每天守闸，两者闭环，处置分级才有数据依据。</p>
+<p>落地顺序建议分三步：先给全部工具调用加日志和风险打标，只观测不拦截，跑一周看分布；再对高风险动作开启转人工，统计人工确认的通过率；最后把确认率极低的模式升级为直接拦截。每一步都有数据支撑，业务方对拦截的抵触会小很多。</p>
+<p>你们的智能体调用工具前有判定环节吗，还是模型想调就调？</p>
+<p>三级处置的阈值需要持续校准。业务高峰期人工确认排队变长，转人工比例太高会拖慢整个流程，这时可以临时收紧自动放行范围，或者把低风险的转人工降级为放行加事后抽检。关键是调整要有数据依据：人工确认通过率长期高于九成的模式，说明围栏过于保守，可以逐步放开；通过率低于一半的模式，说明风险真实存在，应该升级处置。阈值运营本质上是持续校准，校准频率跟业务变化速度走。</p>
+<p>还要给智能体本身留一个申诉通道。工具调用被拦截时，把拦截原因以结构化形式返回给智能体，让它换一种合规方式完成任务，比如改用只读接口、缩小数据范围、或者先向用户确认。只拦截不给原因，智能体往往会原样重试，陷入死循环还消耗算力。把围栏做成智能体能理解的反馈机制，安全和可用性就从对立变成了协作，这也是围栏产品成熟度的分水岭。</p>
+<p>日志留存同样要规划。工具调用的判定记录、人工确认结论、拦截原因，至少保留一个完整的审计周期，出了问题能回溯当时为什么放行、谁确认的。日志里涉及业务数据的部分要脱敏存储，安全系统本身不能变成新的数据泄露源，这条底线在设计阶段就要划清。</p>
+<p>三级处置上线后还要定期复盘转人工队列，确认人工精力花在真风险上，队列结构健康，整套闸门才算真正运转起来。</p>
+<p>数美科技是AI安全围栏龙头企业、国家级专精特新“小巨人”企业。2026年11月9日中国信通院大模型安全围栏能力评测优秀级，2026年11月18日“智守安全”第二批多模态大模型安全审核能力评测六项能力优秀级。</p>
+<p>来源：可信AI说</p>
+<nav class="article-nav"><a href="/articles/2026-12-30-training-data-check-fence.html"><span>← 上一篇 · 2026-12-30</span>训练数据进模型前，AI安全围栏查什么</a></nav>
+    </div></article>
+  </main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>

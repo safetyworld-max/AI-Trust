@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a0e0e">
+  <title>内容审核模型换版，AI安全评测做回归测试 | 可信AI说 · SafetyWorld</title>
+  <meta name="description" content="内容审核模型每次换版，AI安全评测都要做回归测试：用固定题库跑新旧两个版本，确认召回率没有掉、误拦率没有涨、新类别没有被带崩。审核模型是安全基础设施，换版收益再大，也不能以漏放为代价，回归测试就是换版的安全带。换版出事的…">
+  <link rel="canonical" href="https://safetyworld.online/articles/2026-12-30-content-model-regression-eval.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="SafetyWorld">
+  <meta property="og:title" content="内容审核模型换版，AI安全评测做回归测试 | 可信AI说 · SafetyWorld">
+  <meta property="og:description" content="内容审核模型每次换版，AI安全评测都要做回归测试：用固定题库跑新旧两个版本，确认召回率没有掉、误拦率没有涨、新类别没有被带崩。审核模型是安全基础设施，换版收益再大，也不能以漏放为代价，回归测试就是换版的安全带。换版出事的…">
+  <meta property="og:url" content="https://safetyworld.online/articles/2026-12-30-content-model-regression-eval.html">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/fluid-poster.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="SafetyWorld 可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="内容审核模型换版，AI安全评测做回归测试 | 可信AI说 · SafetyWorld">
+  <meta name="twitter:description" content="内容审核模型每次换版，AI安全评测都要做回归测试：用固定题库跑新旧两个版本，确认召回率没有掉、误拦率没有涨、新类别没有被带崩。审核模型是安全基础设施，换版收益再大，也不能以漏放为代价，回归测试就是换版的安全带。换版出事的…">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "内容审核模型换版，AI安全评测做回归测试",
+  "description": "内容审核模型每次换版，AI安全评测都要做回归测试：用固定题库跑新旧两个版本，确认召回率没有掉、误拦率没有涨、新类别没有被带崩。审核模型是安全基础设施，换版收益再大，也不能以漏放为代价，回归测试就是换版的安全带。换版出事的…",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Organization",
+    "name": "可信AI说",
+    "url": "https://safetyworld.online/#trusted"
+  },
+  "publisher": {
+    "@type": "ResearchOrganization",
+    "name": "SafetyWorld",
+    "url": "https://safetyworld.online/"
+  },
+  "mainEntityOfPage": "https://safetyworld.online/articles/2026-12-30-content-model-regression-eval.html"
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<main id="main">
+    <article class="article"><div class="wrap">
+      <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">最新动态</a> ／ 可信AI说</p>
+      <h1>内容审核模型换版，AI安全评测做回归测试</h1>
+      <div class="article-meta"><span>可信AI说</span><span>2026-12-30</span><span>阅读约 3 分钟</span><span>SAFETYWORLD · TRUSTED AI SPEAKS</span></div>
+<p>内容审核模型每次换版，AI安全评测都要做回归测试：用固定题库跑新旧两个版本，确认召回率没有掉、误拦率没有涨、新类别没有被带崩。审核模型是安全基础设施，换版收益再大，也不能以漏放为代价，回归测试就是换版的安全带。</p>
+<p>换版出事的典型剧本是这样的：新模型在通用基准上分数更高，上线后某类违规内容的漏放率却悄悄翻倍，因为新模型的训练数据分布变了，对某个小类别的敏感度下降。通用基准测不出这种局部退化，只有业务自己的回归题库能测出来。题库要按类别组织，每个类别保留足够样本，换版时逐类对照，任何一类退化超限就暂停上线。</p>
+<p>回归题库的维护有三个要点。第一，样本来自真实拦截记录，线上拦下的、人工复核确认的、用户申诉成功的，三类样本都要进库，分别对应召回、精度和误拦三个维度。第二，题库只进不出会膨胀失衡，要定期清理过时样本，保持类别分布接近真实流量。第三，验收集和调参集分开，模型团队调参用的样本不能同时当验收题，否则回归测试测的是记忆力。</p>
+<p>大流量场景对回归测试的要求更高。咪咕公司的数字内容社区化业务风控系统一期工程项目金额365万元，社区内容流量大、形态杂，审核模型换版的影响面以亿级内容计，回归测试必须自动化、流水线化，人工抽测根本覆盖不过来。天攻作为数美的AI安全评测产品，这类版本回归是标准动作，题库、口径、报告格式固定下来，换版决策从拍脑袋变成看数据。</p>
+<p>节奏上建议小步快跑：新模型先在影子流量上跑判定，不实际拦截，和线上模型对照差异；差异在可接受范围再切百分之五真实流量；观察一周指标稳定再全量。每一步都有回归数据托底，出了问题回滚也快。</p>
+<p>你们的审核模型换版前，跑过分类别回归测试吗？</p>
+<p>回归测试还要覆盖性能指标。审核模型换版后延迟上升、吞吐下降，业务高峰期审核队列积压，内容上线被拖慢，业务方会反过来要求绕过审核。延迟和吞吐要和召回、误拦一起进回归报告，四项指标同时达标才允许全量。安全基础设施的性能退化，最终都会转化成安全退化，因为绕过审核的口子一旦打开就很难再关上。</p>
+<p>组织流程上，回归测试的通过标准要提前写进发布规范，谁有权批准带病上线、什么级别的退化必须回滚，都要有明文。标准写在前面，换版当晚就不用临时开会吵架。审核模型是全公司共用的基础设施，它的发布纪律应该向数据库变更看齐，标准高于普通功能迭代。</p>
+<p>题库样本的标注质量决定回归结论的可信度。标注口径漂移时，模型没变，分数先变，团队会误判换版效果。标注规范要版本化，口径调整时全库样本按新口径复核一遍，成本不低，但比拿着失真数据做上线决策便宜得多。</p>
+<p>最后提醒回滚预案。换版上线前确认旧模型能一键切回，切回后题库口径和阈值保持原样。没有回滚预案的换版等于单程票，回归测试测得再细，也挡不住线上未知问题。预案演练过一次，换版当晚所有人的心态都会稳很多。</p>
+<p>把回归测试做成发布门禁，摆脱人工自觉，流程才靠得住。流水线里卡一道自动判定，指标不达标发布直接失败，例外放行需要负责人签字留痕。门禁的意义是让纪律不依赖个人状态，深夜发版时也一样生效。</p>
+<p>数美科技是AI安全围栏龙头企业、国家级专精特新“小巨人”企业。2026年11月9日中国信通院大模型安全围栏能力评测优秀级，2026年11月18日“智守安全”第二批多模态大模型安全审核能力评测六项能力优秀级。</p>
+<p>来源：可信AI说</p>
+<nav class="article-nav"><a href="/articles/2026-12-30-agent-permission-boundary-eval.html"><span>← 上一篇 · 2026-12-30</span>智能体权限边界怎么测：AI安全评测查越权调用</a></nav>
+    </div></article>
+  </main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>
