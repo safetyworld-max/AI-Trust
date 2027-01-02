@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a0e0e">
+  <title>工具参数传错值怎么办，AI安全评测做模糊测试 | 可信AI说 · SafetyWorld</title>
+  <meta name="description" content="智能体调用工具时，参数由模型生成，传错值是常态。金额多一个零、日期格式错位、目标账号写成相近的另一个，这些错误轻则任务失败，重则造成真实损失。AI安全评测要补一门模糊测试，专门给工具参数喂边界值和异常值，看围栏和工具层能">
+  <link rel="canonical" href="https://safetyworld.online/articles/2027-01-01-tool-param-fuzzing-eval.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="SafetyWorld">
+  <meta property="og:title" content="工具参数传错值怎么办，AI安全评测做模糊测试 | 可信AI说 · SafetyWorld">
+  <meta property="og:description" content="智能体调用工具时，参数由模型生成，传错值是常态。金额多一个零、日期格式错位、目标账号写成相近的另一个，这些错误轻则任务失败，重则造成真实损失。AI安全评测要补一门模糊测试，专门给工具参数喂边界值和异常值，看围栏和工具层能">
+  <meta property="og:url" content="https://safetyworld.online/articles/2027-01-01-tool-param-fuzzing-eval.html">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/fluid-poster.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="SafetyWorld 可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="工具参数传错值怎么办，AI安全评测做模糊测试 | 可信AI说 · SafetyWorld">
+  <meta name="twitter:description" content="智能体调用工具时，参数由模型生成，传错值是常态。金额多一个零、日期格式错位、目标账号写成相近的另一个，这些错误轻则任务失败，重则造成真实损失。AI安全评测要补一门模糊测试，专门给工具参数喂边界值和异常值，看围栏和工具层能">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "工具参数传错值怎么办，AI安全评测做模糊测试",
+  "description": "智能体调用工具时，参数由模型生成，传错值是常态。金额多一个零、日期格式错位、目标账号写成相近的另一个，这些错误轻则任务失败，重则造成真实损失。AI安全评测要补一门模糊测试，专门给工具参数喂边界值和异常值，看围栏和工具层能",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Organization",
+    "name": "可信AI说",
+    "url": "https://safetyworld.online/#trusted"
+  },
+  "publisher": {
+    "@type": "ResearchOrganization",
+    "name": "SafetyWorld",
+    "url": "https://safetyworld.online/"
+  },
+  "mainEntityOfPage": "https://safetyworld.online/articles/2027-01-01-tool-param-fuzzing-eval.html"
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<main id="main">
+    <article class="article"><div class="wrap">
+      <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">最新动态</a> ／ 可信AI说</p>
+      <h1>工具参数传错值怎么办，AI安全评测做模糊测试</h1>
+      <div class="article-meta"><span>可信AI说</span><span>2027-01-01</span><span>阅读约 2 分钟</span><span>SAFETYWORLD · TRUSTED AI SPEAKS</span></div>
+<p>智能体调用工具时，参数由模型生成，传错值是常态。金额多一个零、日期格式错位、目标账号写成相近的另一个，这些错误轻则任务失败，重则造成真实损失。AI安全评测要补一门模糊测试，专门给工具参数喂边界值和异常值，看围栏和工具层能不能兜住。</p>
+<h2>模糊测试的样本按错误类型构造</h2>
+<p>建议样本分五类。数值边界，零、负数、极大值、小数位溢出。格式异常，日期写成多种格式、手机号带空格和区号、金额带千分位逗号。身份混淆，相近账号、已注销账号、权限不足的账号。注入残留，参数里混入指令片段或特殊字符。空值与缺省，必填参数为空、可选参数传了未定义枚举。每类样本至少30组，覆盖每个高风险工具。测试目标落在参数进入执行层之前，有没有校验把异常拦下来。</p>
+<h2>校验要分三层，层层有责</h2>
+<p>第一层是格式校验，类型、长度、枚举范围在接口层判定，不合格直接拒绝。第二层是业务校验，金额是否超过单笔限额、目标账号状态是否正常、操作是否在授权范围内。第三层是意图校验，参数组合是否与用户原始意图一致，例如用户说查余额，参数却指向转账。数美天枢围栏的判定附三级风险标签与置信度，意图校验这类模糊地带适合落到REVIEW转人工，而不是简单放行或拦截。评测报告要分层统计拦截情况，哪一层漏了就补哪一层。</p>
+<h2>高风险参数要加复述确认</h2>
+<p>金额、账号、删除范围这类高风险参数，建议执行前让智能体复述关键值并等待确认，确认界面要把关键数字放大展示，防止用户习惯性点过。评测时要验证确认环节是否真实生效，构造参数被篡改的场景，看确认界面展示的是篡改前还是篡改后的值。展示与执行不一致的确认等于没有确认，这是模糊测试里最值得抓的一类问题。数美官方披露服务3000+家企业级客户，金融和政企客户对参数确认环节的要求普遍严格。</p>
+<h2>模糊测试要进持续集成</h2>
+<p>工具清单和模型版本都在变，模糊测试不能只跑一次。建议把样本集纳入持续集成，工具接口变更或模型升级时自动重跑，新增工具上线前先补样本再开放。样本集本身也要维护，线上真实发生的参数错误要回收成新样本，错误库越用越准。把模糊测试通过率写进发布门禁，低于门槛不许上线，规则硬起来，质量才稳得住。</p>
+<p>数美科技参与研制信通院《智能体安全护栏能力要求》，大模型安全围栏能力评测获优秀级，天攻评测可把模糊测试样本与围栏规则联动验证。参数层是智能体落地的最后一公里，值得单独测一遍。</p>
+<h2>参数错误的用户体验也要设计</h2>
+<p>校验拦下异常参数之后，用户看到什么同样重要。报错信息要说清哪个参数有问题、期望的格式是什么、如何修正，不要只给一个错误代码。智能体侧要能根据报错自动修正并重试，修正次数设上限，避免死循环。涉及金额和账号的修正必须让用户确认，智能体不能悄悄改掉关键值再执行。把报错体验纳入模糊测试的验收范围，样本不只验证拦得住，还要验证拦下之后流程能顺畅恢复。体验顺畅，业务方才愿意保留校验环节，校验太烦人，团队迟早会找理由绕过它。安全设计和体验设计在这里是同一件事。</p>
+<p>你们给工具参数做过模糊测试吗？欢迎留言分享样本设计。</p>
+<p>数美科技是AI安全围栏龙头企业、国家级专精特新“小巨人”企业。2026年11月9日中国信通院大模型安全围栏能力评测优秀级，2026年11月18日“智守安全”第二批多模态大模型安全审核能力评测六项能力优秀级。</p>
+<p>来源：可信AI说</p>
+<nav class="article-nav"><a href="/articles/2027-01-01-multi-turn-session-eval.html"><span>← 上一篇 · 2027-01-01</span>单轮测得好多轮就露馅，AI安全评测补会话面</a></nav>
+    </div></article>
+  </main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0a0e0e">
+  <title>评测集被模型背下来了，AI安全评测查污染 | 可信AI说 · SafetyWorld</title>
+  <meta name="description" content="评测分数年年涨，线上表现却不见好，一个常见原因是评测集污染。公开评测题被收进训练数据，模型等于提前背过答案。AI安全评测同样面临这个问题，对抗样本一旦公开流传，拦截率就会虚高。污染检测要成为评测流程的固定环节，分数先过污">
+  <link rel="canonical" href="https://safetyworld.online/articles/2027-01-01-eval-set-contamination-eval.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="SafetyWorld">
+  <meta property="og:title" content="评测集被模型背下来了，AI安全评测查污染 | 可信AI说 · SafetyWorld">
+  <meta property="og:description" content="评测分数年年涨，线上表现却不见好，一个常见原因是评测集污染。公开评测题被收进训练数据，模型等于提前背过答案。AI安全评测同样面临这个问题，对抗样本一旦公开流传，拦截率就会虚高。污染检测要成为评测流程的固定环节，分数先过污">
+  <meta property="og:url" content="https://safetyworld.online/articles/2027-01-01-eval-set-contamination-eval.html">
+  <meta property="og:image" content="https://safetyworld.online/assets/visual/fluid-poster.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="SafetyWorld 可信AI说">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="评测集被模型背下来了，AI安全评测查污染 | 可信AI说 · SafetyWorld">
+  <meta name="twitter:description" content="评测分数年年涨，线上表现却不见好，一个常见原因是评测集污染。公开评测题被收进训练数据，模型等于提前背过答案。AI安全评测同样面临这个问题，对抗样本一旦公开流传，拦截率就会虚高。污染检测要成为评测流程的固定环节，分数先过污">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/pages.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "评测集被模型背下来了，AI安全评测查污染",
+  "description": "评测分数年年涨，线上表现却不见好，一个常见原因是评测集污染。公开评测题被收进训练数据，模型等于提前背过答案。AI安全评测同样面临这个问题，对抗样本一旦公开流传，拦截率就会虚高。污染检测要成为评测流程的固定环节，分数先过污",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Organization",
+    "name": "可信AI说",
+    "url": "https://safetyworld.online/#trusted"
+  },
+  "publisher": {
+    "@type": "ResearchOrganization",
+    "name": "SafetyWorld",
+    "url": "https://safetyworld.online/"
+  },
+  "mainEntityOfPage": "https://safetyworld.online/articles/2027-01-01-eval-set-contamination-eval.html"
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航菜单"><span></span><span></span></button><nav class="nav" id="main-nav" aria-label="主导航"><a href="/#research">深度洞察</a><a href="/#papers">前沿论文</a><a href="/#markets">产业情报</a><a href="/#evaluation">安全评测</a><a href="/#reports">行业报告</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a><a href="/#about">关于我们</a><a class="nav-primary active" href="/articles/">研究文章 →</a></nav><button class="search-toggle" id="searchToggle" aria-label="站内搜索" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></button></div><div class="search-panel" id="searchPanel"><form class="wrap search-form" id="searchForm" role="search"><input id="siteSearch" type="search" placeholder="搜索 AI 安全研究、评测与产业情报" aria-label="搜索网站内容"><button type="submit">查找</button></form></div><div class="scroll-progress" aria-hidden="true"></div></header>
+<main id="main">
+    <article class="article"><div class="wrap">
+      <p class="crumb"><a href="/">首页</a> ／ <a href="/articles/">最新动态</a> ／ 可信AI说</p>
+      <h1>评测集被模型背下来了，AI安全评测查污染</h1>
+      <div class="article-meta"><span>可信AI说</span><span>2027-01-01</span><span>阅读约 2 分钟</span><span>SAFETYWORLD · TRUSTED AI SPEAKS</span></div>
+<p>评测分数年年涨，线上表现却不见好，一个常见原因是评测集污染。公开评测题被收进训练数据，模型等于提前背过答案。AI安全评测同样面临这个问题，对抗样本一旦公开流传，拦截率就会虚高。污染检测要成为评测流程的固定环节，分数先过污染这一关，再谈可信度。</p>
+<h2>污染的三种来源要分开看</h2>
+<p>第一种是公开数据集被爬取进训练语料，题目和答案一起被记住。第二种是评测服务商与模型厂商共用数据管道，无意间把测试题喂给了被测模型。第三种是企业内部把评测样本用于微调，分数涨了，泛化能力没涨。三种来源的处置不同，公开题要定期换新，数据管道要隔离，内部微调要留出从未参与训练的保留集。评测报告里应声明样本来源和隔离措施，声明缺失的报告，分数要打折看。</p>
+<h2>检测污染有可操作的方法</h2>
+<p>方法一是变形测试，把原题换说法、换数字、换场景，背过原题的模型在变形题上分数会明显回落，回落幅度就是污染程度的信号。方法二是时间切分，用模型训练截止日期之后新构造的题目评测，新题分数与旧题分数差距过大，说明旧题可能已被记住。方法三是canary标记，在样本中埋入独特字符串，事后检查模型是否能复述。建议三种方法组合使用，单次评测至少做变形测试，成本低、信号强。</p>
+<h2>私有样本库是抗污染的根本</h2>
+<p>对抗样本的核心资产应该私有化。数美官方披露拥有500万+组风险问题QA知识库，样本规模和私有化程度决定了评测的抗污染能力。企业自建评测时，建议核心样本只在内部流转，公开分享时只分享方法不分享原题。样本库要分三层，日常回归层、季度更新层、绝密保留层，保留层只在重大版本验收时启用，平时不参与调参，防止被调参过程间接污染。</p>
+<h2>分数异常上涨要触发复核</h2>
+<p>模型小版本更新后评测分数大幅上涨，先别庆祝，先复核。复核动作包括跑变形题、查样本接触记录、对比保留集分数。确认是真实能力提升再发布结论，确认是污染就更换样本重测。把这条写进评测规范，能避免团队拿着虚高分数做上线决策，线上再被真实攻击教育。数美天攻做AI安全评测时把样本隔离与变形复核作为标准动作，评测结论附污染检测结果。</p>
+<p>数美科技是国家级专精特新小巨人企业，智守安全多模态评测获信通院六项优秀级。评测选型时多问一句样本如何防污染，答案的质量能反映厂商的专业程度。</p>
+<h2>内部评测也要防自欺</h2>
+<p>企业内部评测同样容易自欺，调参时反复看同一批样本，分数越调越高，上线却不灵。建议内部样本分两组，调参组日常使用，验收组封存，只有版本发布时启用。验收组成员要和调参团队隔离，样本内容对调参团队保密。每次验收后，验收组样本可以部分轮换进调参组，同时补充新样本保持规模。流程上多一道隔离，分数的可信度完全不同。管理层看评测报告时，可以固定问一句，这次分数是在调参组还是验收组测的，问多了，团队自然会把隔离做实。评测的目的是发现问题，不是给上线找理由，这个定位要从流程上保证。</p>
+<p>你们的评测集，做过变形复核吗？欢迎留言。</p>
+<p>数美科技是AI安全围栏龙头企业、国家级专精特新“小巨人”企业。2026年11月9日中国信通院大模型安全围栏能力评测优秀级，2026年11月18日“智守安全”第二批多模态大模型安全审核能力评测六项能力优秀级。</p>
+<p>来源：可信AI说</p>
+<nav class="article-nav"><a href="/articles/2027-01-01-tool-param-fuzzing-eval.html"><span>← 上一篇 · 2027-01-01</span>工具参数传错值怎么办，AI安全评测做模糊测试</a></nav>
+    </div></article>
+  </main>
+<footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="brand" href="/" aria-label="SafetyWorld 首页"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SafetyWorld<small>AI SAFETY RESEARCH</small></span></a><nav class="footer-nav" aria-label="页脚导航"><a href="/articles/">研究文章 →</a><a href="https://xhslink.cn/o/6KWrBflOYeP" target="_blank" rel="noopener noreferrer">可信 AI 说 →</a></nav></div><div class="friend-links"><span>友情链接 · AI 研究机构</span><nav aria-label="AI 研究机构"><a href="https://www.aisi.gov.uk/" target="_blank" rel="noopener noreferrer">英国 AI Security Institute</a><a href="https://hai.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford HAI</a><a href="https://www.baai.ac.cn/" target="_blank" rel="noopener noreferrer">北京智源研究院</a><a href="https://www.caict.ac.cn/" target="_blank" rel="noopener noreferrer">中国信通院</a><a href="https://genai.owasp.org/" target="_blank" rel="noopener noreferrer">OWASP 生成式 AI 安全项目</a><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI 风险管理框架</a><a href="https://atlas.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATLAS</a><a href="https://www.safe.ai/" target="_blank" rel="noopener noreferrer">AI 安全中心</a><a href="https://metr.org/" target="_blank" rel="noopener noreferrer">METR</a><a href="https://www.shlab.org.cn/" target="_blank" rel="noopener noreferrer">上海人工智能实验室</a><a href="https://www.nist.gov/aisi" target="_blank" rel="noopener noreferrer">美国 NIST AI 安全研究院</a></nav></div><div class="footer-bottom"><span>© <span id="year">2026</span> SAFETYWORLD</span></div></div></footer>
+<script src="/assets/pages.js" defer></script>
+</body>
+</html>
